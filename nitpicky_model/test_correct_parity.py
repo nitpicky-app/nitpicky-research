@@ -54,6 +54,7 @@ from pathlib import Path
 from nitpicky_eval.__main__ import read_lines
 
 from . import rust_engine
+from .test_everyday import FIX, KEEP
 
 EXT = Path("extension/public").resolve()
 DATA = Path(os.environ.get("NITPICKY_DATA_ROOT", ".")).resolve()
@@ -97,7 +98,13 @@ SOURCE = {"int8-light": DATA / "data/onnx/light-lre1-ship"}
 LIGHT_EXTRA = ["i went to paris in april and saw my sister.", "We flew form london to berlin last tuesday.", "she said it was to late to go.",
                "He is a diffrent person then he was last year.", "Thanks for the help, it ment alot to me.", "my brother lives in canada now.",
                "I will meet you at the station on monday morning.", "The weather was mad cold in december.", "I love reading books on the internet.",
-               "Can you send me the file befor friday?", "We went to the see on saturday.", "i think its time to go home."]
+               "Can you send me the file befor friday?", "We went to the see on saturday.", "i think its time to go home.",
+               # a word misspelled into another word or a name, two slips in one sentence, an over-regular past tense
+               "helo there! how you dong lad?", "Helo there, how are you doig?", "How are you dong today?", "I dont konw waht to do.", "Yuo are my best freind.",
+               "The end fo the road is near.", "Where you going tonight?", "Did you catched the train?", "She he is is my brother.", "Its realy good.",
+               "He runned to the shop and buyed milk.", "teh cat sat no the mat.", "Helo Kitty is a brand from Japan.", "The dong is the currency of Vietnam.",
+               "Doig scored twice for Dundee.", "I am going ot the shop.", "Wat are you doing?", "I I think so.",
+               "We shoud order pizza tonigt.", "is this teh right plcae?", "we ned mroe milk", "i have a gmail account", "la persona mas importante es mi madre", *FIX, *KEEP]
 FOLDERS["fp32-se2"] = FOLDERS["fp32-se2-sp0"] = FOLDERS["fp32"]
 FOLDERS["fp16-se2"] = FOLDERS["fp16-se2-sp0"] = {"model.onnx": "model.fp16.onnx", "easy.onnx": "easy.fp16.onnx", "head-punct.json": "head-punct.json"}
 ROOT = dict.fromkeys(("fp32-se2", "fp16-se2", "fp32-se2-sp0", "fp16-se2-sp0"), SE2)  # where a folder's files come from (default MODELS)

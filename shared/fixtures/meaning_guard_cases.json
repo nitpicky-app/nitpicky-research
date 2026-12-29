@@ -101,14 +101,14 @@
   {
    "src": "As I didn't find nothing, I went home.",
    "hyp": "As I didn't find anything, I went home.",
-   "want": "As I didn't find nothing, I went home.",
-   "why": "a double negative is the writer's (only after than does never -> ever keep the meaning)"
+   "want": "As I didn't find anything, I went home.",
+   "why": "a second negative: nothing after one is anything"
   },
   {
    "src": "I never said nothing.",
    "hyp": "I never said anything.",
-   "want": "I never said nothing.",
-   "why": "a double negative is the writer's (only after than does never -> ever keep the meaning)"
+   "want": "I never said anything.",
+   "why": "a second negative: nothing after one is anything"
   },
   {
    "src": "I said nothing to them.",

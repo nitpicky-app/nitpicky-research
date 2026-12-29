@@ -176,6 +176,10 @@ def propose(text, words, gaps, has_caps=True, real_words=True):
     real_words: True (every word of words), or the spans to look at (words still maps the gaps' neighbours).
     Order a port must keep: each word's candidates are cut to the 20 best by MLM score HERE, before apply_decisions' filters
     (cand_min, max_d, min_len, dialect_swap), so a candidate ranked 21st never fires even when the ones above it are filtered out."""
+    if text[:1].islower():  # the first word has no space before it, and in lowercase its pieces are those of a word's middle ("hope": "h", "ope")
+        on = lambda sp: (sp[0] + 1, sp[1] + 1)
+        got = propose(" " + text, [on(w) for w in words], [(on(l), on(r)) for l, r in gaps], has_caps, real_words if isinstance(real_words, bool) else [on(w) for w in real_words or []])
+        return {"real": [{**x, "s": x["s"] - 1, "e": x["e"] - 1} for x in got["real"]], "ins": [{**x, "pos": x["pos"] - 1} for x in got["ins"]]}
     tok = mlm()[0]
     enc = tok(text, return_offsets_mapping=True)
     ids, offs = enc["input_ids"], enc["offset_mapping"]

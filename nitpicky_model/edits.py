@@ -2,7 +2,7 @@
 import re
 from difflib import SequenceMatcher
 
-from rapidfuzz.distance import Levenshtein
+from rapidfuzz.distance import OSA, Levenshtein
 
 from nitpicky_eval.voice import added_tells
 from nitpicky_model import provenance, rules
@@ -21,6 +21,7 @@ PROMPTS = {
 # Counted in characters, because three typos in six words are not a rewrite. This blocks about 3% of human-corrected
 # sentences; a 40% cap on words blocked 5%, and threw away fixes like "I recieved teh letter on monday."
 MAX_SHARE = 0.3  # a fix may change this share of a sentence's characters
+RESPELLED_TELL = 0.8  # an AI-tell this like a word of the writer's is that word, misspelled
 MIN_ALLOWED = 6  # ...but short sentences can always take this many changed characters
 
 _TOKEN = re.compile(r"\s+|\w+(?:['’-]\w+)*|.", re.S)
@@ -174,7 +175,7 @@ def swaps_words(old, new):
     a, b = _WORD.findall(old.lower().replace("-", " ")), _WORD.findall(new.lower().replace("-", " "))
     gone, added = [w for w in a if w not in b], [w for w in b if w not in a]
     alone = lambda words, others: any(
-        w not in GRAMMAR_WORDS and not any(SequenceMatcher(None, w, o).ratio() >= SAME_WORD for o in others) for w in words)
+        w not in GRAMMAR_WORDS and not any(SequenceMatcher(None, w, o).ratio() >= SAME_WORD or sorted(w) == sorted(o) for o in others) for w in words)
     return alone(gone, added) or alone(added, gone)
 
 
@@ -196,8 +197,8 @@ VERBS = frozenset((
 # them, the guard counts them. From real corrections; twins in llm-engine.js and edits.rs.
 NEGATIVE_SLIPS = {slip: fix for fix, slips in {
     "doesn't": "doenst doent donest donst doesnnt doesntt doestn deosnt", "don't": "dontt donnt dotn dnot", "didn't": "didnnt ddint dindt didtn dinnt",
-    "isn't": "isint isnnt isntt", "wasn't": "wasent wasnnt wansnt wasntt", "wouldn't": "woudnt woudlnt wouldent woulnt woulndt wouldnnt",
-    "couldn't": "coudnt coudlnt couldent coulnt coulndt couldnnt", "shouldn't": "shoudnt shoudlnt shouldent shoulnt shoulndt shouldnnt", "haven't": "havennt havet",
+    "isn't": "isint isnnt isntt", "wasn't": "wasent wasnnt wansnt wasntt", "wouldn't": "woudnt woudlnt wouldent woulnt woulndt wouldnnt wudnt wuldnt wouldt woudent",
+    "couldn't": "coudnt coudlnt couldent coulnt coulndt couldnnt cudnt culdnt couldt coudent", "shouldn't": "shoudnt shoudlnt shouldent shoulnt shoulndt shouldnnt shudnt shuldnt shouldt shoudent", "haven't": "havennt havet",
     "hasn't": "hasent hasnnt", "aren't": "arennt", "can't": "cannt", "cannot": "canot cannnot cannont cannott",
     "do not": "donot donnot", "does not": "doesnot dosenot", "did not": "didnot", "is not": "isnot", "are not": "arenot", "was not": "wasnot", "were not": "werenot",
     "could not": "couldnot", "would not": "wouldnot", "should not": "shouldnot", "must not": "mustnot", "has not": "hasnot", "have not": "havenot", "had not": "hadnot",
@@ -229,7 +230,13 @@ def _respelled_negatives(a, b):
     contraction whose letters are all in the gone words ("shoul dn't" too). "does" -> "doesn't" is no respelling: the gone word is a verb that n't
     makes negative."""
     letters = set("".join(w for w in a if w not in b and w not in VERBS))
-    return sum((w.endswith("n't") or w == "cannot") and set(w) - {"'"} <= letters for w in b if w not in a and negations(w))
+    gone = [w for w in a if w not in b]
+    return sum(set(w) - {"'"} <= letters if w.endswith("n't") or w == "cannot" else any(near_negative(x, w) for x in gone) for w in b if w not in a and negations(w))
+
+
+def near_negative(x, word):
+    """"nobdy" is a slip of "nobody", "nevr" of "never", "nto" of "not": the same n, one letter off (two swapped count as one). Not "ever", nor "now" -> "no"."""
+    return x[0] == word[0] == "n" and (sorted(x) == sorted(word) or min(len(x), len(word)) >= 4 and OSA.distance(x, word) == 1)
 
 
 STAY = frozenset("stay stays stayed staying".split())
@@ -249,13 +256,15 @@ def keeps_meaning(src, start, old, new):
     lost = negations(old) - negations(new)
     return not lost or (lost < 0 and -lost == _respelled_negatives(a, b) or "no" in a and "know" in b and lost == a.count("no") - b.count("no")
                         or lost == 1 and "never" in a and "ever" in b and (before + a[:a.index("never")])[-1:] == ["than"]
+                        # "didn't do nothing" -> "didn't do anything"
+                        or lost == 1 and "nothing" in a and "anything" in b and any(negations(w) for w in (before + a)[-5:-1])
                         or lost > 0 and not b and all(w in before[-3:] for w in a if negations(w)))
 
 
-TABLE_RULES = ("phrases", "name-capitals", "contractions-missing-apostrophe")  # rules_new's closed tables of fixes: no word of them is the model's own idea
+TABLE_RULES = ("phrases", "name-capitals", "contractions-missing-apostrophe", "overreg")  # rules_new's closed tables of fixes: no word of them is the model's own idea
 
 
-RESPELLS = ("spelling", "dialect")  # layers that only respell a word: no tense ("rendere" -> "rendered")
+RESPELLS = ("spelling", "dialect", "overreg", "phrases")  # layers that only respell a word: no tense ("rendere" -> "rendered", "teached" -> "taught")
 
 
 def without_hyphen_joins(src, hyp):
@@ -273,14 +282,84 @@ def suggestions(src, hyp, owners=None):
     hyp = hyp.strip()
     # Counted as keep_spacing sees it: a run of whitespace is one space, so a tab-separated row's tabs aren't changes.
     s, h = re.sub(r"\s+", " ", src), re.sub(r"\s+", " ", hyp)
-    if rules.ON["change-limit"] and Levenshtein.distance(s, h) > max(MIN_ALLOWED, MAX_SHARE * len(s)):
+    # too much of the sentence changed: only the table's own fixes stand ("explain me this")
+    too_much = rules.ON["change-limit"] and Levenshtein.distance(s, h) > max(MIN_ALLOWED, MAX_SHARE * len(s))
+    if too_much and not any(o[2] == "phrases" for o in owners or ()):
         return []
-    edits = span_edits(src, hyp, keep_spacing=True)
     on = rules.ON  # rule toggles: each voice filter can be switched off alone
-    keep = lambda old, new, rule: not (on["ai-words"] and added_tells(old, new)) and (
+    # "crutial" -> "crucial", "faciliate" -> "facilitate": the writer's own word, spelled right
+    respelled_tell = lambda old, tell: any(SequenceMatcher(None, w.lower(), tell).ratio() >= RESPELLED_TELL for w in _WORD.findall(old))
+    keep = lambda old, new, rule: not (on["ai-words"] and any(not respelled_tell(old, t) for t in added_tells(old, new))) and (
         rule in TABLE_RULES or respelled(old, new) or not (on["formal-tone"] and formalizes(old, new)) and not (on["word-swaps"] and swaps_words(old, new)))
     # the meaning guard holds every edit, whatever the switches (a meaning change is never the writer's style)
-    edits = [{**e, "rule": provenance.rule_of(owners, e["start"], e["end"])} for e in edits]
-    return [e for e in edits if keep(src[e["start"]:e["end"]], e["replacement"], e["rule"])
-            and keeps_meaning(src, e["start"], src[e["start"]:e["end"]], e["replacement"])
-            and (e["rule"] in RESPELLS or not moves_tense(src, e["start"], e["end"], e["replacement"], timed=True))]
+    ruled = lambda e: {**e, "rule": provenance.rule_of(owners, e["start"], e["end"])}
+    passes = lambda e: ((not too_much or e["rule"] == "phrases") and keep(src[e["start"]:e["end"]], e["replacement"], e["rule"])
+                        and (e["rule"] == "phrases" or keeps_meaning(src, e["start"], src[e["start"]:e["end"]], e["replacement"]))  # the table's "duznt" is "doesn't"
+                        and (e["rule"] in RESPELLS or not moves_tense(src, e["start"], e["end"], e["replacement"], timed=True)))
+    edits = []
+    for e in map(ruled, span_edits(src, hyp, keep_spacing=True)):
+        moved(src, edits, e)
+    # side-by-side fixes that don't pass together are judged one by one: one risky word doesn't cost the typos beside it their fixes
+    return [x for e in edits for x in ([e] if passes(e) else filter(passes, map(ruled, word_by_word(src, e))))]
+
+
+def words_apart(src, edits, known):
+    """An edit of several words, as many as before, with a word that only gets a capital or one the dictionary doesn't have (`known`), in parts: each such
+    word alone, so the spelling layer has its say on it ("i cnat" -> "I could", "raning outsid" -> "running outside")."""
+    out = []
+    for e in edits:
+        a, b = src[e["start"]:e["end"]].split(" "), e["replacement"].split(" ")
+        same = lambda i: a[i].lower() == b[i].lower() or re.fullmatch("[a-z]*", a[i]) and not known(a[i])
+        if len(a) != len(b) or len(a) < 2 or not all(a + b) or not any(same(i) for i in range(len(a))):
+            out.append(e)
+            continue
+        at, i = e["start"], 0
+        while i < len(a):
+            j = i + 1
+            while j < len(a) and not same(i) and not same(j):
+                j += 1
+            old, new = " ".join(a[i:j]), " ".join(b[i:j])
+            if old != new:
+                out.append({**e, "start": at, "end": at + len(old), "replacement": new})
+            at, i = at + len(old) + 1, j
+    return out
+
+
+def moved(src, out, e):
+    """`e` added to `out`; a word the table moved ("explain me this" -> "explain this to me") is one fix, not one half that takes it away and one
+    that puts it back."""
+    last = out[-1] if out else None
+    has = lambda e, words: f" {words.lower()} " in f" {e['replacement'].lower()} "
+    gone = lambda e: src[e["start"]:e["end"]].strip() if not e["replacement"].strip() and e["end"] > e["start"] else None
+    if not (last and last["rule"] == e["rule"] == "phrases" and (gone(e) is not None and has(last, gone(e)) or gone(last) is not None and has(e, gone(last)))):
+        out.append(e)
+        return
+    new, end = last["replacement"] + src[last["end"]:e["start"]] + e["replacement"], e["end"]
+    if new.endswith(" ") and src[end - 1:end] == " ":
+        new, end = new[:-1], end - 1
+    out[-1] = {**last, "end": end, "replacement": new, "reason": reason(src[last["start"]:end], new)}
+
+
+def paired(a, b):
+    """The words of an edit beside their replacements ("recieves everyday" -> "receives every day": a word may split in two, or two may join); none if they don't pair up."""
+    def joins(two, one):
+        return len(two) == 2 and "".join(two).lower() == one.lower()
+    i, j, out = 0, 0, []
+    while i < len(a) and j < len(b):
+        m, n = (1, 2) if joins(b[j:j + 2], a[i]) else (2, 1) if joins(a[i:i + 2], b[j]) else (1, 1)
+        out.append((" ".join(a[i:i + m]), " ".join(b[j:j + n])))
+        i, j = i + m, j + n
+    return out if i == len(a) and j == len(b) else []
+
+
+def word_by_word(src, e):
+    """An edit of several words as one edit per changed word; none if the words don't pair up."""
+    a, b = src[e["start"]:e["end"]].split(" "), e["replacement"].split(" ")
+    if len(a) < 2 or not all(a + b) or any(w.lower().replace("’", "'") == "dn't" for w in a):  # "shoul dn't" is one word
+        return []
+    out, at = [], e["start"]
+    for x, y in paired(a, b):
+        if x != y:
+            out.append({**e, "start": at, "end": at + len(x), "replacement": y, "reason": reason(x, y)})
+        at += len(x) + 1
+    return out

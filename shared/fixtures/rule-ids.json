@@ -3,9 +3,9 @@
   "desk": {
    "suggestions": [
     [
-     5,
-     10,
-     "",
+     24,
+     27,
+     "were",
      "grammar-model"
     ]
    ],
@@ -16,9 +16,9 @@
   "browser": {
    "suggestions": [
     [
-     5,
-     10,
-     "",
+     24,
+     27,
+     "were",
      "grammar-model"
     ]
    ],
@@ -211,22 +211,22 @@
   "desk": {
    "suggestions": [
     [
-     10,
-     14,
-     "catch",
-     "real-words"
+     11,
+     15,
+     "soup",
+     "spelling"
     ]
    ],
    "rules": [
-    "real-words"
+    "spelling"
    ]
   },
   "browser": {
    "suggestions": [
     [
-     10,
-     14,
-     "catch",
+     11,
+     15,
+     "soup",
      "spelling"
     ]
    ],

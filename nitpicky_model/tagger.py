@@ -35,7 +35,9 @@ def apply_labels(tokens, labels, transform):
         elif label.startswith("$APPEND_"):
             out += [(text, origin), (label[len("$APPEND_"):], None)]
         elif label.startswith("$REPLACE_"):
-            out.append((label[len("$REPLACE_"):], origin))
+            new = label[len("$REPLACE_"):]
+            # "rely the parents": the model adds "on" and also turns "the" into "on"; the added one is enough
+            out.append((text if out and out[-1] == (new, None) else new, origin))
         elif label == "$DELETE":
             continue
         elif label.startswith("$TRANSFORM_"):

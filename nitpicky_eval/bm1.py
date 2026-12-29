@@ -44,7 +44,7 @@ def pre_class(text, s, e, k):
     start = not re.search(r"\w", text[:s]) or re.search(r"[.!?][\"')\]]*\s+$", text[:s])
     cls = "real" if m.LOWER.fullmatch(w) and spell.known(w) else "unknown" if m.LOWER.fullmatch(w) else \
         "start" if start and m.TITLE.fullmatch(w) else None
-    if cls is None or (cls == "start" and not k["starts"]) or len(w) < max(2, k["min_len"]) or m.skipped(text, s, e):
+    if cls is None or (cls == "start" and not k["starts"]) or len(w) < max(2, k["min_len"]) or m.skipped(text, s, e) or w.lower() in spell.CHAT:
         return None
     if k.get("acronym") and w.islower() and len(w) <= k["acronym"] and not m.VOWEL.search(w.lower()):
         return None

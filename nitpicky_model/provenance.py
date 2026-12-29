@@ -79,7 +79,9 @@ class Trace:
         self._move("".join(out) + self.text[at:], groups)
 
     def owners(self):
-        return [(a, b, next((m[2] for m in self.marks if m[0] <= d and c <= m[1]), DEFAULT)) for a, b, c, d in diff_groups(self.src, self.text)]
+        # a word that goes leaves a space, which may be on the mark's other side
+        at = lambda c, d, near: next((m[2] for m in self.marks if m[0] <= d + near and c <= m[1] + near), None)
+        return [(a, b, at(c, d, 0) or at(c, d, int(c == d)) or DEFAULT) for a, b, c, d in diff_groups(self.src, self.text)]
 
 
     def rules(self):
@@ -99,4 +101,6 @@ NULL = _Null()
 
 
 def rule_of(owners, start, end):
-    return next((r for a, b, r in owners or () if start <= a and b <= end), DEFAULT)
+    # the first owner inside the span, else the first it overlaps: a word that goes takes the space before it or the one after
+    owners = owners or ()
+    return next((r for a, b, r in owners if start <= a and b <= end), None) or next((r for a, b, r in owners if start < b and a < end), DEFAULT)

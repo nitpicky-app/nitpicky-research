@@ -275,6 +275,7 @@ def light(names=LIGHT_SETS):
     from nitpicky_model.easy_wide import wide_kind
     easy_kind = em.easy_kind
     em.easy_kind = lambda old, new, before="", after="": easy_kind(old, new, before, after) or wide_kind(old, new, spell.known)
+    spell.REREAD_KNOWN["on"] = True  # the engines turn it on with the same key
     got = {}
     for name in names:
         pairs = c.pairs_of("ext", name)
@@ -290,6 +291,7 @@ def light(names=LIGHT_SETS):
         got[name]["cap1 changed texts"] = sum(a != b for a, b in zip(arms["off"], arms["on"]))
         print(name, json.dumps(got[name]), flush=True)
     em.easy_kind = easy_kind
+    spell.REREAD_KNOWN["on"] = False
     Path("runs/port-light.json").write_text(json.dumps(got, indent=1), encoding="utf-8")
 
 

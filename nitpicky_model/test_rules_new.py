@@ -47,7 +47,11 @@ def test_over_regular():
            "She layed it down.": "She laid it down.", "He runned home fast.": "He ran home fast.",
            "They have runned a lot.": "They have run a lot.", "I goed there.": "I went there.", "She teached me.": "She taught me.",
            "Two childs played.": "Two children played.", "Teached by wifes.": "Taught by wives.",
-           "Layed out.": "Laid out.", "We buyed bread.": "We bought bread.", "I have eated.": "I have eaten."}
+           "Layed out.": "Laid out.", "We buyed bread.": "We bought bread.", "I have eated.": "I have eaten.",
+           # the participle, the base form and the past, past an adverb and a subject
+           "I have never taked it.": "I have never taken it.", "Have you ever eated here?": "Have you ever eaten here?", "Did you catched it?": "Did you catch it?",
+           "He didn't goed.": "He didn't go.", "I will taked one.": "I will take one.", "I want to buyed it.": "I want to buy it.", "He's goed home.": "He's gone home.",
+           "What I have is what he taked.": "What I have is what he took."}
     for s, want in fix.items():
         assert r.over_regular(s) == want, (s, r.over_regular(s))
     keep = ["She learned fast.", "He hanged the picture.", "The knifes were sharp.",  # real words (dictionary)
@@ -55,8 +59,21 @@ def test_over_regular():
             "The children laid it down.", "Companies", "He wanna go.", "Mans world", "Then Sayd offers help.", "He runs with Layed Jones."]
     for s in keep:
         assert r.over_regular(s) == s, (s, r.over_regular(s))
+    with r.only("overreg"):  # a pre edit too, so it wins over the models
+        assert one("I catched it and she teached me.") == "I caught it and she taught me." and one("Many companys came.") == "Many companys came."
     # the fix must be a dictionary word, the word must not be one
     assert r.over_regular("zzzed") == "zzzed" and r.over_regular("a thesises text") == "a theses text"
+
+
+def test_mend():
+    """Two slips of the models: a missing "been", a verb too many."""
+    for src, old, new, want in MEND:
+        at = src.index(old)
+        assert r.mend(src, [{"start": at, "end": at + len(old), "replacement": new}])[0]["replacement"] == want, (src, new)
+
+
+MEND = [("I am living here since May.", "am", "have", "have been"), ("I am happy since May.", "am", "have", "have"), ("Its realy good.", "Its realy", "It's was really", "It's really"),
+        ("They're here.", "They're", "They're are", "They're are"), ("Theyre late now.", "Theyre late", "They're are late", "They're late"), ("It was fine.", "It was", "It's was", "It's was")]
 
 
 def test_verb_forms():
@@ -369,11 +386,11 @@ def test_contractions_names_paths_foreign_and_toggle():
         assert one("Thanks Im done.") == "Thanks I'm done." and one("So yeah Im fine.") == "So yeah I'm fine.", "a lowercase word before it: no name"
         assert one("Thank you. Dont go.") == "Thank you. Don't go.", "a capital after a stop is a sentence start"
         assert one("Hello there, im making a bot.") == "Hello there, I'm making a bot."
-    # slang with a few unknown words reads as foreign to the layers (a quarter), not to this rule: casual-real-dev row 2465 must stay fixed
-    msg = "I wish boba feit looked cooler. I dont fw his helm."
-    assert spell.foreign(msg), "the layers' own check calls it foreign"
+    # slang with a few unknown words is still English
+    msg = "I wish grogu looked cooler. I dont fw his beskar."
+    assert not spell.foreign(msg), "slang is no other language"
     with r.only("contractions_missing_apostrophe"):
-        assert merge(msg, msg, None) == "I wish boba feit looked cooler. I don't fw his helm."
+        assert merge(msg, msg, None) == "I wish grogu looked cooler. I don't fw his beskar."
     # tied to the toggle "contractions" (the older rule): off there, off here
     with r.only("contractions_missing_apostrophe"):
         with rules.apply({"contractions": False}):
@@ -463,7 +480,7 @@ def test_dup():
     fix = {"There are cases where the the standard checkers fail.": "There are cases where the standard checkers fail.",
            "I want to to go home.": "I want to go home.", "She bought a a car.": "She bought a car.", "It is the end of of the road.": "It is the end of the road.",
            "The the cat sat.": "The cat sat.", "Write the the, and then stop.": "Write the, and then stop.",
-           "Lets see how how many it catches.": "Lets see how many it catches.", "Why why did you go?": "Why did you go?"}
+           "Lets see how how many it catches.": "Lets see how many it catches.", "Why why did you go?": "Why did you go?", "I I think so.": "I think so."}
     keep = ["She had had enough.", "I know that that is true.", "What it is is clear.", "The The are a band.", "Is is a word?", "Paris Paris is nice.",
             "the\nthe", "I like the\r\nthe", "see `the the` here", "http://x.co/the the", "very very good", "no no no", "so so", "Hello, hello.", "the, the",
             "the - the", "the  the", "to-to", "that that", "Bye bye.", "of Of", "Then we saw the The Who show.",

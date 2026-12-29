@@ -36,6 +36,9 @@ def main():
     labels = ["$KEEP", "$TRANSFORM_CASE_CAPITAL", "$REPLACE_have", "$DELETE", "$APPEND_s"]
     out = [t for t, _ in apply_labels(tokens, labels, lambda t, label: t.capitalize())]
     assert out == ["$START", "I", "have", "dog", "s"], out
+    # A word just added is not written a second time over the next one: "rely on the", never "rely on on".
+    out = [t for t, _ in apply_labels([("rely", 0), ("the", 1), ("parents", 2)], ["$APPEND_on", "$REPLACE_on", "$KEEP"], None)]
+    assert out == ["rely", "on", "the", "parents"], out
     # The vote keeps an edit only when enough outputs make it, and leaves the source's own spacing alone.
     src = "She go  to school."
     assert vote(src, ["She goes  to school.", "She goes  to school.", "She go  to the school."]) == "She goes  to school."

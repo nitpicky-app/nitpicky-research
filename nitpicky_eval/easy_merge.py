@@ -11,7 +11,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from nitpicky_model import provenance, rules, rules_new
-from nitpicky_model.edits import apply_edits, span_edits
+from nitpicky_model.edits import apply_edits, span_edits, words_apart
 from nitpicky_model.soundalike import CACHE_TAG, HEAD_DIR
 
 from .__main__ import read_lines
@@ -158,19 +158,53 @@ def document(texts):
     return seen, {w.lower() for w in words if not w.islower()}
 
 
-def spelling_edits(src, taken, detect=None, gate=0.0, doc=None, guard=False):
+class Word(str):
+    """A word of a text and its place, read like a match of WORD."""
+    def __new__(cls, word, at):
+        self = super().__new__(cls, word)
+        self.at = at
+        return self
+
+    group = str.__str__
+
+    def start(self):
+        return self.at
+
+    def end(self):
+        return self.at + len(self)
+
+
+def with_edits(src, edits, start=0):
+    """src with the edits (start, end, replacement) made, and where the character at `start`, outside them, is then."""
+    out, at, to = "", 0, start
+    for a, b, new in sorted(((e[0], e[1], e[2] if len(e) > 2 else src[e[0]:e[1]]) for e in edits), key=lambda e: e[0]):
+        if a < at:
+            continue
+        out += src[at:a] + new
+        at = b
+        if b <= start:
+            to = len(out) + start - b
+    return out + src[at:], to
+
+
+def spelling_edits(src, taken, detect=None, gate=0.0, doc=None, guard=False, last=True):
     """The spelling layer's sure fixes (nitpicky_model.spell.candidates) on words no other edit touches; lists of choices are left
     for the writer and not applied. Words inside handles, tags, paths, addresses and links are skipped.
     doc: document(...) of the whole text (E2), so a word repeated anywhere in it counts as repeated; default: this sentence alone.
     guard (E2): a repeated unknown word is still fixed when the fix is sure and the word is never capitalized in the document
-    (learners repeat their typos, 'excercise' throughout an essay; names are capitalized)."""
+    (learners repeat their typos, 'excercise' throughout an essay; names are capitalized).
+    last: the models' edits are in `taken`, so the second reading (spell.look_alikes) may add its own."""
     from nitpicky_model import spell
     from nitpicky_model.spell import FLAGS, candidates, context_scores
-    words = list(WORD.finditer(src))
+    words = []  # (word, start, end); in "my freind's" the word is "freind"
+    for m in WORD.finditer(src):
+        own = m.group().endswith("'s") and m.group().isascii() and not spell.known(m.group())
+        words.append(Word(m.group()[:-2] if own else m.group(), m.start()))
     # An unknown word the writer uses more than once is a name or a term, not a typo.
     seen, capitalized = doc if doc is not None else document([src])
     code = [c.span() for c in re.finditer(r"`[^`]*`", src)] if FLAGS["skip"] and rules.ON["inline-code"] else []  # flag 8: inline code is the writer's
-    out = []
+    opens = lambda m: spell.opens_sentence(src[:m.start()])
+    out, prose = [], []  # prose: the words no rule below leaves to the writer
     for k, m in enumerate(words):
         if any(a <= m.start() < b for a, b in code):
             continue
@@ -182,33 +216,35 @@ def spelling_edits(src, taken, detect=None, gate=0.0, doc=None, guard=False):
         a = m.start() - len(re.search(r"[A-Za-z-]*\Z", src[:m.start()])[0])
         b = m.end() + len(re.match(r"[A-Za-z-]*", src[m.end():])[0])
         parts = src[a:b].split("-")
-        prose = (FLAGS["hyphen"] and len(parts) > 1 and all(parts) and src[a:b].islower() and all(spell.known(p) for p in parts if p != m.group())
+        compound = (FLAGS["hyphen"] and len(parts) > 1 and all(parts) and src[a:b].islower() and all(spell.known(p) for p in parts if p != m.group())
                  and not re.search(r"[\w@#/\\.:]\Z", src[:a]) and not re.match(r"[\w@/]|\.\w", src[b:]))
         # Part of a name, path or identifier ("conda-forge", "yii2", "waf-samba.bbclass", "@user"): not prose, so left alone.
-        if prose:
+        if compound:
             pass
         elif rules.ON["identifiers"] and (before and (before in "@#/\\.:_-" or before.isdigit()) or after[:1].isdigit() or after[:1] in "_" and after[:1] or (
                 after[:1] in "@/.-" and after[1:2].isalnum())):
             continue
-        if any(m.start() < b and a < m.end() for a, b in taken) or not m.group().isascii():
+        if any(m.start() < b and a < m.end() for a, b, *_ in taken) or not m.group().isascii():
             continue
-        if rules.ON["dropped-g"] and src[m.end():m.end() + 1] in ("'", "’"):  # dialect: "livin'", "rushin'" are the writer's spelling
-            continue
+        w, owns = m.group(), src[m.end() + 1:m.end() + 2] == "s" and not src[m.end() + 2:m.end() + 3].isalnum()  # "my freind's"
+        if rules.ON["dropped-g"] and (src[m.end():m.end() + 1] in ("'", "’") and not owns or len(w) > 4 and w.endswith("in") and not spell.known(w)
+                                      and spell.known(w + "g") and spell.listed_fix(w.lower()) in (None, w + "g")):
+            continue  # dialect: "livin'", "rushin'", "talkin" are the writer's spelling
         if rules.ON["names"] and m.group()[0].isupper() and spell.after_title(src[:m.start()]):  # "Dr. Failey"
             continue
         repeated = seen[m.group().lower()] > 1
         name = m.group().lower() in capitalized and not ("listed_caps" in spell.SP and m.group().lower() in spell.misspellings())  # SP listed_caps: a listed misspelling is no name
         if repeated and rules.ON["repeated-terms"] and not (guard and not name):
             continue
+        prose.append(m)
         # The main tagger reads the whole sentence: "build it with gradle" looks fine to it, "becuase" doesn't.
         if FLAGS["context"] and spell.KEEP_GATE <= 1 and not spell.known(m.group()) and spell.keep_prob(src, m.start()) >= spell.KEEP_GATE:
             continue
-        start = not re.search(r"\w", src[:m.start()]) or re.search(r"[.!?][\"')\]]*\s+$", src[:m.start()])
         context = (lambda options, m=m: context_scores(src, m.start(), m.end(), options)) if FLAGS["context"] else None
         if context is not None:
-            context.where = (src, m.start(), m.end())  # BF1 keep_rerank reads the candidates in place
+            context.where = (src, m.start(), m.end(), last)  # BF1 keep_rerank reads the candidates in place
         found = candidates(m.group(), words[k - 1].group() if k else "", words[k + 1].group() if k + 1 < len(words) else "",
-                           start=bool(start), context=context)
+                           start=opens(m), context=context)
         # Context gate (G14): the browser model's error-detection probability at the word must reach `gate`; it reads the whole
         # sentence, so "their merch guy" or "build it with gradle" look fine to it while "becuase" doesn't.
         if found and found["sure"] and detect is not None and detect(src, m.start(), m.end()) < gate:
@@ -218,7 +254,17 @@ def spelling_edits(src, taken, detect=None, gate=0.0, doc=None, guard=False):
                 or "keep" in spell.SP and spell.keep_prob(src, m.start()) >= spell.SP_KEEP):
             continue
         if found and found["sure"]:
-            out.append({"start": m.start(), "end": m.end(), "replacement": found["words"][0], "rule": "spelling"})
+            out.append({"start": m.start(), "end": m.end(), "replacement": spell.NAME_OF.get(found["words"][0], found["words"][0]), "rule": "spelling"})  # "febuary": "February"
+    if last and FLAGS["context"] and "keep_rerank" in spell.BF:
+        for m in prose:
+            options = spell.look_alikes(m.group(), opens(m), next((x.group().lower() for x in words if x.start() >= m.end()), ""))
+            if not options:
+                continue
+            read, at = with_edits(src, taken, m.start())  # the sentence with its other fixes made: "hapened to your cra" says little about "cra"
+            p = [spell.keep_prob(read[:at] + x + read[at + m.end() - m.start():], at, capital=True, own=x == m.group()) for x in (m.group(), *options)]
+            if (best := spell.reread_pick(m.group(), options, p)) and not any(m.start() < e["end"] and e["start"] < m.end() for e in out):
+                out.append({"start": m.start(), "end": m.end(), "replacement": best, "rule": "spelling"})
+        out.sort(key=lambda e: e["start"])
     return out
 
 
@@ -397,6 +443,15 @@ def runons():
         # flag_min 0.6: a leftover 25+ stretch is flagged only where the model sees a likely mark .
         RUNONS.append(RunOns(scorer=PunctHead(), flag_min=0.6))
     return RUNONS[0]
+
+
+def keeps_be(src, e):
+    """"he is lisening" -> "he listening" took a word the sentence needs: after a pronoun, only the -ing word changes."""
+    be, _, word = src[e["start"]:e["end"]].partition(" ")
+    if (word and " " not in word and be in ("am", "is", "are", "was", "were") and " " not in e["replacement"] and e["replacement"].endswith("ing")
+            and src[:e["start"]].lower().split()[-1:] in ([w] for w in ("i", "he", "she", "it", "we", "you", "they"))):
+        return {**e, "start": e["start"] + len(be) + 1}
+    return e
 
 
 def unglue(src, e):
@@ -672,6 +727,15 @@ def capital_demo():
     assert capital_after_new_stop("it ends. then more", "it ends. then more") == "it ends. then more"  # the writer's own
 
 
+# Verbs that agree with their subject, the subjects that take the plural one, and "Where you going": merge's misread()
+TO_ING = set("forward used close closer committed dedicated addicted opposed accustomed devoted objected object admitted resorted".split())  # their "to" takes an -ing form ("I look forward to seeing you")
+MONTHS = set("January February March April May June July August September October November December".split())
+DAY = re.compile(r" \S+ (?:the )?[0-9]{1,2}(?:st|nd|rd|th)?\b")  # a month and its day: "febuary 3rd"
+AGREES = {"am", "is", "are", "was", "were", "has", "have", "do", "does", "don't"}
+PLURAL_SUBJECTS = {"i", "you", "we", "they"}
+ASKS_WHERE = re.compile(r" (?:you|they|we) [a-z]+ing\b", re.I)
+
+
 def merge(src, base, easy, spelling=False, runon=False, comma=None, quote_guard=False, sound=None, easy_kinds=None, possessive=None,
           voice_guard=False, doc=None, spell_guard=False, after_stop=False, trace=None):
     """quote_guard: no edit adds or removes a quote mark. In the extension, which edits sentences inside a paragraph, a stray quote at
@@ -708,7 +772,7 @@ def merge(src, base, easy, spelling=False, runon=False, comma=None, quote_guard=
     spells = spelling and on["spelling"]
     # Flag 10: on a word missing from the dictionary, the spelling layer's sure fix goes first, so a model's guess
     # there ("maner" -> "way", later dropped by a filter) can't block "manner".
-    first = spelling_edits(src, [], doc=doc, guard=spell_guard) if spells and FLAGS["spell_first"] else []
+    first = spelling_edits(src, [], doc=doc, guard=spell_guard, last=False) if spells and FLAGS["spell_first"] else []
     # SPELL_FIRST "nonword": only where the model's own replacement isn't a word ("dotn" -> "n't"); "all": every clash.
     from nitpicky_model.spell import SPELL_FIRST
     word = lambda w: known(w) and w.lower() not in ("n't", "'s", "'re", "'ve", "'ll", "'d", "'m")  # a clitic alone is no word
@@ -717,7 +781,8 @@ def merge(src, base, easy, spelling=False, runon=False, comma=None, quote_guard=
     raw = span_edits(src, base)
     if rules_new.RULES["gate_repeat"] and any(rules_new.drops_pair(src, e) for e in raw):
         raw = []  # The model deleted both copies of a repeated word, so its other edits of this sentence are not trusted
-    main = [agree(src, unglue(src, e), cands) for e in raw if same_quotes(e) and not (voice_guard and voice_held(src, e))]
+    raw = words_apart(src, raw, known)
+    main = [agree(src, unglue(src, keeps_be(src, e)), cands) for e in raw if same_quotes(e) and not (voice_guard and voice_held(src, e))]
     # provenance.py: the rule of each edit; a model edit that only passes the quote guard through rule "stray-quote"'s exception is that rule's
     stray = lambda e: quote_guard and QUOTE_TRAIL["on"] and quotes(src[e["start"]:e["end"]]) != quotes(e["replacement"])
     main = [{"rule": "stray-quote" if stray(e) else "grammar-model", **e} for e in main]
@@ -729,18 +794,49 @@ def merge(src, base, easy, spelling=False, runon=False, comma=None, quote_guard=
     has_caps = bool(doc[1]) if doc is not None else any(c.isupper() for c in src)  # the lower guard's test (also used at the end)
     pre, main, first = rules_new.fold_contractions(src, rules_new.pre_edits(src, has_caps), main, first)
     pre = rules_new.keep_model_capital(src, pre, main + first)  # The apostrophe fix keeps a capital the model gave the same word
-    table = [e for e in rules_new.phrase_edits(src, has_caps, main + first) if not any(over(p, e) for p in pre)]  # G3b, G3c: the table's fixes, over the models'
+    phrases = rules_new.phrase_edits(src, has_caps, main + first)
+    pre = [p for p in pre if not (src[p["start"]:p["end"]].lower() in rules_new.irregular_table() and any(over(p, e) for e in phrases))]  # "a womans hat" is "a woman's hat", not "a women hat"
+    table = [e for e in phrases if not any(over(p, e) for p in pre)]  # G3b, G3c: the table's fixes, over the models'
     pre, main = pre + table, [e for e in main if not rules_new.echoes(src, e, table)]
     first = pre + [f for f in first if not any(over(p, f) for p in pre)]
-    kept = first + [e for e in main if not any(over(e, f) for f in first)]
+
+    def misread(e):
+        """The model read the misspelled word: its "is" for "are" after "Yuo" agrees with nothing once that is "You". And "Where you going?" asks where, not were."""
+        old, new = src[e["start"]:e["end"]].lower(), e["replacement"].lower()
+        rest, tail, after = src[e["end"]:], new.rstrip(), e["start"] + len(old.rstrip()) + 1
+        adds = lambda a: tail == old.rstrip() + a
+        before = src[:e["start"]].lower().split()
+        if (new == old + "'s" and rest.lstrip().startswith("ap") and "ointment" in rest  # "a dentist appointment" is right as it is
+                or new and any(w in spell.IN_LIST["slang"] and w not in new for w in old.split(" "))
+                or (adds(" a") or adds(" an")) and any(f["start"] == after for f in phrases)  # "gave me sum money": no "a" before the table's "some"
+                or (adds(" do") or adds(" did")) and any(f["start"] in (e["end"], e["end"] + 1) for f in phrases)  # "I not know": the table adds the "do"
+                # "and why did she gave her away": one fix is enough, the table's "give"
+                or old.strip() == "did" and not new.strip() and any(e["end"] <= f["start"] <= e["end"] + 8 for f in phrases)
+                # "be quite please" and "ask a questions", where the table's fix leaves "please" and "a" right
+                or old == "please" and new == "pleased" and any(f["end"] + 1 == e["start"] for f in phrases)
+                or not new.strip() and old.strip() in ("a", "an") and any(f["start"] in (e["end"], e["end"] + 1) for f in phrases)
+                or old == "to" and new == "too" and spell.name_next(rest)  # "move it to thrusday": no "too" before a name
+                # "in febuary 1998": "on" is for a day
+                or old == "in" and new == "on" and any(f["start"] == e["end"] + 1 and f["replacement"] in MONTHS for f in first) and not DAY.match(rest)
+                # "I want to go to spaen": no "a Spain"
+                or any(adds(a) and any(f["start"] == after and spell.is_name(f["replacement"]) and not (a == " the" and f["replacement"].endswith("s")) for f in first)
+                       for a in (" a", " an", " the"))
+                # "uncomfortable to leave": "leaving" would take the "to" away too; it only follows "looking forward to" and the like
+                or new.endswith("ing") and not old.endswith("ing") and before[-1:] == ["to"] and not set(before[-2:-1]) & TO_ING
+                # "He is lisening": nothing is wrong with "is" once the word after it is "listening"
+                or not new.strip() and old.strip() in AGREES and any(e["end"] <= f["start"] <= e["end"] + 1 and f["replacement"].endswith("ing") for f in first)):
+            return True
+        return old == "where" and new == "were" and bool(ASKS_WHERE.match(src[e["end"]:])) or old in AGREES and new in AGREES and any(
+            f["end"] + 1 == e["start"] and f["replacement"].lower() in PLURAL_SUBJECTS for f in first)
+    kept = rules_new.mend(src, first + [e for e in main if not misread(e) and not any(over(e, f) for f in first)])
     taken = [(e["start"], e["end"]) for e in kept]
     free = lambda e: not any(e["start"] < b and a < e["end"] or e["start"] == a for a, b in taken)
     for e in rules_new.whose_edits(src) if on["soundalike"] else []:  # "Who's car is" -> "Whose car is"
-        if free(e):
+        if not misread(e) and free(e):
             kept.append(e)
             taken.append((e["start"], e["end"]))
     for e in sound or []:
-        if free(e) and sound_ok(src, e) and ("p" not in e or e["p"] >= head_threshold(e["set"])):
+        if not misread(e) and free(e) and sound_ok(src, e) and ("p" not in e or e["p"] >= head_threshold(e["set"])):
             e = {k: e[k] for k in ("start", "end", "replacement")} | {"rule": "soundalike"}
             kept.append(e)
             taken.append((e["start"], e["end"]))
@@ -752,17 +848,32 @@ def merge(src, base, easy, spelling=False, runon=False, comma=None, quote_guard=
     before = lambda e: (re.findall(r"[\w']+", src[:e["start"]]) or [""])[-1]
     for e in (agree(src, unglue(src, e), cands) for e in span_edits(src, easy) if same_quotes(e)) if easy is not None else []:
         kind = easy_kinds or easy_kind
-        if (kind(src[e["start"]:e["end"]], e["replacement"]) if easy_kinds else kind(src[e["start"]:e["end"]], e["replacement"], before(e), src[e["end"]:])) and free(e) and not rules_new.echoes(src, e, table):
+        if (kind(src[e["start"]:e["end"]], e["replacement"]) if easy_kinds else kind(src[e["start"]:e["end"]], e["replacement"], before(e), src[e["end"]:])) and not misread(e) and free(e) and not rules_new.echoes(src, e, table):
             if e.get("rule") != "soundalike":  # a run-on split by a lone stop is rule "split-stops", the easy model's other edits "easy-model"
                 lone = SPLIT_STOPS["on"] and lone_stop(src[e["start"]:e["end"]], e["replacement"], before(e), src[e["end"]:])
                 e = {**e, "rule": "split-stops" if lone else "easy-model"}
             kept.append(e)
             taken.append((e["start"], e["end"]))
     if spelling:
-        spelled = spelling_edits(src, taken, doc=doc, guard=spell_guard) if on["spelling"] else []  # E2: document counts and the typo guard
-        kept += spelled
+        if on["spelling"]:  # E2: document counts and the typo guard
+            # an edit that only gives a word its capital doesn't stop the word's fix ("wat" -> "Wat": "What")
+            capital = lambda e, old: re.fullmatch("[A-Za-z]+", old) and old != e["replacement"] and old.lower() == e["replacement"].lower()
+            capitals = [e for e in kept if capital(e, src[e["start"]:e["end"]])]
+            kept = [e for e in kept if e not in capitals]
+            spelled = spelling_edits(src, [(e["start"], e["end"], e["replacement"]) for e in kept], doc=doc, guard=spell_guard)
+            for c in capitals:
+                f = next((f for f in spelled if c["start"] < f["end"] and f["start"] < c["end"]), None)
+                if f:
+                    f["replacement"] = f["replacement"][:1].upper() + f["replacement"][1:]
+                else:
+                    kept.append(c)
+            kept += spelled
         if FIX_CONTRACTIONS:
-            kept += contraction_edits(src, taken + [(e["start"], e["end"]) for e in spelled])
+            kept += contraction_edits(src, [(e["start"], e["end"]) for e in kept])
+    # "how old is you brother": once "you" is "your", nothing asks for "are"
+    old = lambda e: src[e["start"]:e["end"]].lower()
+    your = {e["start"] for e in kept if old(e) == "you" and e["replacement"].lower() == "your"}
+    kept = [e for e in kept if not (e["end"] + 1 in your and (old(e), e["replacement"].lower()) in (("is", "are"), ("was", "were")))]
     trace.edits(kept)
     out = " ".join(apply_edits(src, sorted(kept, key=lambda e: e["start"])).split())
     trace.step(out)
@@ -776,6 +887,9 @@ def merge(src, base, easy, spelling=False, runon=False, comma=None, quote_guard=
         out = re.sub(r"(?<!\.)\.\.(?!\.)", ".", out)
     out = capital_after_new_stop(src, out)
     trace.step(out)
+    if out != src:  # the table again, on the words the other fixes made: "yuor welcome" -> "your welcome" -> "you're welcome"
+        out = apply_edits(out, [e for e in rules_new.phrase_edits(out, has_caps, []) if e["rule"] == "phrases"])
+        trace.step(out, "phrases")
     if comma is not None:
         out = comma_edits(src, out, comma)
     out = runons().fix(out) if runon else out

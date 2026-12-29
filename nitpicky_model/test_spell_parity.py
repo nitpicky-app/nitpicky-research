@@ -6,7 +6,7 @@ Context ranking reads the main tagger's label probabilities at the word. Every s
 (spell.label_probs, the context model) and the JS and Rust rank from that copy, so float noise between model runtimes can't move a
 margin-0 choice here (test_correct_parity covers the engines' own passes).
 
-Three arms. sp0 is the pinned one above (data/onnx/browser2-heads/spelling.json, no sp / bf keys). sp1 and sp_browser
+Four arms. sp0 is the pinned one above (data/onnx/browser2-heads/spelling.json, no sp / bf keys). sp1 and sp_browser
 run data/onnx/se2-heads/spelling.json (the `sp`, `sp_browser`, `sp_common`, `sp_foreign_min` and `bf` keys: spell.SP1 / spell.SP_BROWSER and
 BF1's keep_rerank) with the desktop's (`desk`) or the extension's (`browser`) set: the SP filter on sure fixes (spell.sp_leave / sp_same),
 the message-level foreign check, and BF1's rerank, which asks the main tagger for the keep probability of the top 8 candidates in place.
@@ -34,11 +34,13 @@ from pathlib import Path
 
 from nitpicky_eval.easy_merge import document, spelling_edits
 from nitpicky_model import rust_engine
+from nitpicky_model.test_everyday import FIX, KEEP
 
 EXTENSION = Path("extension/public").resolve()
 DATA = Path("data/onnx/browser2-heads/spelling.json")
 SE2_DATA = Path("data/onnx/se2-heads/spelling.json")
 DOCS = [
+    *([s] for s in (*FIX, *KEEP)),  # everyday slips, and sentences that only look like them
     ["I like excercise a lot.", "My excercise is long.", "We ate at Puerquitour today.", "Puerquitour is great."],
     ["Excercise is good.", "I like excercise.", "I recieved the leter yesterday."],
     ["I do excercise and more excercise.", "Thats the plan, becuase I said so."],
@@ -49,6 +51,9 @@ DOCS = [
     # names the dictionary has only capitalized, chat slang, foreign words
     ["imma go home now", "my son jaxon is five", "srsly tho, that was wild", "love you fam", "can you send me smth",
      "pero no se que hacer", "das ist so schoen hier", "omw, ppl are waiting", "bruh that was lowkey funny"],
+    # The second reading: short words, first words and (the light arm) dictionary words, against their look-alikes; names and lowercase style stay
+    ["Helo there! How you dong lad?", "Hw are you doing today?", "I ahve a question fo you.", "Thsi is teh best cofee ever.", "Can yuo send me teh file?", "i dont konw waht to do"],
+    ["Thay went to teh shop.", "Im goin home, ma.", "I ma here now.", "My freind Alls lives in Hw.", "We stayed at teh hotle fro three days.", "She is form Spain.", "Ot is raining."],
     # long words: two-letter edits are skipped above LONG_WORD letters, so a keysmash can't stall the engine
     [("asdfghjklqwertyuiopzxcvbnm" * 4)[:81] + " lol.", "That was counterrevolutionaires, innternationalizationss."],
     # Coinages keep their affix, a new first letter or 3+ changes needs a clear win
@@ -76,7 +81,30 @@ PF = {"spLeave": ["gow", "vid", "Gow", "rlly", "pfp", "ttrpgs", "becuase", "acur
                  ["feedbacks", "feedback"]],
       "foreign": ["Flamengo fez 21 faltas jogando contra o Boavista, quase o dobro do adversario.", "I dont drink but thats a funny remark",
                   "Em sap molt greu pero avui ja no ho puc fer millor.", "@a @b see https://x.co/abc for the fix", "Was im Winter oefter mal wandern sollte",
-                  "Ara toca dinar! Gràcies a tots i totes!", "pero no se que hacer"],
+                  "Ara toca dinar! Gràcies a tots i totes!", "pero no se que hacer",
+                  "Me declaro mestiza", "no se que hacer hoy", "Hola amigo, como estas hoy?", "gracias por todo mi hermano", "esta noche vamos a comer pizza con la familia",
+                  "la persona mas importante es mi madre", "que pena, no me gusta nada", "muchas gracias for the help", "vamos a la playa this weekend",
+                  "te quiero mucho mi amor", "Flamengo fez 21 faltas jogando contra o Boavista, quase o dobro do adversario.", "eu gosto muito de musica",
+                  "bom dia, tudo bem com voce?", "on va au cinema ce soir", "je ne sais pas quoi faire", "merci beaucoup pour le cadeau", "bonjour tout le monde",
+                  "c'est la vie mon ami", "ich habe heute keine zeit", "das ist gut, danke", "wir gehen morgen in die stadt", "guten morgen, wie geht es dir",
+                  "mein bruder ist im garten", "ik ga morgen naar de markt", "dank je wel voor alles", "het weer is mooi vandaag", "domani andiamo al mare",
+                  "la mia famiglia e molto grande", "grazie mille per la cena", "come stai oggi, tutto bene?", "yaar kya scene hai today", "kal milte hai office me",
+                  "bhai party kab hai", "mujhe nahi pata what to do", "jag vet inte vad jag ska", "tack for maten den var god", "selamat pagi semua", "apa kabar kawan lama",
+                  "kumusta ka na kaibigan", "salam alaikum brother kif halak", "inshallah bukra we go", "nie wiem co robic dzisiaj", "dziekuje bardzo za pomoc",
+                  "arigato gozaimasu for the gift", "ohayo minna how are you", "we ate tacos al pastor con salsa verde", "he said mi casa es su casa",
+                  "la vida loca is a great song", "schadenfreude ist eine schone sache", "ordem e progresso no brasil", "we gaan morgen naar huis",
+                  "de kinderen spelen buiten in de tuin", "to jest moja ulica", "she is my hermana, muy simpatica", "he told me ni hao ma",
+                  "my abuela makes the best tamales and mole poblano", "the chai at my dadi's house, bahut accha", "we had bandeja paisa and arepas con queso",
+                  "you are so kawaii desu ne", "hey waht time does the store close", "i cnat find my keys anywere", "Im runing late, be their in ten",
+                  "did you se the game last nihgt?", "my phoen died sorry", "Can we rescedule for tommorow?", "she sad she would be here by now",
+                  "what are yuo dong this weekend?", "the wether is realy nice today", "I hvae a doctors appointment at three.", "We shoud order pizza tonigt.",
+                  "let me knwo when you get home", "i tihnk we took a wrong trun", "Its to cold to go out side.", "Do you wnat to watch a moive?", "he didnt anser my cal",
+                  "Your the best, thank you som uch!", "where did you prak the car", "I ned to finsh this by friday", "Teh meeting was moved to next weak.",
+                  "Please snd me the adress.", "im so hungrey right now", "We are gong to the beech tomorrow.", "He runed all the way home.",
+                  "can you pik up some bred on the way", "I forgott my passwrod again.", "Thnak you for you help yesterday.", "what hapened to your cra?",
+                  "The food was deliciuos but the servise was slow.", "i havent herd from him since monday", "Good mroning, how did you sleap?", "is this teh right plcae?",
+                  "She is bettr then me at chess.", "i cant beleive its allready december", "we ned mroe milk", "Could yuo turn donw the music?",
+                  "The trian leaves at sevne.", "i boght you a presnet", "Have a good wekend!", "I am looking foward to meeting you."],
       "affix": [["unfollowed", "followed"], ["reroll", "enroll"], ["dedicatedly", "dedicated"], ["recommand", "recommend"], ["untill", "until"],
                 ["finially", "finally"], ["stay", "say"], ["unfollowed", "un followed"], ["Unfollowed", "Followed"]],
       "ends": [["i love the new version", "i love the new version."], ["do u have a cat", "do u have a cat?"],
@@ -101,6 +129,7 @@ const S = globalThis.NitpickySpell, G = globalThis.NitpickyGrammar;
 globalThis.NITPICKY_TIER = process.argv[6] || undefined;
 S.load(JSON.parse(fs.readFileSync(process.argv[3], "utf8")));
 const input = JSON.parse(fs.readFileSync(process.argv[5], "utf8"));
+S.setRereadKnown(!!input.known);
 // BF1's keep probabilities: Python's, by (candidate sentence, word start); asking for one Python didn't is an error
 const table = new Map(input.keep.map(([s, k, p]) => [s + "|" + k, p]));
 const keep = S.bf().keep_rerank ? (sentences, start) => sentences.map((s) => {
@@ -190,6 +219,7 @@ ARMS = {  # name -> (spelling.json, spell.SP, spell.BF, the tier the engines run
     "sp0": (DATA, frozenset(), set(), None),
     "sp1": (SE2_DATA, "SP1", "BF1", "desk"),
     "sp_browser": (SE2_DATA, "SP_BROWSER", "BF1", "browser"),
+    "light": (SE2_DATA, "SP_BROWSER", "BF1", "browser"),  # with spell.REREAD_KNOWN, as config.json's "easy_wide" turns it on
 }
 
 
@@ -239,10 +269,11 @@ def arm(name, labels, label2id, rust):
     path, sp, bf, tier = ARMS[name]
     spell.SP.clear(), spell.SP.update(getattr(spell, sp) if isinstance(sp, str) else sp)
     spell.BF.clear(), spell.BF.update(getattr(spell, bf) if isinstance(bf, str) else bf)
+    spell.REREAD_KNOWN["on"] = name == "light"
     kept, real = {}, spell.keep_prob
 
-    def spy(sentence, start):  # BF1's keep probability, recorded for the engines
-        kept[(sentence, start)] = p = real(sentence, start)
+    def spy(sentence, start, capital=False, own=False):  # BF1's keep probability, recorded for the engines
+        kept[(sentence, start)] = p = real(sentence, start, capital, own)
         return p
     spell.keep_prob = spy
     try:
@@ -264,7 +295,7 @@ def arm(name, labels, label2id, rust):
     with tempfile.TemporaryDirectory() as tmp:
         script, answers, given = Path(tmp, "run.js"), Path(tmp, "answers.json"), Path(tmp, "input.json")
         script.write_text(SCRIPT, encoding="utf-8")
-        given.write_text(json.dumps({"docs": DOCS, "labels": labels, "label2id": label2id, "words": words[:20], "keysmash": KEYSMASH, "pf": PF,
+        given.write_text(json.dumps({"docs": DOCS, "labels": labels, "label2id": label2id, "words": words[:20], "keysmash": KEYSMASH, "pf": PF, "known": spell.REREAD_KNOWN["on"],
                                      "keep": [[s, k, p] for (s, k), p in kept.items()]}), encoding="utf-8")
         if rust:
             rust_engine.run("spell", str(path.resolve()), str(answers), str(given), *([tier] if tier else []))
@@ -279,16 +310,15 @@ def arm(name, labels, label2id, rust):
     assert got["viaEngine"] == adopted, json.dumps({"got": got["viaEngine"], "expected": adopted})[:2000]
     assert any(expected), "the cases must exercise at least one fix"
     for key, want in pf_want.items():
-        if name == "sp0" and key in ("spLeave", "foreignText"):
-            continue  # the SP0-era file has no sp keys: spLeave is always False there (and Python's SP is empty)
+        if name == "sp0" and key in ("spLeave", "foreign", "foreignText"):
+            continue  # the SP0-era file has no sp keys and no list of slips: spLeave is always False there (and Python's SP is empty)
         assert got["pf"][key] == want, f"{name} {key}: " + json.dumps({"got": got["pf"][key], "want": want}, ensure_ascii=False)
     assert pf_want["foreign"][:3] == [True, False, True] and pf_want["affix"][:4] == [False, False, False, True], pf_want
     pf_fixed = {e["replacement"] for es in adopted[-8:] for e in es}
     # left on purpose: "aprodites" -> "parodies" wins by more than RISKY_GAP; "dedicatedly" -> "delicately" keeps "-ly"
     assert not {"followed", "enroll", "dedicated", "cuisine", "cans", "socket"} & pf_fixed and "recommend" in pf_fixed, pf_fixed
     fixed = {e["replacement"] for es in adopted for e in es}
-    # (SP1 leaves "cach", seen 10+ times in web text, so only the sp0 arm must fix "catch")
-    assert ({"literally", "don't"} | ({"catch"} if name == "sp0" else set())) <= fixed, f"the owner's typos must be fixed: {sorted(fixed)}"
+    assert {"literally", "don't"} <= fixed, f"the owner's typos must be fixed: {sorted(fixed)}"
     if "listed_caps" in spell.SP:  # the Nowdays doc: the part's fixes are on in this arm, and only the listed words
         assert {"Nowadays", "Exercise"} <= fixed and not {"Alessandro", "Puerquitour"} & fixed, sorted(fixed)
     else:  # the SP0 arm: the part is off
@@ -301,6 +331,7 @@ def arm(name, labels, label2id, rust):
     print(f"{name}: {len(expected)} cases identical, and {len(adopted)} through the engine's path "
           f"({len(kept)} keep probabilities asked of the tagger by Python); pf helpers equal; SP {sorted(spell.SP)}, BF {sorted(spell.BF)}")
     spell.SP.clear(), spell.BF.clear()
+    spell.REREAD_KNOWN["on"] = False
 
 
 if __name__ == "__main__":

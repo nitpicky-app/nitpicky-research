@@ -31,7 +31,7 @@ from .max import voice
 SETS = ("cweb-tune", "casual", "conll14", "bea19-dev")
 # Where Python's Unicode \b (max.py) and the JS's ASCII one disagree: a contraction, a casual word or a tell against an accented letter.
 EXTRA = [("Chloé'd like it.", "Chloé would like it."), ("Zoë'll come too.", "Zoë will come too."),
-         ("I said okã then left.", "I said oka then left."), ("We use Ïleverage here.", "We use leverage here.")]
+         ("I said okã then left.", "I said oka then left."), ("We use ÏÏÏÏÏÏleverage here.", "We use leverage here.")]
 
 
 def pairs():

@@ -34,6 +34,7 @@ discourse_markers.rs. The edits semi, split and too fix cases Harper's demo text
 No Harper code or data is copied: the lists below are written here, and the tests are ours.
 """
 import json
+import math
 import re
 import unicodedata
 from contextlib import contextmanager
@@ -184,18 +185,24 @@ def regular_forms(base):
 
 
 @lru_cache(maxsize=1)
+def irregular_verbs():
+    """[[base, past, participle], ...] from irregulars.json."""
+    return json.loads((Path(__file__).resolve().parents[1] / "shared" / "irregulars.json").read_text(encoding="utf-8"))["verbs"]
+
+
+@lru_cache(maxsize=1)
 def irregular_table():
-    """{wrong form: (right past, right participle)} for verbs, {wrong: (right plural, right plural)} for nouns, from irregulars.json."""
+    """{wrong form: (right past, right participle, base)} for verbs, {wrong: the right plural three times} for nouns, from irregulars.json."""
     data = json.loads((Path(__file__).resolve().parents[1] / "shared" / "irregulars.json").read_text(encoding="utf-8"))
     table = {}
     for base, past, pp in data["verbs"]:
         if base == "be":
             continue
         for wrong in regular_forms(base):
-            table.setdefault(wrong, (past, pp))
+            table.setdefault(wrong, (past, pp, base))
     for sg, pl in data["nouns"]:
         for wrong in (sg + "s", sg + "es"):
-            table.setdefault(wrong, (pl, pl))
+            table.setdefault(wrong, (pl, pl, pl))
     return table
 
 
@@ -203,31 +210,79 @@ def keep_case(word, right):
     return right.upper() if len(word) > 1 and word.isupper() else right.capitalize() if word[:1].isupper() else right
 
 
+# The words irregular_form looks past ("have you ever finded") and the ones a base form follows ("did he goed", "will taked")
+PASSED = set("never ever already just always not also even only really still often almost all".split())
+SUBJECTS = {"i", "you", "he", "she", "it", "we", "they"}
+BASE_AFTER = set("do does did don't doesn't didn't dont doesnt didnt can could will would shall should must may might can't won't cannot couldn't wouldn't shouldn't".split())
+
+
+def irregular_form(before, forms):
+    """The form of an irregular verb (past, participle, base) that fits after `before`: the participle after have / be / get, the base form after
+    do / did, a modal or "to", else the past."""
+    past, pp, base = forms
+    clause = re.split(r'[.,;:!?()"\n]', before)[-1].lower().replace("’", "'")
+    subject = False
+    for w in reversed(re.findall(r"[\w']+", clause)[-4:]):
+        tail = w.rsplit("'", 1)[1] if "'" in w else None
+        if w in BASE_AFTER or not subject and (w in ("to", "let's") or tail == "ll"):
+            return base
+        if w in AUX or tail in ("ve", "d", "s", "re", "m"):
+            return pp if not subject or w in ("have", "has", "had") else past
+        if w in SUBJECTS and not subject:
+            subject = True
+        elif w not in PASSED:
+            break
+    return past
+
+
+def over_regular_word(text, start, w):
+    """over_regular for the word w at `start` of text: its right form, or None when it is no over-regularized one."""
+    from nitpicky_model.spell import known
+    lw, before = w.lower(), text[:start]
+    if not (w.islower() or w.istitle()) or known(lw) or before.count("`") % 2:
+        return None
+    if w.istitle() and re.search(r"[^.!?\"'(\s]\s*$", before):  # a name in mid-sentence ("Sayd")
+        return None
+    if lw in irregular_table():
+        right = irregular_form(before, irregular_table()[lw])
+    elif re.fullmatch(r"[a-z]+[^aeiouy]ys", w) and known(lw[:-1]):
+        right = lw[:-2] + "ies"
+    else:
+        return None
+    return keep_case(w, right) if known(right) else None
+
+
+def irregular_edits(masked):
+    """The words of the masked sentence in the table of irregular forms, fixed before the models' and the spelling layer's edits
+    ("catched" -> "caught", not "cached")."""
+    found = ((m, over_regular_word(masked, m.start(), m[1])) for m in WORD_BARE.finditer(masked) if m[1].lower() in irregular_table())
+    return [{"start": m.start(), "end": m.end(), "replacement": right, "rule": "overreg"} for m, right in found if right]
+
+
 def over_regular(text):
     """An over-regularized irregular form -> the right form, only when the word is not in the dictionary and the right form is. Verbs with
     different past and participle: the participle after have / be / get, else the past. Also the productive plural: consonant + "ys" -> "ies"."""
-    from nitpicky_model.spell import known
-    table = irregular_table()
+    return verb_forms(WORD_BARE.sub(lambda m: over_regular_word(text, m.start(), m[1]) or m[1], text))
 
-    def fix(m):
-        w = m[1]
-        lw = w.lower()
-        if not (w.islower() or w.istitle()) or known(lw) or text[:m.start()].count("`") % 2:
-            return w
-        if w.istitle() and re.search(r"[^.!?\"'(\s]\s*$", text[:m.start()]):  # a name in mid-sentence ("Sayd")
-            return w
-        if lw in table:
-            past, pp = table[lw]
-            prev = (re.findall(r"[\w']+", text[:m.start()]) or [""])[-1].lower()
-            right = pp if prev in AUX else past
-        elif re.fullmatch(r"[a-z]+[^aeiouy]ys", lw):
-            right = lw[:-2] + "ies"
-            if not known(lw[:-1]):
-                return w
-        else:
-            return w
-        return keep_case(w, right) if known(right) else w
-    return verb_forms(WORD_BARE.sub(fix, text))
+
+def mend(src, edits):
+    """Two slips of the models, mended: "am living" -> "have living" lacks its "been", and "Its realy good" -> "It's was really good" has a verb too many."""
+    def next_ing(e):
+        after = src[e["end"]:]
+        if len(after) - len(after.lstrip(" ")) != 1:
+            return False
+        words = next((f["replacement"] for f in edits if f["start"] == e["end"] + 1), after[1:]).split()
+        return bool(words) and len(words[0]) > 4 and words[0].endswith("ing")
+
+    def fix(e):
+        old, new = src[e["start"]:e["end"]].lower(), e["replacement"]
+        if old in ("am", "is", "are", "'m", "'re") and new in ("have", "has", "'ve") and next_ing(e):
+            new += " been"
+        for clitic, verb in (("'s", "was"), ("'s", "is"), ("'re", "are"), ("'re", "were")):
+            if verb not in old.split(" "):
+                new = new.replace(f"{clitic} {verb} ", f"{clitic} ")
+        return {**e, "replacement": new}
+    return [fix(e) for e in edits]
 
 
 # "he/she/it don't" -> "doesn't" (the pronoun right before it; the writer's capitals and
@@ -462,7 +517,8 @@ def contraction_edits(masked):
 
 
 # A misspelled negative ("did'nt", "doens't", "didnot"; edits.misspelled_negative). Models read it as its verb ("did"), so it is a pre edit.
-NEGATIVE_WORD = re.compile(r"(?<![\w@#/\\.'’-])[A-Za-z]+(?:['’][A-Za-z]+)*['’]?(?![\w'’/\\@-]|\.\w)")
+# not the end of a split word ("shoul dn't": the split rule's)
+NEGATIVE_WORD = re.compile(r"(?<![\w@#/\\.'’-])(?<![HhCcWw]oul )[A-Za-z]+(?:['’][A-Za-z]+)*['’]?(?![\w'’/\\@-]|\.\w)")
 OPEN_QUOTE = re.compile(r"(?<!\w)['‘](?=\w)")
 ENDS_NEGATIVE = re.compile(r"(?:n['’]t|\bnot|cannot)$", re.I)
 ONE_NEGATIVE = re.compile(r"[A-Za-z]+n['’]t$", re.I)
@@ -491,10 +547,15 @@ SMALL_I = re.compile(r"(?<![\w'’@#/.-])i(?![\w@#/.-])")
 
 
 @lru_cache(None)
+def phrases_json():
+    return json.loads((Path(__file__).resolve().parents[1] / "shared" / "phrases.json").read_text(encoding="utf-8"))
+
+
+@lru_cache(None)
 def phrase_table():
-    table = {}
-    for rule, rows in json.loads((Path(__file__).resolve().parents[1] / "shared" / "phrases.json").read_text(encoding="utf-8")).items():
-        for wrong, right, cond in rows:
+    table, lists = {}, phrases_json()
+    for rule in ("phrases", "name-capitals"):
+        for wrong, right, cond in lists[rule]:
             table.setdefault(wrong.split()[0], []).append((wrong.split(), right, {k: set(v.split()) for k, v in cond.items()}, rule))
     return table
 
@@ -524,11 +585,55 @@ def phrase_edits(src, caps=True, others=()):
             if ("next" in cond and nxt not in cond["next"] or "prev" in cond and prev not in cond["prev"] or nxt in cond.get("not_next", ())
                     or prev in cond.get("not_prev", ()) or any(x[0] in cond.get("never", ()) for x in words)):
                 continue
+            if rule == "phrases" and len(wrong) == 1 and src[s].isupper() and right[0].islower() and i and not masked[words[i - 1][2]:s].strip():
+                continue  # a capital after another word: a name ("a Trane furnace")
             if src[s].isupper() or any(o["start"] == s and o["replacement"][:1].isupper() for o in others):
                 right = right[0].upper() + right[1:]
+            elif not caps and right[0] == "I" and wrong[0][0] == "i":  # in all-lowercase text the writer's "i" stays
+                right = "i" + right[1:]
+            if "’" in src[s:e]:
+                right = right.replace("'", "’")
             out.append({"start": s, "end": e, "replacement": right, "rule": rule})
             end = e
             break
+    return sorted(out + [e for e in pattern_edits(src, masked) if not any(e["start"] < o["end"] and o["start"] < e["end"] for o in out)], key=lambda e: e["start"]) if RULES["phrases"] else out
+
+
+# phrases.json's "patterns": {"words": {NAME: "a|b"}, "rows": [[pattern, replacement, example, the example fixed]]}. "~" is the edge of a word (letters,
+# digits, "'" and "-"), {NAME} one of the lists, $1 a group; case doesn't matter. Twins: patternEdits (rules-new.js), pattern_edits (rules_new.rs).
+EDGE = r"(?:(?<![\w'-])(?=[\w'-])|(?<=[\w'-])(?![\w'-]))"
+
+
+@lru_cache(None)
+def patterns():
+    table = phrases_json()["patterns"]
+    full = lambda p: re.sub(r"\{([A-Z]+)\}", lambda m: table["words"][m[1]], p).replace("~", EDGE)
+    return [(re.compile(full(p), re.I), right) for p, right, *_ in table["rows"]]
+
+
+def pattern_edits(src, masked):
+    """The table's patterns over the sentence src: each edit without the words it leaves as they are. The first pattern that fits a place has it."""
+    out, text = [], masked.replace("’", "'")
+    for pattern, right in patterns():
+        for m in pattern.finditer(text):
+            old = src[m.start():m.end()]
+            if "\0" in m[0] or len(old) > 1 and old.isupper():
+                continue
+            new = re.sub(r"\$(\d)", lambda g: src[m.start(int(g[1])):m.end(int(g[1]))] if m[int(g[1])] else "", right)
+            if old[0].isupper():
+                new = new[0].upper() + new[1:]
+            if "’" in old:
+                new = new.replace("'", "’")
+            a, b, start = old.split(" "), new.split(" "), m.start()
+            while len(a) > 1 and len(b) > 1 and a[0] == b[0]:
+                start += len(a.pop(0)) + 1
+                b.pop(0)
+            while len(a) > 1 and len(b) > 1 and a[-1] == b[-1]:
+                a.pop()
+                b.pop()
+            e = {"start": start, "end": start + len(" ".join(a)), "replacement": " ".join(b), "rule": "phrases"}
+            if a != b and not any(e["start"] < o["end"] and o["start"] < e["end"] for o in out):
+                out.append(e)
     return out
 
 
@@ -647,6 +752,67 @@ def whose_edits(src):
             if m[2] not in WHOSE_NOT and not (len(m[2]) > 4 and m[2].endswith(("ing", "ed", "ly")))]
 
 
+SPACE_TOKEN = re.compile(r"[\w'’@#/.-]+")
+# "thats how", "wont he": the apostrophe rules' words
+NO_APOSTROPHE = set("thats whats hes shes lets wheres theres whos heres hows dont cant wont didnt doesnt isnt arent wasnt werent havent hasnt hadnt couldnt wouldnt shouldnt aint im ive id youre youve youll youd theyre theyve theyll theyd weve".split())
+SPACE_RARE = 20  # web count up to which a dictionary word beside a moved space counts as a slip ("eon", "orts")
+SPACE_SLIP = 0.2, 20  # how much oftener two words are seen together for a wrong letter to be likelier than a moved space, after a word and after a lone letter ("i nevery")
+
+
+def space_edits(m):
+    """A space typed one letter early or late ("th eworld", "lookf or", "o fmy"): two words the dictionary has, seen together, where the typed ones aren't."""
+    from nitpicky_model.spell import known
+    uni, pairs, short = spell.counts(), spell.pairs(), spell.IN_LIST["short_words"]
+    count, pair = (lambda w: uni.get(w, 0)), (lambda a, b: pairs.get(f"{a} {b}", 0))
+    half = lambda w: known(w) and (len(w) > 2 or w in short)
+    toks, out, last = [(t[0], t.start(), t.end()) for t in SPACE_TOKEN.finditer(m)], [], 0
+    for k in range(len(toks) - 1):
+        (a, start, end), (b, nxt, _) = toks[k], toks[k + 1]
+        b = b.rstrip(".")
+        b = b.lower() if re.fullmatch("[a-z]I", b) else b  # "an dI"
+        if start < last or m[end:nxt] != " " or not re.fullmatch(r"[A-Za-z][a-z]*", a) or not re.fullmatch(r"[a-z]+", b):
+            continue
+        stop, la = nxt + len(b), a.lower()
+        before = toks[k - 1][0].lower() if k and m[toks[k - 1][2]:start] == " " else ""
+        after = toks[k + 2][0].lower().rstrip(".") if k + 2 < len(toks) and m[stop:toks[k + 2][1]] == " " else ""
+        beside, old = (lambda p, q: math.log(pair(before, p) + 1) + math.log(pair(q, after) + 1)), pair(la, b)
+        best = None
+        for x, y in ((la[:-1], la[-1] + b), (la + b[0], b[1:])):
+            if not x or not y or not half(x) or not half(y):
+                continue
+            n, context = pair(x, y), beside(x, y) - beside(la, b)
+            v = math.log(n + 1) + context
+            if best is None or v > best[0]:
+                best = v, x, y, n, context
+        if not best:
+            continue
+        _, x, y, n, context = best
+        two = (la, b)
+        junk, low = [w for w in two if not half(w) or count(w) <= SPACE_RARE], min(count(x), count(y))
+        # a commoner word than the two is meant as it stands ("choosen one"), unless they are often seen together
+        meant = n < (10 if any(count(w) <= 0 for w in junk) else 30) and any(len(w) > 1 and known(w) and count(w) > low for w in two)
+        turned = any(len(w) == 2 and not half(w) and half(other) and w[::-1] in short for w, other in (two, two[::-1]))  # "what time si it": two letters the other way round
+        # "Ther are" is "There are", not "The rare": one letter mends the word better
+        near = lambda w: [x for x in spell.lexicon_near(w, 1) if x[0] == w[0]]
+        slip = known(la) != known(b) and spell.listed_fix(b if known(la) else la) or SPACE_SLIP[len(la) == 1] * n < max([pair(x, b) for x in near(la)] if not known(la) and known(b) else [pair(la, x) for x in near(b)] if known(la) and not known(b) else [], default=0)
+        if la == b or meant or turned or slip or NO_APOSTROPHE & set(two):
+            continue
+        if la == "i":  # "I tought" is no "It ought"
+            moved = n >= 200 and old <= 0
+        elif la == "a":
+            moved = n >= 100 and old <= 0
+        elif junk:
+            moved = ((n >= 3 or len(junk) == 2 and low >= 20 or low >= 500 and context >= 0)
+                     and (n >= 20 or all(len(w) < 3 or count(w) * 20 <= low for w in junk)) and n >= old and (n >= 30 or context >= -3))
+        else:
+            moved = n >= 100 and old * 50 <= n and context >= 5
+        if moved:
+            i = lambda w: "I" if w == "i" else w
+            out.append({"start": start, "end": stop, "replacement": f"{x[0].upper() + x[1:] if a[0].isupper() else i(x)} {i(y)}", "rule": "split"})
+            last = stop
+    return out
+
+
 def pre_edits(src, caps=True):
     """Edits {start, end, replacement} for the switches semi, split and contractions_missing_apostrophe, over the sentence src (merge puts them before the spelling layer).
     caps: the text has a capital letter somewhere (the lower guard's test). The apostrophe rule is silent in all-lowercase text: that is the writer's style (try 2).
@@ -659,7 +825,7 @@ def pre_edits(src, caps=True):
     if apostrophe and (spell.foreign(src, None, APOS_FOREIGN_SHARE) or any(not w.isascii() and not known(w) for w in letter_runs(src))):
         apostrophe = False
     negatives = RULES["contractions_missing_apostrophe"] and FIX_CONTRACTIONS
-    if not (RULES["semi"] or RULES["split"] or RULES["too"] or apostrophe or negatives) or len(CODE_TOKEN.findall(src)) >= 2:
+    if not (RULES["semi"] or RULES["split"] or RULES["too"] or RULES["overreg"] or apostrophe or negatives) or len(CODE_TOKEN.findall(src)) >= 2:
         return []
     masked = MASK.sub(lambda m: "\0" * len(m[0]), src)
     out = []
@@ -668,6 +834,8 @@ def pre_edits(src, caps=True):
             if known(m[1] + "'" + m[2]):
                 out.append({"start": m.start(), "end": m.end(), "replacement": m[1] + "'" + m[2], "rule": "semi"})
     if RULES["split"]:
+        if not spell.foreign(src, None, APOS_FOREIGN_SHARE) and all(w.isascii() or known(w) for w in letter_runs(src)):
+            out += space_edits(masked)
         toks = list(SPLIT_WORD.finditer(masked))
         for x, y in zip(toks, toks[1:]):  # adjacent words, one plain space apart (pairs overlap: "You shoul dn't")
             if masked[x.end():y.start()] != " ":
@@ -691,6 +859,8 @@ def pre_edits(src, caps=True):
         out += [c for c in contraction_edits(masked) if not any(o["start"] < c["end"] and c["start"] < o["end"] for o in out)]
     if RULES["too"]:
         out += [c for c in of_off_edits(masked) if not any(o["start"] < c["end"] and c["start"] < o["end"] for o in out)]
+    if RULES["overreg"]:
+        out += [c for c in irregular_edits(masked) if not any(o["start"] < c["end"] and c["start"] < o["end"] for o in out)]
     return sorted(out, key=lambda e: e["start"])
 
 
@@ -733,7 +903,7 @@ def dup_fix(out):
     masked = MASK.sub(lambda m: "\0" * len(m[0]), out)
     for m in reversed(list(DUP.finditer(masked))):
         w = m[1].lower()
-        if (w in CLOSED_CLASS or w in DUP_ALSO) and w not in DUP_SKIP and not any(t[0].isupper() for t in m[2].split()):
+        if (w in CLOSED_CLASS or w in DUP_ALSO) and w not in DUP_SKIP and (w == "i" or not any(t[0].isupper() for t in m[2].split())):
             out = out[:m.end(1)] + out[m.end():]
     return out
 
@@ -786,6 +956,7 @@ def respelled(old, new):
     if not (RULES["semi"] or RULES["split"]):
         return False
     letters = lambda t: re.sub(r"[^a-z]", "", t.lower())
-    joined = old.count(" ") > new.count(" ") if RULES["split"] else False  # never a space ADDED ("everyday" -> "every day")
+    had, has = old.count(" "), new.count(" ")
+    joined = RULES["split"] and (had > has or had == has and had > 0 and old.lower() != new.lower())  # or moved ("th eworld"), never a space ADDED ("everyday" -> "every day")
     semi = RULES["semi"] and ";" in old and ";" not in new
     return (joined or semi) and letters(old) == letters(new) and new.count("'") >= old.count("'") and letters(new) != ""

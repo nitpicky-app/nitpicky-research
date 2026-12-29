@@ -127,22 +127,30 @@ def main():
     rng.shuffle(words)
     an = [{"word": w, "expected": r.a_an(w)} for w in words[:400] + ["hour", "one-time", "FBI", "11th", "historic", "umbrella", "x", "8"]]
     # every slip of the negatives (as typed, and with each place the apostrophe can stand), and every row of phrases.json between neighbours it allows and forbids
-    from nitpicky_model.edits import APOSTROPHE_SLIPS, NEGATIVE_SLIPS, misspelled_negative
+    from nitpicky_model.edits import APOSTROPHE_SLIPS, NEGATIVE_SLIPS, apply_edits, misspelled_negative
     slips = sorted({w for k in (*NEGATIVE_SLIPS, *APOSTROPHE_SLIPS) for w in [k, *(k[:i] + "'" + k[i:] for i in range(len(k) + 1))]} | {"don't", "means't", "Don's", "didn’t'", "DID'NT", "did’nt"})
     negative = {w: misspelled_negative(w) for w in slips}
     made = []
-    for rows_ in json.loads((ROOT / "shared" / "phrases.json").read_text(encoding="utf-8")).values():
+    lists = r.phrases_json()
+    for rows_ in (lists["phrases"], lists["name-capitals"]):
         for wrong, _, cond in rows_:
             c = {k: v.split() for k, v in cond.items()}
-            befores = ["", "Then it was ", "We say, "] + [f"So {w} " for k in ("prev", "not_prev") for w in c.get(k, [])[:2] if w.isalpha()]
+            befores = ["", "Then it was ", "We say, "] + [f"So {w} " for k in ("prev", "not_prev") for w in c.get(k, [])[:2] if w[0].isalpha()]
             afters = [".", " zebra.", ", ok"] + [f" {w} it." for k in ("next", "not_next", "never") for w in c.get(k, [])[:2]]
             made += [b + (wrong if b else wrong[0].upper() + wrong[1:]) + a for b in befores for a in afters]
     made += [f"{wrong} i saw" for wrong in ("gmail", "alot", "ALOT", "with  out", "with\tout", "with\nout")] + ["see alot.txt, /alot and `alot`", "x = foo();\ny = alot;\nz = bar();"]
-    picked = pick(sentences + cases, lambda s: bool(r.phrase_edits(s)), rng)[:60] + made
+    # every pattern's own example, as written, in capitals and with a word before it
+    shown = [x for *_, example, fixed in lists["patterns"]["rows"] for x in (example, fixed, example.lower(), example.upper(), "Well, " + example)]
+    for _, _, example, fixed in lists["patterns"]["rows"]:
+        assert apply_edits(example, r.phrase_edits(example)) == fixed, example
+    picked = pick(sentences + cases, lambda s: bool(r.phrase_edits(s)), rng)[:60] + shown + made
     phrases = [{"src": s, "caps": caps, "expected": r.phrase_edits(s, caps)} for s in picked for caps in ((True, False) if s in made[:40] else (True,))]
     fired = {x["src"][e["start"]:e["end"]].lower() for x in phrases for e in x["expected"]}
     assert all(" ".join(row[0]) in fired for rows_ in r.phrase_table().values() for row in rows_), "a row of the table never fires"
-    out = {"negative": negative, "phrases": phrases, "text": text, "pre": pre, "too": too, "gate": gate, "respelled": respelled, "sentence": sentence, "an": an, "dup": dup, "than": than}
+    from nitpicky_model.test_rules_new import MEND
+    mend = [{"src": s, "edit": e, "expected": r.mend(s, [e])[0]["replacement"]} for s, old, new, _ in MEND
+            for e in [{"start": s.index(old), "end": s.index(old) + len(old), "replacement": new}]]
+    out = {"mend": mend, "negative": negative, "phrases": phrases, "text": text, "pre": pre, "too": too, "gate": gate, "respelled": respelled, "sentence": sentence, "an": an, "dup": dup, "than": than}
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
     print({k: len(v) for k, v in out.items()}, f"-> {OUT} ({OUT.stat().st_size // 1024} KiB)")
