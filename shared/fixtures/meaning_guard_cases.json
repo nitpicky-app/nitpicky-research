@@ -1,0 +1,379 @@
+{
+ "_about": "The meaning guard: negation and tense (tense.py). The voice filters' answer for a model output. src, the model's hyp, want = src with the kept suggestions applied. Held in Python (test_edits), JavaScript (test-meaning-guard.js) and Rust (edits.rs), and compared across them by test_parity. owners (optional): the provenance owners of the edits, [start, end, rule], as the engines pass them.",
+ "cases": [
+  {
+   "src": "The place still dosent feel like home.",
+   "hyp": "The place still does feel like home.",
+   "want": "The place still dosent feel like home.",
+   "why": "negation dropped"
+  },
+  {
+   "src": "The place still dosent feel like home.",
+   "hyp": "The place still doesn't feel like home.",
+   "want": "The place still doesn't feel like home.",
+   "why": "the negative form is the fix"
+  },
+  {
+   "src": "She dont like it.",
+   "hyp": "She doesn't like it.",
+   "want": "She doesn't like it.",
+   "why": "agreement, negation kept"
+  },
+  {
+   "src": "I don't have no time.",
+   "hyp": "I don't have any time.",
+   "want": "I don't have no time.",
+   "why": "a double negative is the writer's"
+  },
+  {
+   "src": "It is good.",
+   "hyp": "It is not good.",
+   "want": "It is good.",
+   "why": "negation added"
+  },
+  {
+   "src": "I can not go.",
+   "hyp": "I cannot go.",
+   "want": "I cannot go.",
+   "why": "cannot is the same negation"
+  },
+  {
+   "src": "Nobody came.",
+   "hyp": "Everybody came.",
+   "want": "Nobody came.",
+   "why": "nobody dropped"
+  },
+  {
+   "src": "I no what you mean.",
+   "hyp": "I know what you mean.",
+   "want": "I know what you mean.",
+   "why": "no for know is a sound-alike"
+  },
+  {
+   "src": "I dotn know if he's fine.",
+   "hyp": "I don't know if he's fine.",
+   "want": "I don't know if he's fine.",
+   "why": "a misspelled negative respelled: the negation stays"
+  },
+  {
+   "src": "You do nt need to come.",
+   "hyp": "You don't need to come.",
+   "want": "You don't need to come.",
+   "why": "do nt is a negation written apart"
+  },
+  {
+   "src": "Like you shoul dn't do it.",
+   "hyp": "Like you shouldn't do it.",
+   "want": "Like you shouldn't do it.",
+   "why": "a negative split in two, joined: the negation stays"
+  },
+  {
+   "src": "It is now ready for you.",
+   "hyp": "It is not ready for you.",
+   "want": "It is now ready for you.",
+   "why": "now to not adds a negation"
+  },
+  {
+   "src": "I want to go home now.",
+   "hyp": "I won't go home now.",
+   "want": "I want to go home now.",
+   "why": "want is no respelling of won't"
+  },
+  {
+   "src": "The place still dosent feel like home.",
+   "hyp": "The place still does feel like home.",
+   "owners": [
+    [
+     16,
+     22,
+     "spelling"
+    ]
+   ],
+   "want": "The place still dosent feel like home.",
+   "why": "a negation is held from every layer"
+  },
+  {
+   "src": "It has made communication faster than never before.",
+   "hyp": "It has made communication faster than ever before.",
+   "want": "It has made communication faster than ever before.",
+   "why": "than never -> than ever"
+  },
+  {
+   "src": "As I didn't find nothing, I went home.",
+   "hyp": "As I didn't find anything, I went home.",
+   "want": "As I didn't find nothing, I went home.",
+   "why": "a double negative is the writer's (only after than does never -> ever keep the meaning)"
+  },
+  {
+   "src": "I never said nothing.",
+   "hyp": "I never said anything.",
+   "want": "I never said nothing.",
+   "why": "a double negative is the writer's (only after than does never -> ever keep the meaning)"
+  },
+  {
+   "src": "I said nothing to them.",
+   "hyp": "I said anything to them.",
+   "want": "I said nothing to them.",
+   "why": "nothing -> anything flips the meaning"
+  },
+  {
+   "src": "One no longer sees it; one nolonger sees it.",
+   "hyp": "One no longer sees it; one no longer sees it.",
+   "want": "One no longer sees it; one no longer sees it.",
+   "why": "only the spacing changes"
+  },
+  {
+   "src": "There are no severe no consequences for it.",
+   "hyp": "There are no severe consequences for it.",
+   "want": "There are no severe consequences for it.",
+   "why": "a repeated negation word goes, the sentence stays negative"
+  },
+  {
+   "src": "I have no time, not now.",
+   "hyp": "I have no time, now.",
+   "want": "I have no time, not now.",
+   "why": "a different negation word is no repeat"
+  },
+  {
+   "src": "She did'nt call me back.",
+   "hyp": "She did call me back.",
+   "want": "She did'nt call me back.",
+   "why": "a misspelled negative is a negative"
+  },
+  {
+   "src": "The plan doens't include food.",
+   "hyp": "The plan does include food.",
+   "want": "The plan doens't include food.",
+   "why": "a misspelled negative is a negative"
+  },
+  {
+   "src": "We canot go.",
+   "hyp": "We can go.",
+   "want": "We canot go.",
+   "why": "a misspelled negative is a negative"
+  },
+  {
+   "src": "She did'nt call me back.",
+   "hyp": "She didn't call me back.",
+   "want": "She didn't call me back.",
+   "why": "the apostrophe goes to its place"
+  },
+  {
+   "src": "He doesnot know.",
+   "hyp": "He does know.",
+   "want": "He doesnot know.",
+   "why": "not joined to its verb is a negative"
+  },
+  {
+   "src": "We stayed two nights but the walls are paper thin.",
+   "hyp": "We stayed two nights but the walls were paper-thin.",
+   "want": "We stayed two nights but the walls are paper thin.",
+   "why": "tense: be never moves, not even beside a past verb"
+  },
+  {
+   "src": "He doesn't know the answer.",
+   "hyp": "He didn't know the answer.",
+   "want": "He doesn't know the answer.",
+   "why": "tense: do"
+  },
+  {
+   "src": "They have the same trend.",
+   "hyp": "They had the same trend.",
+   "want": "They have the same trend.",
+   "why": "tense: have"
+  },
+  {
+   "src": "I can swim well.",
+   "hyp": "I could swim well.",
+   "want": "I can swim well.",
+   "why": "tense: a modal"
+  },
+  {
+   "src": "If anyone sees Jordan, he walks home.",
+   "hyp": "If anyone sees Jordan, he walked home.",
+   "want": "If anyone sees Jordan, he walks home.",
+   "why": "tense: a regular verb"
+  },
+  {
+   "src": "My friends go there often.",
+   "hyp": "My friends went there often.",
+   "want": "My friends go there often.",
+   "why": "tense: an irregular verb"
+  },
+  {
+   "src": "We finished the work.",
+   "hyp": "We have finished the work.",
+   "want": "We finished the work.",
+   "why": "tense: past to present perfect"
+  },
+  {
+   "src": "If we will look deeper, it works.",
+   "hyp": "If we look deeper, it works.",
+   "want": "If we will look deeper, it works.",
+   "why": "tense: a future that goes"
+  },
+  {
+   "src": "I think it's fine.",
+   "hyp": "I think it was fine.",
+   "want": "I think it's fine.",
+   "why": "tense: a contraction opened"
+  },
+  {
+   "src": "He go to school.",
+   "hyp": "He goes to school.",
+   "want": "He goes to school.",
+   "why": "agreement is no tense"
+  },
+  {
+   "src": "There is many people here.",
+   "hyp": "There are many people here.",
+   "want": "There are many people here.",
+   "why": "agreement of be is no tense"
+  },
+  {
+   "src": "He didn't went home.",
+   "hyp": "He didn't go home.",
+   "want": "He didn't go home.",
+   "why": "the form after do is no tense"
+  },
+  {
+   "src": "It is call football.",
+   "hyp": "It is called football.",
+   "want": "It is called football.",
+   "why": "a participle after be is no tense"
+  },
+  {
+   "src": "I wil call you.",
+   "hyp": "I will call you.",
+   "want": "I will call you.",
+   "why": "will respelled is no tense"
+  },
+  {
+   "src": "I use to live there.",
+   "hyp": "I used to live there.",
+   "want": "I used to live there.",
+   "why": "use to is a form"
+  },
+  {
+   "src": "I go there yesterday.",
+   "hyp": "I went there yesterday.",
+   "want": "I went there yesterday.",
+   "why": "the time is named"
+  },
+  {
+   "src": "She got up and look around.",
+   "hyp": "She got up and looked around.",
+   "want": "She got up and looked around.",
+   "why": "a joined verb takes the tense of the one before it"
+  },
+  {
+   "src": "They heard voices so Tom and Huck hide.",
+   "hyp": "They heard voices so Tom and Huck hid.",
+   "want": "They heard voices so Tom and Huck hid.",
+   "why": "joined past its own subject"
+  },
+  {
+   "src": "He said that she likes it.",
+   "hyp": "He said that she liked it.",
+   "want": "He said that she likes it.",
+   "why": "tense: reported speech is not joined"
+  },
+  {
+   "src": "The room was quiet and the walls are thin.",
+   "hyp": "The room was quiet and the walls were thin.",
+   "want": "The room was quiet and the walls are thin.",
+   "why": "tense: a joined be stays"
+  },
+  {
+   "src": "Use the schema view rendere classes.",
+   "hyp": "Use the schema view rendered classes.",
+   "want": "Use the schema view rendered classes.",
+   "why": "the speller's respelling is no tense",
+   "owners": [
+    [
+     20,
+     27,
+     "spelling"
+    ]
+   ]
+  },
+  {
+   "src": "Thank him, he stayed late to figure it out.",
+   "hyp": "Thank him, he stayed up late to figure it out.",
+   "want": "Thank him, he stayed late to figure it out.",
+   "why": "stayed late is not stayed up late"
+  },
+  {
+   "src": "She stays at work late.",
+   "hyp": "She stays up at work late.",
+   "want": "She stays at work late.",
+   "why": "stay up, further on"
+  },
+  {
+   "src": "You can pick me from the school at 1:30.",
+   "hyp": "You can pick me up from the school at 1:30.",
+   "want": "You can pick me up from the school at 1:30.",
+   "why": "any other particle is a fix"
+  },
+  {
+   "src": "Is that ur charger over there?",
+   "hyp": "Is that your charger over there?",
+   "want": "Is that ur charger over there?",
+   "why": "ur is casual, not a mistake"
+  },
+  {
+   "src": "I'm not ok with it.",
+   "hyp": "I'm not OK with it.",
+   "want": "I'm not ok with it.",
+   "why": "ok is the writer's spelling"
+  },
+  {
+   "src": "I could of asked earlier.",
+   "hyp": "I could have asked earlier.",
+   "want": "I could have asked earlier.",
+   "why": "of after a modal is a misheard have, no tense"
+  },
+  {
+   "src": "You should of went home.",
+   "hyp": "You should have gone home.",
+   "want": "You should have gone home.",
+   "why": "the same, with the participle put right"
+  },
+  {
+   "src": "We wouldn't of known.",
+   "hyp": "We wouldn't have known.",
+   "want": "We wouldn't have known.",
+   "why": "the same after not"
+  },
+  {
+   "src": "She must of really wanted it.",
+   "hyp": "She must have really wanted it.",
+   "want": "She must have really wanted it.",
+   "why": "the same before an adverb"
+  },
+  {
+   "src": "I could asked earlier.",
+   "hyp": "I could have asked earlier.",
+   "want": "I could have asked earlier.",
+   "why": "the have a modal and a past form are missing"
+  },
+  {
+   "src": "I will go to the shop.",
+   "hyp": "I will have gone to the shop.",
+   "want": "I will go to the shop.",
+   "why": "a present perfect made after a modal is still a move"
+  },
+  {
+   "src": "We should come early.",
+   "hyp": "We should have come early.",
+   "want": "We should come early.",
+   "why": "come is no past form here"
+  },
+  {
+   "src": "I asked her earlier.",
+   "hyp": "I could have asked her earlier.",
+   "want": "I asked her earlier.",
+   "why": "the writer never wrote could"
+  }
+ ]
+}

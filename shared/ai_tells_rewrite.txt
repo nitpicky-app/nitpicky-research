@@ -1,0 +1,86 @@
+# AI words and phrases a rewrite may not add beyond the original, on top of ai_tells.txt.
+# Spaces also match hyphens ("fast paced" = "fast-paced").
+dive into
+harness
+unlock
+unleash
+empower
+elevate
+enhance
+optimize
+navigate
+highlight
+spearhead
+resonate
+embrace
+unveil
+revolutionize
+reimagine
+synergize
+amplify
+cultivate
+illuminate
+shed light on
+vital
+multifaceted
+transformative
+groundbreaking
+innovative
+cutting edge
+unparalleled
+unprecedented
+invaluable
+profound
+profoundly
+unwavering
+dynamic
+compelling
+captivating
+commendable
+remarkable
+noteworthy
+bespoke
+ever evolving
+ever changing
+fast paced
+notably
+arguably
+essentially
+fundamentally
+undeniably
+truly
+landscape
+synergy
+paradigm
+cornerstone
+beacon
+journey
+interplay
+intricacies
+labyrinth
+symphony
+endeavor
+game changer
+deep dive
+bandwidth
+ecosystem
+consequently
+hence
+thus
+indeed
+nevertheless
+ultimately
+in summary
+in essence
+at its core
+overall
+it is worth noting
+it is worth mentioning
+plays a crucial role
+a wide range of
+in today's fast paced world
+in the realm of
+when it comes to
+stands as
+serves as a
+let's dive in

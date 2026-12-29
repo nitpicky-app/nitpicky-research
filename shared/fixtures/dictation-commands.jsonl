@@ -1,0 +1,194 @@
+{"id": "vc-001", "kind": "command", "text": "I love you. New line. See you soon.", "expected": "I love you.\nSee you soon.", "expected_prev": "", "notes": ["New line"]}
+{"id": "vc-002", "kind": "command", "text": "Dear team. New paragraph. Here is the update.", "expected": "Dear team.\n\nHere is the update.", "expected_prev": "", "notes": ["New paragraph"]}
+{"id": "vc-003", "kind": "command", "text": "New line.", "prev": "I love you.", "expected": "\n", "expected_prev": "I love you.", "notes": ["New line"]}
+{"id": "vc-004", "kind": "command", "text": "new paragraph", "expected": "\n\n", "expected_prev": "", "notes": ["New paragraph"]}
+{"id": "vc-005", "kind": "command", "text": "Okay, new line. And then we go.", "expected": "\nAnd then we go.", "expected_prev": "", "notes": ["New line"]}
+{"id": "vc-006", "kind": "command", "text": "Thanks for coming. New line. Please sign in. New paragraph. Bring a pen.", "expected": "Thanks for coming.\nPlease sign in.\n\nBring a pen.", "expected_prev": "", "notes": ["New line", "New paragraph"]}
+{"id": "vc-007", "kind": "command", "text": "Actually, new line.", "expected": "\n", "expected_prev": "", "notes": ["New line"]}
+{"id": "vc-008", "kind": "command", "text": "First point. New line. second point.", "expected": "First point.\nSecond point.", "expected_prev": "", "notes": ["New line"]}
+{"id": "vc-009", "kind": "command", "text": "Please new paragraph.", "expected": "\n\n", "expected_prev": "", "notes": ["New paragraph"]}
+{"id": "vc-010", "kind": "command", "text": "Nitpicky, new line.", "expected": "\n", "expected_prev": "", "notes": ["New line"]}
+{"id": "vc-011", "kind": "command", "text": "I paid 3.5 million. New line. Done.", "expected": "I paid 3.5 million.\nDone.", "expected_prev": "", "notes": ["New line"]}
+{"id": "vc-012", "kind": "command", "text": "Visit example.com today. New line. Thanks.", "expected": "Visit example.com today.\nThanks.", "expected_prev": "", "notes": ["New line"]}
+{"id": "vc-013", "kind": "command", "text": "I love you all. See you soon. Delete that.", "expected": "I love you all.", "expected_prev": "", "notes": ["Deleted 'See you soon'"]}
+{"id": "vc-014", "kind": "command", "text": "Delete that.", "prev": "I love you all.", "expected": "", "expected_prev": "", "notes": ["Deleted 'I love you all'"]}
+{"id": "vc-015", "kind": "command", "text": "Scratch that.", "prev": "Hello there.", "expected": "", "expected_prev": "", "notes": ["Deleted 'Hello there'"]}
+{"id": "vc-016", "kind": "command", "text": "Scratch that. Let's meet at one.", "prev": "We meet at noon.", "expected": "Let's meet at one.", "expected_prev": "", "notes": ["Deleted 'We meet at noon'"]}
+{"id": "vc-017", "kind": "command", "text": "Please delete that.", "prev": "I am here.", "expected": "", "expected_prev": "", "notes": ["Deleted 'I am here'"]}
+{"id": "vc-018", "kind": "command", "text": "Okay, delete that, please.", "prev": "Hi.", "expected": "", "expected_prev": "", "notes": ["Deleted 'Hi'"]}
+{"id": "vc-019", "kind": "command", "text": "Um, delete that.", "prev": "Hi there.", "expected": "", "expected_prev": "", "notes": ["Deleted 'Hi there'"]}
+{"id": "vc-020", "kind": "command", "text": "Delete that.", "expected": "", "expected_prev": "", "notes": ["Nothing to delete"]}
+{"id": "vc-021", "kind": "command", "text": "We meet at noon. Scratch that. We meet at one.", "expected": "We meet at one.", "expected_prev": "", "notes": []}
+{"id": "vc-022", "kind": "command", "text": "Delete that. Delete that.", "prev": "A. B.", "expected": "", "expected_prev": "", "notes": ["Deleted 'A. B'", "Nothing to delete"]}
+{"id": "vc-023", "kind": "command", "text": "It is red. It is blue. Delete that. It is green.", "expected": "It is red. It is green.", "expected_prev": "", "notes": ["Deleted 'It is blue'"]}
+{"id": "vc-024", "kind": "command", "text": "I love you all. Delete the last word.", "expected": "I love you.", "expected_prev": "", "notes": ["Deleted 'all'"]}
+{"id": "vc-025", "kind": "command", "text": "I love you all. Delete the last sentence.", "expected": "", "expected_prev": "", "notes": ["Deleted 'I love you all'"]}
+{"id": "vc-026", "kind": "command", "text": "Delete the last word.", "prev": "See you tomorrow.", "expected": "", "expected_prev": "See you.", "notes": ["Deleted 'tomorrow'"]}
+{"id": "vc-027", "kind": "command", "text": "Delete the last sentence.", "prev": "Hello John. See you tomorrow.", "expected": "", "expected_prev": "Hello John.", "notes": ["Deleted 'See you tomorrow'"]}
+{"id": "vc-028", "kind": "command", "text": "Delete last word.", "prev": "Good night everyone", "expected": "", "expected_prev": "Good night", "notes": ["Deleted 'everyone'"]}
+{"id": "vc-029", "kind": "command", "text": "We start at nine. Delete the last word. Bring a pen.", "expected": "We start at. Bring a pen.", "expected_prev": "", "notes": ["Deleted 'nine'"]}
+{"id": "vc-030", "kind": "command", "text": "Delete the last word.", "expected": "", "expected_prev": "", "notes": ["Nothing to delete"]}
+{"id": "vc-031", "kind": "command", "text": "Delete the last sentence.", "expected": "", "expected_prev": "", "notes": ["Nothing to delete"]}
+{"id": "vc-032", "kind": "command", "text": "Let me know. Delete the last sentence. Call me.", "expected": "Call me.", "expected_prev": "", "notes": ["Deleted 'Let me know'"]}
+{"id": "vc-033", "kind": "command", "text": "I love you all. Delete everything after love. See you soon.", "expected": "I love. See you soon.", "expected_prev": "", "notes": ["Deleted 'you all'"]}
+{"id": "vc-034", "kind": "command", "text": "Delete everything after love.", "prev": "I love you all.", "expected": "", "expected_prev": "I love.", "notes": ["Deleted 'you all'"]}
+{"id": "vc-035", "kind": "command", "text": "Delete from love onwards.", "prev": "I love you all, see you soon.", "expected": "", "expected_prev": "I love.", "notes": ["Deleted 'you all, see you soon'"]}
+{"id": "vc-036", "kind": "command", "text": "Delete everything after hello.", "prev": "Hello there my friend.", "expected": "", "expected_prev": "Hello.", "notes": ["Deleted 'there my friend'"]}
+{"id": "vc-037", "kind": "command", "text": "I will come. Delete everything after Tuesday.", "expected": "I will come.", "expected_prev": "", "notes": ["Couldn't find 'Tuesday'"]}
+{"id": "vc-038", "kind": "command", "text": "Delete what I said after love and onwards.", "prev": "I love you all.", "expected": "", "expected_prev": "I love.", "notes": ["Deleted 'you all'"]}
+{"id": "vc-039", "kind": "command", "text": "We will see you soon. Delete everything after see you.", "expected": "We will see you.", "expected_prev": "", "notes": ["Deleted 'soon'"]}
+{"id": "vc-040", "kind": "command", "text": "I love it and I love you. Delete everything after love.", "expected": "I love it and I love.", "expected_prev": "", "notes": ["Deleted 'you'"]}
+{"id": "vc-041", "kind": "command", "text": "We start at nine, sharp. Delete everything after nine.", "expected": "We start at nine.", "expected_prev": "", "notes": ["Deleted 'sharp'"]}
+{"id": "vc-042", "kind": "command", "text": "Delete everything after love.", "prev": "Nothing to see.", "expected": "", "notes": ["Couldn't find 'love'"]}
+{"id": "vc-043", "kind": "command", "text": "I love you. Delete everything after love. Delete everything after you.", "expected": "I love.", "expected_prev": "", "notes": ["Deleted 'you'", "Couldn't find 'you'"]}
+{"id": "vc-044", "kind": "command", "text": "Delete everything after LOVE.", "prev": "I love you all.", "expected": "", "expected_prev": "I love.", "notes": ["Deleted 'you all'"]}
+{"id": "vc-045", "kind": "command", "text": "Delete everything after love", "prev": "I love you all", "expected": "", "expected_prev": "I love", "notes": ["Deleted 'you all'"]}
+{"id": "vc-046", "kind": "command", "text": "Delete everything from Friday onwards.", "prev": "We meet Friday at noon.", "expected": "", "expected_prev": "We meet Friday.", "notes": ["Deleted 'at noon'"]}
+{"id": "vc-047", "kind": "command", "text": "Meet José today. Delete everything after José.", "expected": "Meet José.", "expected_prev": "", "notes": ["Deleted 'today'"]}
+{"id": "vc-048", "kind": "command", "text": "Delete everything after café.", "prev": "I love the café, it is great.", "expected": "", "expected_prev": "I love the café.", "notes": ["Deleted 'it is great'"]}
+{"id": "vc-049", "kind": "command", "text": "Delete everything after love.", "prev": "I love", "expected": "", "notes": ["Nothing to delete"]}
+{"id": "vc-050", "kind": "command", "text": "I love you all very much. Delete very.", "expected": "I love you all much.", "expected_prev": "", "notes": ["Deleted 'very'"]}
+{"id": "vc-051", "kind": "command", "text": "Meet me at the cafe tomorrow. Delete tomorrow.", "expected": "Meet me at the cafe.", "expected_prev": "", "notes": ["Deleted 'tomorrow'"]}
+{"id": "vc-052", "kind": "command", "text": "Delete tomorrow.", "prev": "Meet me tomorrow.", "expected": "", "expected_prev": "Meet me.", "notes": ["Deleted 'tomorrow'"]}
+{"id": "vc-053", "kind": "command", "text": "Delete the word very.", "prev": "It is very good.", "expected": "", "expected_prev": "It is good.", "notes": ["Deleted 'very'"]}
+{"id": "vc-054", "kind": "command", "text": "Hello there my friend. Delete hello.", "expected": "There my friend.", "expected_prev": "", "notes": ["Deleted 'Hello'"]}
+{"id": "vc-055", "kind": "command", "text": "I like red and blue. Delete red and.", "expected": "I like blue.", "expected_prev": "", "notes": ["Deleted 'red and'"]}
+{"id": "vc-056", "kind": "command", "text": "We meet on Tuesday. Replace Tuesday with Wednesday.", "expected": "We meet on Wednesday.", "expected_prev": "", "notes": ["Replaced 'Tuesday' with 'Wednesday'"]}
+{"id": "vc-057", "kind": "command", "text": "Replace Tuesday with Thursday.", "prev": "Lunch on Tuesday at noon.", "expected": "", "expected_prev": "Lunch on Thursday at noon.", "notes": ["Replaced 'Tuesday' with 'Thursday'"]}
+{"id": "vc-058", "kind": "command", "text": "I like cats. Change cats to dogs.", "expected": "I like dogs.", "expected_prev": "", "notes": ["Replaced 'cats' with 'dogs'"]}
+{"id": "vc-059", "kind": "command", "text": "Replace love with like.", "prev": "I love you.", "expected": "", "expected_prev": "I like you.", "notes": ["Replaced 'love' with 'like'"]}
+{"id": "vc-060", "kind": "command", "text": "Tuesday is fine. Replace Tuesday with friday.", "expected": "Friday is fine.", "expected_prev": "", "notes": ["Replaced 'Tuesday' with 'friday'"]}
+{"id": "vc-061", "kind": "command", "text": "I fly to Paris. Replace Paris with Rome.", "expected": "I fly to Rome.", "expected_prev": "", "notes": ["Replaced 'Paris' with 'Rome'"]}
+{"id": "vc-062", "kind": "command", "text": "We booked the red car. Replace the red car with a blue van.", "expected": "We booked a blue van.", "expected_prev": "", "notes": ["Replaced 'the red car' with 'a blue van'"]}
+{"id": "vc-063", "kind": "command", "text": "Sorry, I am late. Replace sorry with apologies.", "expected": "Apologies, I am late.", "expected_prev": "", "notes": ["Replaced 'Sorry' with 'apologies'"]}
+{"id": "vc-064", "kind": "command", "text": "Replace cats with dogs.", "prev": "I like cats and cats.", "expected": "", "expected_prev": "I like cats and dogs.", "notes": ["Replaced 'cats' with 'dogs'"]}
+{"id": "vc-065", "kind": "command", "text": "Replace José with Zoë.", "prev": "Ask José about it.", "expected": "", "expected_prev": "Ask Zoë about it.", "notes": ["Replaced 'José' with 'Zoë'"]}
+{"id": "vc-066", "kind": "command", "text": "Replace the quick fox with it.", "prev": "The quick fox ran.", "expected": "", "expected_prev": "It ran.", "notes": ["Replaced 'The quick fox' with 'it'"]}
+{"id": "vc-067", "kind": "command", "text": "I love you all. Delete that. Undo.", "expected": "I love you all.", "expected_prev": "", "notes": []}
+{"id": "vc-068", "kind": "command", "text": "I love you. New line. Undo. See you soon.", "expected": "I love you. See you soon.", "expected_prev": "", "notes": []}
+{"id": "vc-069", "kind": "command", "text": "Undo.", "expected": "", "expected_prev": "", "notes": [], "undo": true}
+{"id": "vc-070", "kind": "command", "text": "Undo that.", "prev": "Hello.", "expected": "", "notes": [], "undo": true}
+{"id": "vc-071", "kind": "command", "text": "Delete that. Undo that.", "prev": "Hello. Bye.", "expected": "", "notes": []}
+{"id": "vc-072", "kind": "command", "text": "Please undo.", "expected": "", "expected_prev": "", "notes": [], "undo": true}
+{"id": "vc-073", "kind": "command", "text": "Okay, undo that.", "expected": "", "expected_prev": "", "notes": [], "undo": true}
+{"id": "vc-074", "kind": "command", "text": "Hi. Delete that. Hello again.", "expected": "Hello again.", "expected_prev": "", "notes": ["Deleted 'Hi'"]}
+{"id": "vc-075", "kind": "nocommand", "text": "I started a new paragraph.", "expected": "I started a new paragraph."}
+{"id": "vc-076", "kind": "nocommand", "text": "Tell him to delete that file.", "expected": "Tell him to delete that file."}
+{"id": "vc-077", "kind": "nocommand", "text": "We need a new line of products.", "expected": "We need a new line of products."}
+{"id": "vc-078", "kind": "nocommand", "text": "Please undo the changes in the file.", "expected": "Please undo the changes in the file."}
+{"id": "vc-079", "kind": "nocommand", "text": "I will undo that later.", "expected": "I will undo that later."}
+{"id": "vc-080", "kind": "nocommand", "text": "She asked me to replace the battery with a new one.", "expected": "She asked me to replace the battery with a new one."}
+{"id": "vc-081", "kind": "nocommand", "text": "Replace the battery with a new one.", "expected": "Replace the battery with a new one."}
+{"id": "vc-082", "kind": "nocommand", "text": "Please change the plan to Friday.", "expected": "Please change the plan to Friday."}
+{"id": "vc-083", "kind": "nocommand", "text": "Delete the old file.", "expected": "Delete the old file."}
+{"id": "vc-084", "kind": "nocommand", "text": "Can you delete that?", "expected": "Can you delete that?"}
+{"id": "vc-085", "kind": "nocommand", "text": "New line items are due Friday.", "expected": "New line items are due Friday."}
+{"id": "vc-086", "kind": "nocommand", "text": "He wrote a new line in the poem.", "expected": "He wrote a new line in the poem."}
+{"id": "vc-087", "kind": "nocommand", "text": "Press Enter for a new line.", "expected": "Press Enter for a new line."}
+{"id": "vc-088", "kind": "nocommand", "text": "We should delete everything after the merge.", "expected": "We should delete everything after the merge."}
+{"id": "vc-089", "kind": "nocommand", "text": "Delete everything after the first paragraph of the report.", "expected": "Delete everything after the first paragraph of the report."}
+{"id": "vc-090", "kind": "nocommand", "text": "Delete the last two words.", "expected": "Delete the last two words."}
+{"id": "vc-091", "kind": "nocommand", "text": "Okay.", "expected": "Okay."}
+{"id": "vc-092", "kind": "nocommand", "text": "Undo the changes.", "expected": "Undo the changes."}
+{"id": "vc-093", "kind": "nocommand", "text": "Delete.", "expected": "Delete."}
+{"id": "vc-094", "kind": "nocommand", "text": "I said new line twice.", "expected": "I said new line twice."}
+{"id": "vc-095", "kind": "nocommand", "text": "The meeting is a new paragraph in our story.", "expected": "The meeting is a new paragraph in our story."}
+{"id": "vc-096", "kind": "nocommand", "text": "Change the date.", "expected": "Change the date."}
+{"id": "vc-097", "kind": "nocommand", "text": "Replace it.", "expected": "Replace it."}
+{"id": "vc-098", "kind": "nocommand", "text": "Delete everything.", "expected": "Delete everything."}
+{"id": "vc-099", "kind": "nocommand", "text": "Undo it.", "expected": "Undo it."}
+{"id": "vc-100", "kind": "nocommand", "text": "Delete that file please.", "expected": "Delete that file please."}
+{"id": "vc-101", "kind": "nocommand", "text": "Let's start a new paragraph.", "expected": "Let's start a new paragraph."}
+{"id": "vc-102", "kind": "nocommand", "text": "He said delete that and left.", "expected": "He said delete that and left."}
+{"id": "vc-103", "kind": "nocommand", "text": "I like cats. Replace birds with fish.", "expected": "I like cats. Replace birds with fish."}
+{"id": "vc-104", "kind": "nocommand", "text": "Please remove the last word from the sign.", "expected": "Please remove the last word from the sign."}
+{"id": "vc-105", "kind": "nocommand", "text": "Dear diary, today was long.", "expected": "Dear diary, today was long."}
+{"id": "vc-106", "kind": "nocommand", "text": "Hello everyone, thanks for coming.", "expected": "Hello everyone, thanks for coming."}
+{"id": "vc-107", "kind": "nocommand", "text": "Dr. Smith is here.", "expected": "Dr. Smith is here."}
+{"id": "vc-108", "kind": "nocommand", "text": "I bought pens, paper, etc. Then I left.", "expected": "I bought pens, paper, etc. Then I left."}
+{"id": "vc-109", "kind": "nocommand", "text": "We compared red vs. blue and chose e.g. green.", "expected": "We compared red vs. blue and chose e.g. green."}
+{"id": "vc-110", "kind": "nocommand", "text": "Why did you delete that?", "expected": "Why did you delete that?"}
+{"id": "vc-111", "kind": "nocommand", "text": "The new line is longer.", "expected": "The new line is longer."}
+{"id": "vc-112", "kind": "nocommand", "text": "Undo is a button.", "expected": "Undo is a button."}
+{"id": "vc-113", "kind": "nocommand", "text": "Don't replace Tuesday with Wednesday.", "expected": "Don't replace Tuesday with Wednesday."}
+{"id": "vc-114", "kind": "nocommand", "text": "Delete from the list.", "expected": "Delete from the list."}
+{"id": "vc-115", "kind": "nocommand", "text": "Thanks for coming.", "prev": "Hello team.", "expected": "Thanks for coming."}
+{"id": "vc-116", "kind": "nocommand", "text": "Hi John how are you", "expected": "Hi John how are you"}
+{"id": "vc-117", "kind": "nocommand", "text": "Hi John how are you", "before": "Subject: lunch", "layout": true, "expected": "Hi John how are you"}
+{"id": "vc-118", "kind": "nocommand", "text": "Thanks for the help, see you tomorrow.", "before": "Hello John,", "layout": true, "expected": "Thanks for the help, see you tomorrow."}
+{"id": "vc-119", "kind": "nocommand", "text": "Good morning.", "layout": true, "expected": "Good morning."}
+{"id": "vc-120", "kind": "nocommand", "text": "Hey.", "layout": true, "expected": "Hey."}
+{"id": "vc-121", "kind": "nocommand", "text": "Best of luck with the move.", "before": "Hi Anna,\n\nI heard the news.", "layout": true, "expected": "Best of luck with the move."}
+{"id": "vc-122", "kind": "nocommand", "text": "Thank you so much for the gift.", "before": "Hi", "layout": true, "expected": "Thank you so much for the gift."}
+{"id": "vc-123", "kind": "nocommand", "text": "Many thanks for the quick reply.", "before": "Hi", "layout": true, "expected": "Many thanks for the quick reply."}
+{"id": "vc-124", "kind": "nocommand", "text": "Cheers to the whole team.", "before": "Hi", "layout": true, "expected": "Cheers to the whole team."}
+{"id": "vc-125", "kind": "nocommand", "text": "Regards from Paris.", "before": "Hi", "layout": true, "expected": "Regards from Paris."}
+{"id": "vc-126", "kind": "nocommand", "text": "Thanks.", "before": "Hello", "layout": true, "expected": "Thanks."}
+{"id": "vc-127", "kind": "nocommand", "text": "Looking forward to it. Best.", "before": "Hi", "layout": true, "expected": "Looking forward to it. Best."}
+{"id": "vc-128", "kind": "nocommand", "text": "Best wishes to you both.", "before": "Hi", "layout": true, "expected": "Best wishes to you both."}
+{"id": "vc-129", "kind": "nocommand", "text": "I started a new paragraph.", "before": "Hi", "layout": true, "expected": "I started a new paragraph."}
+{"id": "vc-130", "kind": "layout", "text": "Hi John how are you", "layout": true, "expected": "Hi John,\n\nHow are you"}
+{"id": "vc-131", "kind": "layout", "text": "Hi John, how are you?", "layout": true, "expected": "Hi John,\n\nHow are you?"}
+{"id": "vc-132", "kind": "layout", "text": "Dear Mr. Smith, I am writing about the invoice.", "layout": true, "expected": "Dear Mr. Smith,\n\nI am writing about the invoice."}
+{"id": "vc-133", "kind": "layout", "text": "Dear Mr Smith I am writing", "layout": true, "dialect": "uk", "expected": "Dear Mr Smith,\n\nI am writing"}
+{"id": "vc-134", "kind": "layout", "text": "Hello everyone, the meeting starts at nine.", "layout": true, "expected": "Hello everyone,\n\nThe meeting starts at nine."}
+{"id": "vc-135", "kind": "layout", "text": "Good morning Anna the files are ready.", "layout": true, "expected": "Good morning Anna,\n\nThe files are ready."}
+{"id": "vc-136", "kind": "layout", "text": "Hi John.", "layout": true, "expected": "Hi John,\n\n"}
+{"id": "vc-137", "kind": "layout", "text": "Hey Sam! Are you free tomorrow?", "layout": true, "expected": "Hey Sam!\n\nAre you free tomorrow?"}
+{"id": "vc-138", "kind": "layout", "text": "Hi there, how are you?", "layout": true, "expected": "Hi there,\n\nHow are you?"}
+{"id": "vc-139", "kind": "layout", "text": "Thanks for the update. Best regards Mo.", "before": "Hi Ann,\n\nGreat news.", "layout": true, "expected": "Thanks for the update.\n\nBest regards,\nMo"}
+{"id": "vc-140", "kind": "layout", "text": "I will send the file tomorrow. Kind regards, Maria Lopez.", "before": "Hello", "layout": true, "expected": "I will send the file tomorrow.\n\nKind regards,\nMaria Lopez"}
+{"id": "vc-141", "kind": "layout", "text": "See you then. Thanks, Anna.", "before": "x", "layout": true, "expected": "See you then.\n\nThanks,\nAnna"}
+{"id": "vc-142", "kind": "layout", "text": "Let me know. Cheers Tom.", "before": "x", "layout": true, "expected": "Let me know.\n\nCheers,\nTom"}
+{"id": "vc-143", "kind": "layout", "text": "Please reply by Friday. Sincerely.", "before": "x", "layout": true, "expected": "Please reply by Friday.\n\nSincerely,\n"}
+{"id": "vc-144", "kind": "layout", "text": "Best regards, Mo.", "before": "Thanks for the update.", "layout": true, "expected": "\n\nBest regards,\nMo"}
+{"id": "vc-145", "kind": "layout", "text": "Best regards, Mo.", "before": "Thanks.\n\n", "layout": true, "expected": "Best regards,\nMo"}
+{"id": "vc-146", "kind": "layout", "text": "Best regards, Mo.", "before": "Thanks.\n", "layout": true, "expected": "\nBest regards,\nMo"}
+{"id": "vc-147", "kind": "layout", "text": "Hi John can you send the report by Friday. Many thanks, Mo.", "layout": true, "expected": "Hi John,\n\nCan you send the report by Friday.\n\nMany thanks,\nMo"}
+{"id": "vc-148", "kind": "layout", "text": "Hi Anna. New line. Thanks for your help. Best regards, Mo.", "layout": true, "expected": "Hi Anna,\n\nThanks for your help.\n\nBest regards,\nMo", "notes": ["New line", "Laid out as an email"]}
+{"id": "vc-149", "kind": "layout", "text": "Dear Dr. Brown, thank you for the letter.", "layout": true, "expected": "Dear Dr. Brown,\n\nThank you for the letter."}
+{"id": "vc-150", "kind": "layout", "text": "Hello Dr Brown how are you", "layout": true, "expected": "Hello Dr. Brown,\n\nHow are you"}
+{"id": "vc-151", "kind": "layout", "text": "Dear Sir or Madam, I would like to apply.", "layout": true, "expected": "Dear Sir or Madam,\n\nI would like to apply."}
+{"id": "vc-152", "kind": "layout", "text": "Hi John how are you, my friend", "layout": true, "expected": "Hi John,\n\nHow are you, my friend"}
+{"id": "vc-153", "kind": "layout", "text": "Dear diary, today was long.", "layout": true, "expected": "Dear diary,\n\nToday was long."}
+{"id": "vc-154", "kind": "layout", "text": "Thanks Anna.", "before": "Hi Anna,\n\nWe are done.", "layout": true, "expected": "\n\nThanks,\nAnna"}
+{"id": "vc-155", "kind": "layout", "text": "I am free on Monday. Warm wishes.", "before": "Hi", "layout": true, "expected": "I am free on Monday.\n\nWarm wishes,\n"}
+{"id": "vc-156", "kind": "layout", "text": "Hi Ann, the report is ready. Thank you Ann.", "layout": true, "expected": "Hi Ann,\n\nThe report is ready.\n\nThank you,\nAnn"}
+{"id": "vc-157", "kind": "layout", "text": "Hello John Smith how are you", "layout": true, "expected": "Hello John Smith,\n\nHow are you"}
+{"id": "vc-158", "kind": "layout", "text": "Yours sincerely, Maria.", "before": "Dear Sir,", "layout": true, "expected": "\n\nYours sincerely,\nMaria"}
+{"id": "vc-159", "kind": "layout", "text": "Hi José how are you", "layout": true, "expected": "Hi José,\n\nHow are you"}
+{"id": "vc-160", "kind": "title", "text": "I saw Mr. Smith yesterday.", "expected": "I saw Mr. Smith yesterday."}
+{"id": "vc-161", "kind": "title", "text": "I saw Mr Smith yesterday.", "expected": "I saw Mr. Smith yesterday."}
+{"id": "vc-162", "kind": "title", "text": "I saw Mr. Smith yesterday.", "dialect": "uk", "expected": "I saw Mr Smith yesterday."}
+{"id": "vc-163", "kind": "title", "text": "Hello. Dr. Jones said no. Delete that.", "expected": "Hello.", "notes": ["Deleted 'Dr. Jones said no'"]}
+{"id": "vc-164", "kind": "title", "text": "Okay. We use e.g. apples and pears. Delete that.", "expected": "Okay.", "notes": ["Deleted 'We use e.g. apples and pear…'"]}
+{"id": "vc-165", "kind": "title", "text": "Mr. um smith will join.", "expected": "Mr. smith will join."}
+{"id": "vc-166", "kind": "title", "text": "Prof. Lee and Mrs. Kim arrived.", "dialect": "uk", "expected": "Prof Lee and Mrs Kim arrived."}
+{"id": "vc-167", "kind": "title", "text": "Ms Wong called, e.g. on Monday.", "expected": "Ms. Wong called, e.g. on Monday."}
+{"id": "vc-168", "kind": "title", "text": "St. Louis is far.", "dialect": "uk", "expected": "St Louis is far."}
+{"id": "vc-169", "kind": "title", "text": "Hi. It is red vs. blue. Delete that.", "expected": "Hi.", "notes": ["Deleted 'It is red vs. blue'"]}
+{"id": "vc-170", "kind": "title", "text": "Dr. Smith, uh Dr. Jones will see you.", "expected": "Dr. Smith, Dr. Jones will see you."}
+{"id": "vc-171", "kind": "title", "text": "I paid 3.5 million. Delete that.", "prev": "Hi.", "expected": "", "notes": ["Deleted 'I paid 3.5 million'"]}
+{"id": "vc-172", "kind": "title", "text": "Mr. and Mrs. Lee arrived. Delete that.", "prev": "Hi.", "expected": "", "notes": ["Deleted 'Mr. and Mrs. Lee arrived'"]}
+{"id": "vc-173", "kind": "title", "text": "Dr Brown and Ms Green met Prof Black.", "dialect": "au", "expected": "Dr Brown and Ms Green met Prof Black."}
+{"id": "vc-174", "kind": "title", "text": "Dr Brown and Ms Green met Prof Black.", "dialect": "ca", "expected": "Dr. Brown and Ms. Green met Prof. Black."}
+{"id": "vc-175", "kind": "command", "text": "I'll send it today. Actually scratch that, I'll send it tomorrow morning.", "expected": "I'll send it tomorrow morning.", "expected_prev": ""}
+{"id": "vc-176", "kind": "command", "text": "I'll send it today. Okay, scratch that. I'll send it tomorrow morning.", "expected": "I'll send it tomorrow morning.", "expected_prev": ""}
+{"id": "vc-177", "kind": "command", "text": "I'll send it today. Actually, scratch that.", "expected": "", "expected_prev": ""}
+{"id": "vc-178", "kind": "command", "text": "I'll be ten minutes late, sorry, fifteen minutes late.", "expected": "I'll be fifteen minutes late.", "expected_prev": ""}
+{"id": "vc-179", "kind": "command", "text": "We need five red apples, no, ten red apples.", "expected": "We need ten red apples.", "expected_prev": ""}
+{"id": "vc-180", "kind": "command", "text": "The meeting is two hours long, I mean three hours long.", "expected": "The meeting is three hours long.", "expected_prev": ""}
+{"id": "vc-181", "kind": "nocommand", "text": "I'll be ten minutes late, sorry, I forgot to say.", "expected": "I'll be ten minutes late, sorry, I forgot to say."}
+{"id": "vc-182", "kind": "nocommand", "text": "I think we should scratch that idea.", "expected": "I think we should scratch that idea."}
+{"id": "vc-183", "kind": "nocommand", "text": "We should scratch that plan and start over.", "expected": "We should scratch that plan and start over."}
+{"id": "vc-184", "kind": "nocommand", "text": "I'd scratch that off the list.", "expected": "I'd scratch that off the list."}
+{"id": "vc-185", "kind": "nocommand", "text": "Please scratch that itch for me.", "expected": "Please scratch that itch for me."}
+{"id": "vc-186", "kind": "nocommand", "text": "Don't scratch that surface, it's new.", "expected": "Don't scratch that surface, it's new."}
+{"id": "vc-187", "kind": "nocommand", "text": "He told me to scratch that record.", "expected": "He told me to scratch that record."}
+{"id": "vc-188", "kind": "nocommand", "text": "Can you scratch that for me?", "expected": "Can you scratch that for me?"}
+{"id": "vc-189", "kind": "nocommand", "text": "The cat will scratch that sofa again.", "expected": "The cat will scratch that sofa again."}
+{"id": "vc-190", "kind": "nocommand", "text": "I wanted to scratch that.", "expected": "I wanted to scratch that."}
+{"id": "vc-191", "kind": "nocommand", "text": "Scratch that idea, it won't work.", "expected": "Scratch that idea, it won't work."}
+{"id": "vc-192", "kind": "nocommand", "text": "They might scratch that whole section before Friday.", "expected": "They might scratch that whole section before Friday."}
+{"id": "vc-193", "kind": "command", "text": "I'll send it today, scratch that, tomorrow.", "expected": "Tomorrow.", "expected_prev": ""}
+{"id": "vc-194", "kind": "command", "text": "Meet at five. Scratch that, meet at six.", "expected": "Meet at six.", "expected_prev": ""}

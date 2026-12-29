@@ -1,0 +1,791 @@
+"""New rules, each behind its own switch in RULES (all ten; `only(...)` turns them on one at a time for scoring).
+
+Text rules (last step on a final text, `apply_text`):
+  bracket   a space before "(" and after ")" around a bracketed phrase of 2+ words:  "dr johnson(who is x and y)tried" -> "dr johnson (who is x and y) tried"
+  title     "dr / mr / mrs / ms" before a name-like word -> "Dr. / Mr. / Mrs. / Ms." (only in text that has capitals; the name's own capital is
+            left to the existing models)
+  overreg   over-regularized irregular forms ("layed" -> "laid", "runned" -> "ran", "companys" -> "companies"): the word is not in the
+            dictionary, the fix is, and the pair is in the closed list shared/irregulars.json (plus the productive y -> ies plural)
+Edits made inside easy_merge.merge (semi and split run BEFORE the spelling layer so it can't turn "shoul" into "should"; edits.suggestions
+lets such a respelling through its voice filters while they are on, see respelled):
+  semi      "That;s" -> "That's": a semicolon typed for the apostrophe of a contraction (no spaces around it; the joined form is a known contraction)
+  split     "shoul dn't" -> "shouldn't", "misspel led" -> "misspelled": a word split by a stray space (one piece is not a word, the joined word is)
+  contractions_missing_apostrophe (rule id "contractions-missing-apostrophe"): "im" -> "I'm", "dont" -> "don't",
+            "thats", "youre", "ive" ... (sure forms), and with context "cant", "wont", "id", "ill" (else silent). A pre edit like semi, so it wins over a model's
+            "im" -> "Im"; a capital the model gave the same word stays ("Dont" -> "Don't"); inside a larger model edit the fix goes into that edit
+            (fold_contractions). Silent in text with no capital letter anywhere (the writer's style, the lower guard's test). Not well, were, shell, hell, its.
+  too       "need too worry" -> "need to worry": "too" for "to" after a verb that takes an infinitive, before a base-form verb that is
+            not also an adjective (else silent); a text step on the merged sentence (too_fix), after the other edits
+            and "kill of another" -> "kill off another": "of" for "off" after a verb that takes off, before a word off can come before
+            (of_off_edits, a pre edit; the meaning guard)
+Dup       a doubled closed-class word is dropped ("the the" -> "the"; the list of gate (c); never "had had", "that that", names, line breaks)
+  than      "that" -> "than" after a comparative when a number, a name or "before / ever / usual ..." that ends its clause follows ("faster that Grammarly")
+Gates on existing edits (cheap checks before acting; easy_merge.merge and easy_merge.cap_starts call them):
+  gate_cap     (a) CAP1 adds a capital only to something that reads as a sentence, not a short label or list item
+  gate_an      (b) an a <-> an edit is dropped when the next word's pronunciation is ambiguous ("a historic", acronyms, numbers)
+  gate_repeat  (c) an edit that drops a repeated word is dropped unless the word is closed-class ("the the", "to to"; never "that that", "had had")
+  gate_comma   (d) a comma added after a sentence-initial discourse marker needs a next word that is not an adjective, adverb, preposition,
+               conjunction or verb
+
+Credit: the ideas for the over-regularized forms, the sentence test, the a/an sound test with a silent "either" case, the repeated-word
+homograph test and the discourse-marker part-of-speech test follow how Harper (Automattic, harper-core, Apache License 2.0,
+https://github.com/Automattic/harper) decides in regular_irregulars.rs, sentence_capitalization.rs, an_a.rs, repeated_words.rs and
+discourse_markers.rs. The edits semi, split and too fix cases Harper's demo text catches (its split-word and word-pair checks); their conditions are our own.
+No Harper code or data is copied: the lists below are written here, and the tests are ours.
+"""
+import json
+import re
+import unicodedata
+from contextlib import contextmanager
+from functools import lru_cache
+from pathlib import Path
+
+from nitpicky_model import provenance, spell
+
+# Each passed its own rule, fixed before scoring.
+RULES = {"bracket": True, "title": True, "overreg": True, "gate_cap": True, "gate_an": True, "gate_repeat": True, "gate_comma": True,
+         "semi": True, "split": True, "too": True,
+         "dup": True, "than": True,  
+         "phrases": True, "name_capitals": False,  # The table phrases.json; the names missed a frozen bar, so they are opt-in
+         "contractions_missing_apostrophe": True}  # "im" -> "I'm", "dont" -> "don't" ... (rule id "contractions-missing-apostrophe")
+# The spelling-dialect fix (dialect.py) is on by default (it did not pass its pass rule, see
+# shared-ux-task-2.md). A writer can turn it off in Customize rules ("spelling-dialect"); it is the last text step.
+RULES["spelling_dialect"] = True
+
+
+def for_scoring():
+    """The Python reference's scoring paths (ship, port_compare, rules_new_run, rules_examples) call this: benchmarks are reported with the dialect fix off."""
+    RULES["spelling_dialect"] = False
+TEXT_RULES = ("title", "bracket", "overreg")  # the order apply_text runs them in
+
+
+@contextmanager
+def only(*names):
+    """Exactly these rules on, for the block (tests and scoring); the old switches are put back."""
+    assert set(names) <= set(RULES), names
+    saved = dict(RULES)
+    RULES.update({k: k in names for k in RULES})
+    try:
+        yield
+    finally:
+        RULES.update(saved)
+
+
+def apply_text(src, out, dialect="us", trace=None):
+    """The text rules on, over the final text `out` of the writer's text `src`. The spelling-dialect fix (off unless switched on) is the last of them.
+    trace: a provenance.Trace of the writer's text; each rule's change is a step of it (rule ids: the rules' own, "spelling-dialect" for the fix)."""
+    trace = trace or provenance.NULL
+    for name, f in (("title", lambda t: title_abbrev(src, t)), ("bracket", bracket_space), ("overreg", over_regular)):
+        if RULES[name]:
+            out = f(out)
+            trace.step(out, name)
+    if RULES["spelling_dialect"]:
+        from nitpicky_model import dialect as d
+        out = d.fix(out, dialect)
+        trace.step(out, "spelling-dialect")
+    return out
+
+
+# ---------------------------------------------------------------------------------------------- bracket spacing
+LETTER = r"[^\W\d_]"
+CODE_TOKEN = re.compile(r"\(\)|(?<![=!<>])=(?![=>])|;[ \t]*$", re.M)  # two of these: the text is code, leave all of it
+MASK = re.compile(r"`[^`\n]*`|\S*(?:://|www\.|/|@)\S*")  # inline code, URLs, paths, emails: brackets inside them are theirs
+PAIR = re.compile(r"\(([^()\n]*)\)")
+GLUED = re.compile(r"[\w.]*\w\Z")  # the word touching "(": "obj.method", "my_func", "foo"
+CODE_WORDS = {"foo", "bar", "baz", "print", "println", "printf", "echo"}  # code-looking heads: print("hello world"), foo(bar baz)
+QUOTES = "\"'‘’“”"
+HEAD_WORD = re.compile(rf"{LETTER}+(?:['’-]{LETTER}+)*")
+
+
+def bracket_space(text):
+    """A space before "(" when a letter comes right before it, and after ")" when a letter follows, for a bracket that holds a phrase of
+    2 or more words (at least two of 2+ letters) and closes in the same sentence. Not `word(s)`, `f(x)`, `(s)he`, `:)`, `1)`, URLs,
+    inline code, [x] / {x}, nor text with 2 or more code-like tokens."""
+    if len(CODE_TOKEN.findall(text)) >= 2 or "(" not in text:
+        return text
+    masked = MASK.sub(lambda m: "\0" * len(m[0]), text)
+    adds = []
+    for m in PAIR.finditer(masked):
+        inner = m[1]
+        words = [w for w in inner.split() if re.search(LETTER, w)]  # "XML-like" is one word
+        letters = re.findall(rf"{LETTER}+", inner)
+        if (len(words) < 2 or sum(len(w) >= 2 for w in letters) < 2 or re.search(r"[.!?](?:\s|$)", inner)
+                or inner[:1].isspace() or inner[-1:].isspace()):  # "( u might know)": spaces inside are the writer's own bracket style
+            continue
+        s, e = m.start(), m.end()
+        glued = GLUED.search(masked[:s])
+        if inner[0] in QUOTES or glued and (re.search(r"[._]", glued[0]) or glued[0].lower() in CODE_WORDS):  # pasted code: print("a b"), obj.f(a b)
+            continue
+        before = re.search(r"\S+$", masked[:s])
+        if before and HEAD_WORD.fullmatch(before[0]):
+            adds.append(s)
+        if e < len(masked) and re.match(LETTER, masked[e]):
+            adds.append(e)
+    for p in sorted(adds, reverse=True):
+        text = text[:p] + " " + text[p:]
+    return text
+
+
+# ---------------------------------------------------------------------------------------------- title abbreviations
+TITLE = re.compile(r"(?<![\w.'’@#/-])(dr|mr|mrs|ms)(\.?)(?=[ \t]+([^\W\d_][\w'’-]*))")
+BEFORE_NOT = {"the", "a", "an", "my", "your", "his", "her", "our", "their", "this", "that", "each", "every", "some", "any", "no", "few", "several",
+              "many", "couple", "of", "per", "than"}  # "the dr said", "a few ms longer"
+FUNCTION = set("""a an the and or but so if of in on at to for with from by as is are was were be been am do does did have has had will would
+can could should may might must not no yes this that these those it its i you he she we they me him her us them my your his our their who
+what when where why how which then than there here just also very too more most much many some any all one two three""".split())
+
+
+MS_PRODUCTS = {"word", "teams", "excel", "powerpoint", "paint", "office", "edge", "outlook", "access", "project", "visio", "onenote", "store", "defender"}
+
+
+def name_like(w):
+    """The word after a title: a capitalized word, or a lowercase one the dictionary knows only as a name or not at all ("johnson")."""
+    from nitpicky_eval.easy_merge import verb_bases
+    from nitpicky_model.spell import dictionary, known
+    if w[:1].isupper():
+        return True
+    lw = w.lower()
+    if not w.isalpha() or lw in FUNCTION or lw in verb_bases():
+        return False
+    return not known(lw) or w.capitalize() in dictionary()[0]
+
+
+def title_abbrev(src, text):
+    """dr / mr / mrs / ms -> Dr. / Mr. / Mrs. / Ms. before a name-like word, in text where the writer used capitals (src: lower_guard keeps an
+    all-lowercase text as it is). Not after "the", "my", "a few", a number; not before a verb or a function word. Ruling: the name's own
+    capital is not added here."""
+    if not any(c.isupper() for c in src):
+        return text
+
+    def fix(m):
+        prev = (re.findall(r"\S+", text[:m.start()]) or [""])[-1].strip(".,;:!?\"'()").lower()
+        if (prev in BEFORE_NOT or any(c.isdigit() for c in prev) or not name_like(m[3])
+                or m[1].lower() == "ms" and m[3].lower() in MS_PRODUCTS):  # "ms Word" is Microsoft Word
+            return m[0]
+        return m[1].capitalize() + "."
+    return TITLE.sub(fix, text)
+
+
+# ---------------------------------------------------------------------------------------------- over-regularized forms
+AUX = {"have", "has", "had", "having", "been", "be", "being", "is", "are", "was", "were", "am", "get", "gets", "got", "'ve", "'d", "ve", "d"}
+WORD_BARE = re.compile(r"(?<![\w@#/\\.'’:=<>`$&+~-])([A-Za-z]+)(?![\w'’@/\\-])")
+
+
+def regular_forms(base):
+    """The wrong -ed forms a learner writes for an irregular verb: "layed", "runned", "teached", "taked"."""
+    forms = {base + "ed"}
+    if base.endswith("e"):
+        forms |= {base + "d", base[:-1] + "ed"}
+    if re.search(r"[^aeiou]y$", base):
+        forms.add(base[:-1] + "ied")
+    if re.search(r"[^aeiou][aeiou][^aeiouwxy]$", base):
+        forms.add(base + base[-1] + "ed")
+    return forms
+
+
+@lru_cache(maxsize=1)
+def irregular_table():
+    """{wrong form: (right past, right participle)} for verbs, {wrong: (right plural, right plural)} for nouns, from irregulars.json."""
+    data = json.loads((Path(__file__).resolve().parents[1] / "shared" / "irregulars.json").read_text(encoding="utf-8"))
+    table = {}
+    for base, past, pp in data["verbs"]:
+        if base == "be":
+            continue
+        for wrong in regular_forms(base):
+            table.setdefault(wrong, (past, pp))
+    for sg, pl in data["nouns"]:
+        for wrong in (sg + "s", sg + "es"):
+            table.setdefault(wrong, (pl, pl))
+    return table
+
+
+def keep_case(word, right):
+    return right.upper() if len(word) > 1 and word.isupper() else right.capitalize() if word[:1].isupper() else right
+
+
+def over_regular(text):
+    """An over-regularized irregular form -> the right form, only when the word is not in the dictionary and the right form is. Verbs with
+    different past and participle: the participle after have / be / get, else the past. Also the productive plural: consonant + "ys" -> "ies"."""
+    from nitpicky_model.spell import known
+    table = irregular_table()
+
+    def fix(m):
+        w = m[1]
+        lw = w.lower()
+        if not (w.islower() or w.istitle()) or known(lw) or text[:m.start()].count("`") % 2:
+            return w
+        if w.istitle() and re.search(r"[^.!?\"'(\s]\s*$", text[:m.start()]):  # a name in mid-sentence ("Sayd")
+            return w
+        if lw in table:
+            past, pp = table[lw]
+            prev = (re.findall(r"[\w']+", text[:m.start()]) or [""])[-1].lower()
+            right = pp if prev in AUX else past
+        elif re.fullmatch(r"[a-z]+[^aeiouy]ys", lw):
+            right = lw[:-2] + "ies"
+            if not known(lw[:-1]):
+                return w
+        else:
+            return w
+        return keep_case(w, right) if known(right) else w
+    return verb_forms(WORD_BARE.sub(fix, text))
+
+
+# "he/she/it don't" -> "doesn't" (the pronoun right before it; the writer's capitals and
+# apostrophe kept: "dont" -> "doesnt"), and "I/you/we/they/he/she seen" -> "saw" unless have, has, had, having or a be form comes before the
+# pronoun ("Have you seen", "Was he seen"; "I've seen" has no space before seen); "the man I seen" -> "the man I saw".
+DONT = re.compile(r"(?<![\w'’])(?:he|she|it)[ \t]+(don(['’]?)t)(?![\w'’])", re.I)
+SEEN = re.compile(r"(?<![\w'’])(?:i|you|we|they|he|she)[ \t]+(seen)(?![\w'’])", re.I)
+SEEN_NOT = set("have has had having am is are was were be been being".split())
+
+
+def verb_forms(text):
+    """he/she/it + don't -> doesn't, a subject + seen -> saw (see above); not inside backticks."""
+    def swap(t, m, right):  # m matched in t
+        return m[0] if t[:m.start()].count("`") % 2 else m[0][:m.start(1) - m.start()] + keep_case(m[1], right)
+    out = DONT.sub(lambda m: swap(text, m, f"doesn{m[2]}t"), text)
+    prev = lambda m: (re.findall(r"[\w'’]+", out[:m.start()]) or [""])[-1].lower()
+    return SEEN.sub(lambda m: m[0] if prev(m) in SEEN_NOT or prev(m)[-3:] in ("'ve", "’ve") or prev(m)[-2:] in ("'d", "’d") else swap(out, m, "saw"), out)
+
+
+# ---------------------------------------------------------------------------------------------- gate (a): full sentence
+LIST_ITEM = re.compile(r"\s*(?:[-*•–]|\d+[.)])\s")
+
+
+def line_at(text, pos):
+    """The line of text that holds position pos."""
+    a, b = text.rfind("\n", 0, pos) + 1, text.find("\n", pos)
+    return text[a:len(text) if b < 0 else b]
+
+
+def reads_as_sentence(line):
+    """Harper's paragraph test: a line of one sentence in which no comma-separated chunk is longer than 5 words is a label or list item."""
+    if LIST_ITEM.match(line):
+        return False
+    body = line.strip()
+    if re.search(r"[.!?][\"')\]]*\s+\S", body):  # more than one sentence
+        return True
+    return any(len(c.split()) > 5 for c in re.split(r"[,;:–—]|\s-\s", body))
+
+
+# ---------------------------------------------------------------------------------------------- gate (b): a / an by sound
+H_EITHER = ("histor", "hotel", "herb", "homage", "habitual", "heroic", "hysteri", "hereditary")  # pronounced or not
+H_SILENT = ("hour", "honest", "honor", "honour", "heir")
+YOO = ("uni", "unan", "use", "usu", "uti", "ute", "uk", "ubiq", "ura", "uri", "uro", "usi", "uta", "eu", "ew", "one", "once")  # a "y" or "w" sound
+NOT_YOO = ("unin", "unim", "unid")
+
+
+def a_an(word):
+    """"a" or "an" by the first sound of `word` (cut at the first non-alphanumeric character), or None when it is ambiguous: an acronym
+    (all capitals), a number, a single letter, or a word like "historic" / "herb" that people say both ways."""
+    m = re.match(r"[A-Za-z0-9]+", word)
+    if not m:
+        return None
+    tok = m[0]
+    if tok[0].isdigit() or len(tok) == 1 or tok.isupper():
+        return None
+    w = tok.lower()
+    if w.startswith(H_EITHER):
+        return None
+    if w.startswith(H_SILENT):
+        return "an"
+    if w.startswith(YOO) and not w.startswith(NOT_YOO):
+        return "a"
+    return "an" if w[0] in "aeiou" else "a"
+
+
+# ---------------------------------------------------------------------------------------------- gate (c): repeated words
+CLOSED_CLASS = frozenset("""the a an this these those my your his her our their its to of in on at for with from by as into about than and or but
+i you he she it we they""".split())  # determiners, prepositions, coordinating conjunctions, subject pronouns; never "that", "had", "so", "very"
+WORDS = re.compile(r"[^\W_]+(?:['’][^\W_]+)*")
+
+
+def repeated_dup(src, start, end):
+    """The lowercase word of an adjacent pair of equal words in src that the span [start, end] touches, else None."""
+    words = list(WORDS.finditer(src))
+    for a, b in zip(words, words[1:]):
+        if a[0].lower() == b[0].lower() and a.start() <= end and start <= b.end() and not src[a.end():b.start()].strip():
+            return a[0].lower()
+    return None
+
+
+def drops_pair(src, e):
+    """Gate (c)'s veto: the edit e removes BOTH copies of a repeated word that gate (c) holds back ("is is" -> ""): the model garbled the sentence."""
+    s, t, new = e["start"], e["end"], e["replacement"]
+    dup = repeated_dup(src, s, t)
+    if not dup or dup in CLOSED_CLASS:
+        return False
+    low = lambda x: [w.lower() for w in WORDS.findall(x)]
+    return low(src[s:t]).count(dup) >= 2 and dup not in low(new)
+
+
+# ---------------------------------------------------------------------------------------------- gate (d): discourse markers
+MARKER_WORDS = """however therefore moreover furthermore nevertheless nonetheless consequently meanwhile otherwise instead indeed additionally
+similarly likewise nowadays besides notwithstanding finally firstly secondly thirdly lastly overall accordingly thus hence""".split() + [
+    "for example", "for instance", "in addition", "on the other hand", "that said", "in fact", "as a result", "of course", "in conclusion",
+    "in contrast", "in short", "in summary", "by contrast", "above all", "after all", "at the same time", "in other words", "to sum up"]
+DISCOURSE = re.compile(r"(?:^|[.!?][\"')\]]*\s+)(" + "|".join(m.replace(" ", r"\s+") for m in sorted(MARKER_WORDS, key=len, reverse=True))
+                       + r"),(\s*)([A-Za-z']+)?", re.I)
+DETERMINERS = {"the", "a", "an", "his", "her", "this", "that", "these", "those", "my", "your", "our", "their", "its", "all", "some", "any", "no",
+               "such", "what", "which", "each", "every", "both", "most"}
+PREPOSITIONS = set("""in on at of for with by from to into over under about after before between through during without within among against across
+since until upon off onto toward towards beside beyond despite per via""".split())
+CONJUNCTIONS = {"and", "but", "or", "so", "yet", "nor", "if", "while", "although", "because", "whether"}
+ADJ_ADV = set("""hard long big small little good bad well far often soon quickly slowly always never sometimes usually still even just only also
+not very too so much many more less few better worse best worst high low old young new great""".split())
+FINITE_VERBS = set("""is are was were be been am has have had do does did can could will would should may might must shall seems seem remains
+remain becomes become looks look gets get goes go comes come makes make takes take says say""".split())  # a closed list: verb_bases() holds "people", "plan", "dog"
+LY_NOUNS = {"family", "july", "italy", "supply", "reply", "assembly", "butterfly", "anomaly", "monopoly", "ally", "belly", "jelly", "bully"}
+
+
+def comma_bad_after(marker, nxt):
+    """Harper's part-of-speech test after a discourse marker: no comma when the next word is an adjective, adverb, adposition, coordinating
+    conjunction or verb ("However hard he tried"). "Besides" and "notwithstanding" before a determiner are prepositions."""
+    n = (nxt or "").lower()
+    if not n:
+        return False
+    if marker.lower() in ("besides", "notwithstanding") and n in DETERMINERS:
+        return True
+    if n in DETERMINERS:
+        return False
+    if " " in marker.strip():  # A multi-word marker ("For example, many people") is a whole phrase: it never modifies the next word
+        return n in PREPOSITIONS or n in CONJUNCTIONS or n in FINITE_VERBS
+    return (n in PREPOSITIONS or n in CONJUNCTIONS or n in ADJ_ADV or n in FINITE_VERBS
+            or n.endswith("ly") and len(n) > 4 and n not in LY_NOUNS)
+
+
+# ---------------------------------------------------------------------------------------------- the edit gate
+def edit_gated(src, e):
+    """True when one of the gates (b) (c) (d) says this edit {start, end, replacement} of the sentence src is held back."""
+    s, t, new = e["start"], e["end"], e["replacement"]
+    old = src[s:t]
+    if RULES["gate_an"] and old.strip().lower() in ("a", "an") and new.strip().lower() in ("a", "an") and old.strip().lower() != new.strip().lower():
+        nxt = re.match(r"\s*([A-Za-z0-9][^\s]*)", src[t:])
+        if nxt and a_an(nxt[1]) is None:
+            return True
+    if RULES["gate_repeat"] and len(WORDS.findall(new)) < len(WORDS.findall(old)):
+        dup = repeated_dup(src, s, t)
+        if dup and dup not in CLOSED_CLASS:
+            return True
+    if RULES["gate_comma"] and new.count(",") > old.count(","):
+        full = src[:s] + new + src[t:]
+        for m in DISCOURSE.finditer(full):
+            pos = m.end(1)
+            if s <= pos < s + max(len(new), 1) and comma_bad_after(re.sub(r"\s+", " ", m[1]), m[3]):
+                return True
+    return False
+
+
+# ---------------------------------------------------------------------------------------------- semi, split, too (edits inside merge)
+CONTRACTION_TAIL = r"(?:s|t|m|re|ve|ll|d)"
+SEMI = re.compile(rf"(?<![\w'’@#/.-])([A-Za-z]+);({CONTRACTION_TAIL})(?![\w;'’@/-])", re.I)
+SPLIT_WEB_MAX = 5  # web count above which an unknown piece of a split word is taken as a real word
+SPLIT_WORD = re.compile(r"(?<![\w'’@#/.-])[A-Za-z]+(?:['’][A-Za-z]+)?(?![\w'’@/-])")
+
+
+# The engine turned "im" into "Im" (a capitalization edit). The apostrophe is the
+# fix, so it is a pre edit (before the spelling layer, over the models' and CAP1's edits of the same word). Sure forms need no context; "cant",
+# "wont", "id" and "ill" are also real words, so each needs its context (else silent). Not here: well, were, shell, hell, its (other rules).
+SURE_CONTRACTIONS = {"im": "I'm", "ive": "I've", "dont": "don't", "doesnt": "doesn't", "didnt": "didn't", "isnt": "isn't", "wasnt": "wasn't",
+                     "arent": "aren't", "werent": "weren't", "couldnt": "couldn't", "shouldnt": "shouldn't", "wouldnt": "wouldn't",
+                     "havent": "haven't", "hasnt": "hasn't", "hadnt": "hadn't", "youre": "you're", "theyre": "they're", "thats": "that's",
+                     "whats": "what's", "youve": "you've", "weve": "we've", "theyve": "they've",
+                     # Misspelled negatives become the negative (Thorough made "dosent" "does")
+                     "dosent": "doesn't", "dosnt": "doesn't", "doesent": "doesn't", "didint": "didn't", "dident": "didn't", "havnt": "haven't",
+                     "arnt": "aren't", "wernt": "weren't", "dnt": "don't"}
+CONTEXT_CONTRACTIONS = {"cant": "can't", "wont": "won't", "id": "I'd", "ill": "I'll"}
+APOS_FOREIGN_SHARE = 0.4  # tuned: German 4 of 9 words unknown (silent), casual-real-dev row 2465 "I dont fw his helm" among slang 3 of 11 (fixed)
+CONTRACTION_WORD = re.compile(r"(?<![\w@#/\\.'’-])[A-Za-z]+(?![\w'’/\\@-])")  # not a piece of a path (/ or \)
+TITLE_BEFORE = re.compile(r"(?<![A-Za-z])(?:Mr|Mrs|Ms|Dr|Prof)\.?[ \t]+$")  # "Mr. Im", "Dr Ive": a name
+BE_FORMS = {"is", "was", "are", "were", "be", "been", "being", "am"}
+NOT_BEFORE_CANT = DETERMINERS | PREPOSITIONS | BE_FORMS | {"as", "such", "what", "political", "religious", "empty", "pious", "mere", "sheer", "pure", "pompous",
+                                                          "hypocritical", "sanctimonious", "moral", "cant", "wont"}  # "the cant of", "his wont", "as is her wont"
+CANT_NEXT_EXTRA = {"even", "i", "you", "he", "she", "it", "we", "they"}  # "I cant even", "why cant you"
+CLAUSE_BEFORE = set("""and but so because if when then or yet while though although since cause cuz well yeah ok okay oh honestly anyway also now maybe perhaps
+think hope guess bet say said sure suppose promise reckon thought""".split())  # "I think ill go", "ok. id rather stay"
+NEXT_ID = set("""like love rather better prefer hate appreciate suggest recommend say argue guess imagine bet have be never always probably definitely want need
+go think assume expect hope ask""".split())
+NEXT_ILL = set("""be go see do have get take try let make tell call send give show find check say come meet just never always probably definitely also still wait
+bring need keep think look ask text pay buy answer help stop leave write read remember handle fix pick grab order manage start share add post update miss
+lose win sleep""".split())
+
+
+def is_name_after(before):
+    """A Capitalized word that follows `before` is part of a name: `before` ends in a title (Mr, Mrs, Ms, Dr, Prof), or in a Capitalized word (not "I") that
+    is mid-sentence ("Anna Ive") or no dictionary word at a sentence start ("Jony Ive"). After a lowercase word ("yeah Im"), a stop or a dictionary word
+    at a sentence start ("Thanks Im done", "Hi Im Bob") it is not."""
+    from nitpicky_model.spell import known
+    if TITLE_BEFORE.search(before):
+        return True
+    m = re.search(r"([A-Za-z][A-Za-z']*)[ \t]+$", before)
+    if not m or not (m[1][:1].isupper() and m[1][1:].islower()):
+        return False
+    t = before[:m.start()].rstrip().rstrip("\"'“‘(")
+    start = not t or "\n" in before[len(before[:m.start()].rstrip()):m.start()] or t[-1] in ".!?"
+    return not start or not known(m[1])
+
+
+def contraction_edits(masked):
+    """Edits for the switch contractions_missing_apostrophe over the masked sentence (see above). The first letter keeps its case; "I" is always a capital
+    here. pre_edits never calls this for a text with no capital letter anywhere (all-lowercase text is the writer's style: "im sorry" stays)."""
+    from nitpicky_eval.easy_merge import verb_bases
+    vb = verb_bases()
+    out = []
+    for m in CONTRACTION_WORD.finditer(masked):
+        word = m[0]
+        lw = word.lower()
+        fix = SURE_CONTRACTIONS.get(lw) or CONTEXT_CONTRACTIONS.get(lw)
+        if not fix or word.isupper() and len(word) > 1 or re.match(r"\.[A-Za-z]", masked[m.end():m.end() + 2]):
+            continue
+        before, after = masked[:m.start()], masked[m.end():]
+        nxt = re.match(r"[ \t]+([A-Za-z']+)", after)
+        nw = nxt[1] if nxt else ""
+        if word[0].isupper() and lw in SURE_CONTRACTIONS and is_name_after(before):  # "Mr. Im", "Jony Ive"; casual "yeah Im" is not
+            continue
+        if lw == "im" and (re.match(r"\s*[=(\[]", after) or nw[:1].isupper() and nw != "I"):  # "im = Image.open(x)", "Im Wald"
+            continue
+        if lw in CONTEXT_CONTRACTIONS:
+            t = before.rstrip().rstrip("\"'“‘(")
+            start = not t or "\n" in before[len(before.rstrip()):] or t[-1] in ".!?"
+            prev = "" if start else (re.findall(r"[A-Za-z']+", before) or [""])[-1].lower()
+            if word[0].isupper() and not start:  # a name in mid-sentence ("Ill Bethencourt")
+                continue
+            if lw in ("cant", "wont"):
+                ok = (start or prev not in NOT_BEFORE_CANT) and (nw.lower() in vb.get(nw.lower(), ()) or nw.lower() in CANT_NEXT_EXTRA)
+            else:
+                ok = (start or prev in CLAUSE_BEFORE) and nw.lower() in (NEXT_ID if lw == "id" else NEXT_ILL)
+            if not ok:
+                continue
+        if fix[0] != "I" and word[0].isupper():
+            fix = fix[0].upper() + fix[1:]
+        out.append({"start": m.start(), "end": m.end(), "replacement": fix, "rule": "contractions-missing-apostrophe"})
+    return out
+
+
+# A misspelled negative ("did'nt", "doens't", "didnot"; edits.misspelled_negative). Models read it as its verb ("did"), so it is a pre edit.
+NEGATIVE_WORD = re.compile(r"(?<![\w@#/\\.'’-])[A-Za-z]+(?:['’][A-Za-z]+)*['’]?(?![\w'’/\\@-]|\.\w)")
+OPEN_QUOTE = re.compile(r"(?<!\w)['‘](?=\w)")
+ENDS_NEGATIVE = re.compile(r"(?:n['’]t|\bnot|cannot)$", re.I)
+ONE_NEGATIVE = re.compile(r"[A-Za-z]+n['’]t$", re.I)
+
+
+def negative_edits(masked):
+    """Edits for misspelled negatives over the masked sentence. A mark at the word's end is a closing quote when one is open before it. Also in all-lowercase text:
+    a slip is no style."""
+    from nitpicky_model.edits import misspelled_negative
+    out = []
+    for m in NEGATIVE_WORD.finditer(masked):
+        word = m[0]
+        fix = misspelled_negative(word)
+        if not fix or word[-1] in "'’" and OPEN_QUOTE.search(masked[:m.start()]):
+            continue
+        fix = fix.upper() if word.isupper() else fix[0].upper() + fix[1:] if word[0].isupper() else fix
+        out.append({"start": m.start(), "end": m.end(), "replacement": fix.replace("'", "’") if "’" in word else fix, "rule": "contractions-missing-apostrophe"})
+    return out
+
+
+# The table phrases.json, {rule: [[wrong, right, conditions]]}; twins in rules-new.js (phraseEdits) and rules_new.rs (phrase_edits). Conditions, each a
+# list of words: next / prev (one of them must stand there), not_next / not_prev, never (nowhere in the sentence). A mark between the words stands for
+# the neighbour; "^" is the sentence's start, "$" its end.
+PHRASE_WORD = re.compile(r"(?<![\w@#/\\.'’-])[A-Za-z0-9]+(?:['’][A-Za-z]+)*(?![\w'’/\\@-]|\.\w)")
+SMALL_I = re.compile(r"(?<![\w'’@#/.-])i(?![\w@#/.-])")
+
+
+@lru_cache(None)
+def phrase_table():
+    table = {}
+    for rule, rows in json.loads((Path(__file__).resolve().parents[1] / "shared" / "phrases.json").read_text(encoding="utf-8")).items():
+        for wrong, right, cond in rows:
+            table.setdefault(wrong.split()[0], []).append((wrong.split(), right, {k: set(v.split()) for k, v in cond.items()}, rule))
+    return table
+
+
+def phrase_edits(src, caps=True, others=()):
+    """Edits {start, end, replacement, rule} for the switches phrases and name_capitals over the sentence src. A phrase keeps its first letter's capital, or takes the one an edit
+    of `others` gives the same place. Names get theirs only in text that uses capitals (caps) and has no small "i"."""
+    if not (RULES["phrases"] or RULES["name_capitals"]) or len(CODE_TOKEN.findall(src)) >= 2:
+        return []
+    masked = MASK.sub(lambda m: "\0" * len(m[0]), src)
+    names = RULES["name_capitals"] and caps and not SMALL_I.search(masked)
+    words = [(m[0].lower().replace("’", "'"), m.start(), m.end()) for m in PHRASE_WORD.finditer(masked)]
+    out, end = [], 0
+    for i, (w, s, _) in enumerate(words):
+        for wrong, right, cond, rule in phrase_table().get(w, ()) if s >= end else ():
+            got = words[i:i + len(wrong)]
+            if not (names if rule == "name-capitals" else RULES["phrases"]) or [g[0] for g in got] != wrong or any(
+                    masked[a[2]:b[1]].strip(" \t") for a, b in zip(got, got[1:])):
+                continue
+            e, after = got[-1][2], words[i + len(wrong)] if i + len(wrong) < len(words) else None
+            if rule == "name-capitals" and not masked[s:e].islower() or rule == "phrases" and e - s > 1 and masked[s:e].isupper():
+                continue
+            gap = masked[words[i - 1][2] if i else 0:s].strip()
+            prev = gap[-1] if gap else words[i - 1][0] if i else "^"
+            gap = masked[e:after[1] if after else len(masked)].strip()
+            nxt = gap[0] if gap else after[0] if after else "$"
+            if ("next" in cond and nxt not in cond["next"] or "prev" in cond and prev not in cond["prev"] or nxt in cond.get("not_next", ())
+                    or prev in cond.get("not_prev", ()) or any(x[0] in cond.get("never", ()) for x in words)):
+                continue
+            if src[s].isupper() or any(o["start"] == s and o["replacement"][:1].isupper() for o in others):
+                right = right[0].upper() + right[1:]
+            out.append({"start": s, "end": e, "replacement": right, "rule": rule})
+            end = e
+            break
+    return out
+
+
+def echoes(src, e, fixes):
+    """A model's edit beside a table fix that only adds the fix's own words: "receipt incase" -> "receipt in" + "in case"."""
+    words = lambda s: re.findall(r"[a-z']+", s.lower())
+    new = words(e["replacement"])
+    for w in words(src[e["start"]:e["end"]]):
+        if w in new:
+            new.remove(w)
+    return bool(new) and any((0 <= f["start"] - e["end"] <= 1 or 0 <= e["start"] - f["end"] <= 1) and set(new) <= set(words(f["replacement"])) for f in fixes)
+
+
+def fold_contractions(src, pre, *lists):
+    """Before the pre edits win over the models' edits: a contraction fix inside a LARGER edit of a model or the spelling layer ("disappeared thats" ->
+    "disappeared. Thats", a stop and a capital) goes into that edit's replacement instead of throwing the edit away. Returns (pre, *lists) with the
+    folded pre edits gone from pre. A fix over exactly the same span stays a pre edit (it wins), unless both are negations ("dont" -> "doesn't": the
+    model restored the n't and fixed the agreement too, which is better; "ill" -> "you'll" is not, the fix wins); an edit that rewrote the word to something else
+    keeps its replacement and the fix is dropped (silent when unsure)."""
+    from nitpicky_model.edits import misspelled_negative
+    # a model that reads "wouldnot" as no word adds one of its own beside it ("did but wouldnot"): such an edit, touching the slip, goes
+    slips = [p for p in pre if p.get("rule") == "contractions-missing-apostrophe" and misspelled_negative(src[p["start"]:p["end"]])]
+    beside = lambda e, p: (0 <= p["start"] - e["end"] <= 1 or 0 <= e["start"] - p["end"] <= 1) and len(e["replacement"].split()) > len(src[e["start"]:e["end"]].split())
+    lists = [[e for e in x if not any(beside(e, p) for p in slips)] for x in lists]
+    keep = []
+    for p in pre:
+        if p.get("rule") != "contractions-missing-apostrophe":
+            keep.append(p)
+            continue
+        hits = [(x, i) for x in lists for i, e in enumerate(x) if e["start"] < p["end"] and p["start"] < e["end"] or e["start"] == p["start"]]
+        same = [x[i] for x, i in hits if x[i]["start"] == p["start"] and x[i]["end"] == p["end"]]
+        if same:
+            if not (ENDS_NEGATIVE.search(p["replacement"]) and any(ONE_NEGATIVE.match(e["replacement"]) for e in same)):
+                keep.append(p)
+            continue
+        if not hits:
+            keep.append(p)
+            continue
+        if len(hits) > 1 or not all(x[i]["start"] <= p["start"] and p["end"] <= x[i]["end"] for x, i in hits):
+            keep.append(p)  # several edits or a partial overlap: the apostrophe edit wins, as for a same-span edit
+            continue
+        if ENDS_NEGATIVE.search(p["replacement"]) and not re.search(r"n['’]t\b|\b(?:can)?not\b", hits[0][0][hits[0][1]]["replacement"], re.I):
+            keep.append(p)  # the meaning guard: the edit dropped the negation the fix restores ("still dosent" -> "still does"), the fix wins
+            continue
+        x, i = hits[0]
+        e = x[i]
+        old = src[p["start"]:p["end"]]
+        word = lambda w: re.compile(rf"(?<![\w'’]){re.escape(w)}(?![\w'’])", re.I)
+        fixed = p["replacement"]
+        if len(word(old).findall(src[e["start"]:e["end"]])) == 1 and len(word(old).findall(e["replacement"])) == 1:
+            m = word(old).search(e["replacement"])
+            right = fixed if fixed[0] == "I" or not m[0][:1].isupper() else fixed[0].upper() + fixed[1:]
+            x[i] = {**e, "replacement": e["replacement"][:m.start()] + right + e["replacement"][m.end():]}
+        # else: the edit already has the contraction, or rewrote the word: its replacement stays, the fix is dropped
+    return (keep, *lists)
+
+
+def keep_model_capital(src, pre, others):
+    """The pre edits of contractions_missing_apostrophe, each taking a capital a model edit (or the spelling layer) of exactly the same word gave it
+    ("dont" -> "Dont" at a sentence start gives "Don't"); the apostrophe edit wins, the capital stays."""
+    def cap(p):
+        old = src[p["start"]:p["end"]]
+        if p.get("rule") == "contractions-missing-apostrophe" and p["replacement"][:1].islower() and any(
+                o["start"] == p["start"] and o["end"] == p["end"] and o["replacement"][:1].isupper() and o["replacement"].lower() == old.lower() for o in others):
+            return {**p, "replacement": p["replacement"][:1].upper() + p["replacement"][1:]}
+        return p
+    return [cap(p) for p in pre]
+
+
+def letter_runs(text):
+    """The runs of letters (Unicode category L, as rules-new.js's /\\p{L}+/): a number sign or unit (No: 1/2, km squared) ends a word and is not one."""
+    return "".join(c if unicodedata.category(c)[0] == "L" else " " for c in text).split()
+
+
+# "of" for "off" after a verb that takes "off" ("kill of another" -> "kill off another"). A pre edit, so it wins over
+# a model that drops the "of". A base form needs a subject, an auxiliary, "to" or "please" before it, or starts the sentence ("Turn of the TV"); a past
+# or third-person form only needs no determiner before it ("the call of", "a set of" are nouns); "take" only before a possessive ("take of your shoes",
+# never "the photos he took of the kids"); the word after "of" opens a noun phrase.
+OFF_BASE = set("kill turn switch pay show call cut shut put kick finish cool doze nod wipe ward fend brush shake rip tear peel seal run get fall jump lay drop "
+               "set log take".split())
+OFF_INFLECTED = set("kills killed turns turned switches switched pays paid shows showed calls called cuts shuts puts kicks kicked finishes finished cools "
+                    "cooled dozes dozed nods nodded wipes wiped wards warded fends fended brushes brushed shakes shook rips ripped tears tore peels peeled "
+                    "seals sealed runs ran gets got falls fell jumps jumped lays laid drops dropped sets logs logged".split())
+OFF_BEFORE = set("i you he she we they it do does did don't doesn't didn't dont will would can could shall should may might must won't can't couldn't "
+                 "wouldn't shouldn't i'll you'll we'll they'll he'll she'll to please and then just never always not".split())
+OFF_NEXT = set("the a an my your his her its our their this that these those another some all it them him me us everything everyone".split())
+OF_OFF = re.compile(r"(?<![\w'’-])([A-Za-z]+)[ \t]+(of)(?=[ \t]+([A-Za-z]+)(?![\w'’-]))")
+
+
+def of_off_edits(masked):
+    """Edits for "of" -> "off" over the masked sentence (see above)."""
+    out = []
+    for m in OF_OFF.finditer(masked):
+        verb, nxt = m[1].lower(), m[3].lower()
+        if nxt not in OFF_NEXT or verb == "take" and nxt not in ("my", "your", "his", "her", "our", "their"):
+            continue
+        before = masked[:m.start()]
+        prev = (re.findall(r"[A-Za-z']+", before) or [""])[-1].lower()
+        start = not re.search(r"[A-Za-z0-9]", before) or before.rstrip()[-1:] in (".", "!", "?")
+        if verb in OFF_BASE and (start or prev in OFF_BEFORE) or verb in OFF_INFLECTED and not start and prev not in DETERMINERS:
+            out.append({"start": m.start(2), "end": m.end(2), "replacement": "off", "rule": "too"})
+    return out
+
+
+# Switch soundalike (merge adds it where nothing else edits): "who's" before a word and a be verb is
+# "whose" ("Who's car is this?": "who is car is" is no sentence). Not before a word that follows "who's" itself ("there", "ready", "been", an -ing,
+# -ed or -ly word).
+WHOSE = re.compile(r"(?<![\w'’])([Ww])ho['’]s[ \t]+([a-z]+)[ \t]+(?:is|was|are|were)(?![\w'’])")
+WHOSE_NOT = set("there here next that this it in out up down on off ready right wrong not never also still really just always even only been being "
+                "the a an to so very too now then back home first last online inside outside over away around all".split())
+
+
+def whose_edits(src):
+    """Edits for "who's" -> "whose" in src (see above)."""
+    return [{"start": m.start(), "end": m.start() + 5, "replacement": m[1] + "hose", "rule": "soundalike"} for m in WHOSE.finditer(src)
+            if m[2] not in WHOSE_NOT and not (len(m[2]) > 4 and m[2].endswith(("ing", "ed", "ly")))]
+
+
+def pre_edits(src, caps=True):
+    """Edits {start, end, replacement} for the switches semi, split and contractions_missing_apostrophe, over the sentence src (merge puts them before the spelling layer).
+    caps: the text has a capital letter somewhere (the lower guard's test). The apostrophe rule is silent in all-lowercase text: that is the writer's style (try 2).
+    The apostrophe rule is also silent in a sentence that reads as another language (spell.foreign with a share of APOS_FOREIGN_SHARE: stricter than the layers'
+    quarter, so slang with a few unknown words, "I dont fw his helm", keeps its fix)."""
+    from nitpicky_model.spell import known
+    from nitpicky_eval.easy_merge import FIX_CONTRACTIONS  # the older toggle "contractions" (Customize rules) is this rule's parent: off there, off here
+    apostrophe = RULES["contractions_missing_apostrophe"] and caps and FIX_CONTRACTIONS
+    # another language ("Wir sehen uns im nächsten Jahr"): silent; so is a word with letters outside ASCII that the dictionary lacks ("Ich bin im schönen Garten")
+    if apostrophe and (spell.foreign(src, None, APOS_FOREIGN_SHARE) or any(not w.isascii() and not known(w) for w in letter_runs(src))):
+        apostrophe = False
+    negatives = RULES["contractions_missing_apostrophe"] and FIX_CONTRACTIONS
+    if not (RULES["semi"] or RULES["split"] or RULES["too"] or apostrophe or negatives) or len(CODE_TOKEN.findall(src)) >= 2:
+        return []
+    masked = MASK.sub(lambda m: "\0" * len(m[0]), src)
+    out = []
+    if RULES["semi"] and ";" in src:
+        for m in SEMI.finditer(masked):
+            if known(m[1] + "'" + m[2]):
+                out.append({"start": m.start(), "end": m.end(), "replacement": m[1] + "'" + m[2], "rule": "semi"})
+    if RULES["split"]:
+        toks = list(SPLIT_WORD.finditer(masked))
+        for x, y in zip(toks, toks[1:]):  # adjacent words, one plain space apart (pairs overlap: "You shoul dn't")
+            if masked[x.end():y.start()] != " ":
+                continue
+            a, b, start, end = x[0], y[0], x.start(), y.end()
+            if known(a) and known(b) or not known((a + b).replace("’", "'")) or b[0].isupper():
+                continue
+            # tuning: one-letter pieces ("a video" -> "avid"), informal splits ("gon na"), and an unknown piece the web uses ("tik tok",
+            # "Ima go") are the writer's own words; only a piece the web almost never writes ("shoul", "tiful") is a typo
+            if len(a) < 2 or len(b) < 2 or {a.lower(), b.lower()} & spell.INFORMAL_PIECES or any(
+                    not known(w) and spell.counts().get(w.lower(), 0) > SPLIT_WEB_MAX for w in (a, b)):
+                continue
+            if a[0].isupper() and re.search(r"[^.!?\"'(\s]\s*$", masked[:start]):  # a name mid-sentence ("Mc Donald")
+                continue
+            if any(o["start"] < end and start < o["end"] for o in out):
+                continue
+            out.append({"start": start, "end": end, "replacement": (a + b).replace("’", "'"), "rule": "split"})
+    if negatives:
+        out += [c for c in negative_edits(masked) if not any(o["start"] < c["end"] and c["start"] < o["end"] for o in out)]
+    if apostrophe:  # last, so a piece of a split word ("expens ive") is the split's
+        out += [c for c in contraction_edits(masked) if not any(o["start"] < c["end"] and c["start"] < o["end"] for o in out)]
+    if RULES["too"]:
+        out += [c for c in of_off_edits(masked) if not any(o["start"] < c["end"] and c["start"] < o["end"] for o in out)]
+    return sorted(out, key=lambda e: e["start"])
+
+
+# "too" for "to": after a word that takes an infinitive, before a base-form verb that cannot be an adjective ("too close", "too fast": silent)
+INFINITIVE_AFTER = set("""want wants wanted need needs needed have has had going try tries tried trying like likes liked love loved hate hated wish
+wished hope hoped plan planned decide decided begin began start started forget forgot remember able ought how used supposed allowed ready afraid
+ask asked tell told wait waiting chance time way""".split())
+ADJECTIVE_VERBS = set("""close fast hard late slow cheap free clean clear dry wet open empty safe sure warm cool near right wrong fair thin tight rough
+smooth calm quiet sharp mean fine fit pure rare ripe poor rich steep tame still even last back long short bare blind bland blue dull faint firm
+flat grey green ill loose mild neat pale plain prime proud tough weak strong light heavy dark bright cold hot sweet sour fresh full ugly pretty
+busy easy happy angry crazy lazy lonely odd real fake dear nice kind cute""".split())
+TOO = re.compile(r"(?<![\w'’@#/.-])(\w+) (too) ([a-z]+)(?![\w'’@/-])")
+
+
+def too_fix(out):
+    """The switch too: "too" -> "to" in the merged sentence `out` (after the other edits, so "ned too worry" is read as "need too worry")."""
+    from nitpicky_eval.easy_merge import verb_bases
+    if not RULES["too"] or " too " not in out or len(CODE_TOKEN.findall(out)) >= 2:
+        return out
+    vb = verb_bases()
+    masked = MASK.sub(lambda m: "\0" * len(m[0]), out)
+    for m in reversed(list(TOO.finditer(masked))):
+        if m[1].lower() in INFINITIVE_AFTER and m[3] in vb.get(m[3], ()) and m[3] not in ADJECTIVE_VERBS:
+            out = out[:m.start(2)] + "to" + out[m.end(2):]
+    return out
+
+
+# ---------------------------------------------------------------------------------------------- dup, than (text steps on the merged sentence)
+DUP = re.compile(r"(?<![\w'’@#/.-])(\w+)((?: \1)+)(?![\w'’@/-])", re.I)
+DUP_SKIP = {"her", "my", "in", "on", "off", "up", "out", "over", "by"}  # "give her her book", "my my!"; particles after a verb: "turn it on on Monday", "logged in in Chrome"
+# (not dropped from CLOSED_CLASS: gate (c) still lets the model remove a repeated "on")
+DUP_ALSO = {"how", "why", "where", "which", "whose", "whom"}  # never doubled on purpose ("see how how many"); not "when" ("say when when ready") or "who" ("Doctor Who who")
+
+
+def dup_fix(out):
+    """The switch dup: a doubled closed-class word is dropped ("the the" -> "the"), same CLOSED_CLASS as gate (c). One plain space between the
+    two (a line break, a comma or a dash keeps them), the second not capitalized ("The The" is a name), never "had had", "that that", "is is"."""
+    if not RULES["dup"] or len(CODE_TOKEN.findall(out)) >= 2:
+        return out
+    masked = MASK.sub(lambda m: "\0" * len(m[0]), out)
+    for m in reversed(list(DUP.finditer(masked))):
+        w = m[1].lower()
+        if (w in CLOSED_CLASS or w in DUP_ALSO) and w not in DUP_SKIP and not any(t[0].isupper() for t in m[2].split()):
+            out = out[:m.end(1)] + out[m.end():]
+    return out
+
+
+COMPARATIVES = set("""more less fewer greater faster quicker slower bigger smaller larger better worse higher lower longer shorter easier harder stronger weaker
+cheaper older younger newer taller deeper wider thinner thicker heavier lighter cleaner safer smarter happier richer poorer louder quieter simpler
+cheaper faster nicer finer tighter looser wiser busier closer cooler warmer colder hotter cleverer sooner""".split())
+BEFORE_COMPARATIVE = {"the", "one", "once", "no", "any"}  # "the more that I think", "no more that 10": left
+NOT_A_NAME = set("""i i'm i'll i've i'd the this that these those he she it we they you there here what when where who why how which if as and but or so then
+also just not all my our your his her its their in on at for to of with a an is are was were be do does did can will would should could one some any no""".split())
+AFTER_THAN = {"before", "ever", "usual", "expected", "anticipated", "previously", "normal", "ours", "mine", "yours", "hers", "theirs"}
+NUMBER = re.compile(r"[$£€]?\d[\d,.]*%?")
+THAT = re.compile(r"(?<![\w'’@#/.-])(\w+) (that) (?=\S)")
+NEXT_TOKENS = re.compile(r"(\S+)(?: +(\S+))?")
+
+
+def than_fix(out):
+    """The switch than: "that" -> "than" after a comparative when what follows reads as a comparison object: a number ("more that 10"), a name
+    ("faster that Grammarly") or one of a few words ("better that before"). The object must end its clause (a stop, a comma, the end, "and" /
+    "or" / "but"), so a clause ("faster that Bob left") is left; numbers need no end, except after "better" / "worse"."""
+    if not RULES["than"] or " that " not in out or len(CODE_TOKEN.findall(out)) >= 2:
+        return out
+    masked = MASK.sub(lambda m: "\0" * len(m[0]), out)
+    for m in reversed(list(THAT.finditer(masked))):
+        comp = m[1].lower()
+        if comp not in COMPARATIVES:
+            continue
+        before = re.findall(r"[\w'’]+", masked[:m.start(1)])
+        if before and before[-1].lower() in BEFORE_COMPARATIVE:
+            continue
+        x, y = NEXT_TOKENS.match(masked, m.end()).groups()
+        word = x.rstrip(",.;:!?)\"'”’")
+        if not word or x[0] in "\"'“‘([":
+            continue
+        ends = bool(re.search(r"[,.;:!?]", x[len(word):])) or y is None or y.lower() in ("and", "or", "but", "nor")
+        if NUMBER.fullmatch(word):
+            ok = ends or comp not in ("better", "worse")
+        elif re.fullmatch(r"[A-Z][\w'’-]*", word) and word.lower() not in NOT_A_NAME:
+            ok = ends
+        else:
+            ok = ends and word.lower() in AFTER_THAN
+        if ok:
+            out = out[:m.start(2)] + "than" + out[m.end(2):]
+    return out
+
+
+def respelled(old, new):
+    """The edit only restores the letters of a mangled word ("That;s" -> "That's", "shoul dn't" -> "shouldn't"): the voice filters in
+    edits.suggestions leave it alone. Only while semi or split is on; an apostrophe is never lost ("I'm" -> "Im" is not this)."""
+    if not (RULES["semi"] or RULES["split"]):
+        return False
+    letters = lambda t: re.sub(r"[^a-z]", "", t.lower())
+    joined = old.count(" ") > new.count(" ") if RULES["split"] else False  # never a space ADDED ("everyday" -> "every day")
+    semi = RULES["semi"] and ";" in old and ";" not in new
+    return (joined or semi) and letters(old) == letters(new) and new.count("'") >= old.count("'") and letters(new) != ""

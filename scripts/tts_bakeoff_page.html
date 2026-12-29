@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Read aloud listening test</title>
+<style>
+@font-face { font-family: "Atkinson Hyperlegible Next"; src: local("Atkinson Hyperlegible Next"), url("atkinson-hyperlegible-next-latin.woff2") format("woff2"); font-weight: 200 800; }
+:root { --paper: #fbf8f1; --ink: #1d1b18; --muted: #5d5850; --line: #d9d2c3; --card: #fffdf8; --accent: #b3261e; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.5 "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, sans-serif; }
+main { max-width: 52rem; margin: 0 auto; padding: 1.5rem 1rem 6rem; }
+h1 { font-size: 1.6rem; margin: 0 0 .5rem; }
+.note { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: .75rem 1rem; margin: 1rem 0 2rem; color: var(--muted); }
+.note strong { color: var(--ink); }
+section { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 1rem; margin: 0 0 1.5rem; }
+section h2 { font-size: 1rem; margin: 0 0 .25rem; color: var(--muted); font-weight: 600; }
+.text { font-size: 1.15rem; margin: 0 0 1rem; }
+.clip { display: grid; grid-template-columns: 2rem 1fr; gap: .25rem .75rem; align-items: center; padding: .6rem 0; border-top: 1px solid var(--line); }
+.clip b { font-size: 1.2rem; }
+audio { width: 100%; }
+.rate { grid-column: 2; display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; align-items: center; }
+.rate label { display: inline-flex; gap: .3rem; align-items: center; cursor: pointer; }
+.rate .wrong { margin-left: auto; color: var(--accent); }
+input { width: 1.1rem; height: 1.1rem; accent-color: var(--ink); }
+.bar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--card); border-top: 1px solid var(--line); padding: .6rem 1rem; display: flex; gap: 1rem; align-items: center; justify-content: center; }
+button { font: inherit; padding: .45rem 1rem; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); border-radius: 6px; cursor: pointer; }
+button.plain { background: transparent; color: var(--ink); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+#fallback { width: 100%; height: 8rem; display: none; margin-top: .5rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Read aloud listening test</h1>
+  <p class="note">
+    For each passage, listen to the five clips and rate how much each one <strong>sounds like a real person reading</strong>, from 1 (robotic) to 5 (a real person).
+    Tick <strong>mispronounced something</strong> if a word, name, number or abbreviation came out wrong.
+    The clips are in a different order for every passage, so a letter means nothing across passages.
+    <strong>Please do not open key.json</strong> until you have rated everything: it says which clip is which system.
+    Your answers are saved in this browser as you go. When you are done, press &ldquo;Copy my results&rdquo; and paste them to me.
+  </p>
+  <div id="passages"></div>
+  <textarea id="fallback" readonly aria-label="Your results"></textarea>
+</main>
+<div class="bar">
+  <span id="count" aria-live="polite"></span>
+  <button id="copy">Copy my results</button>
+  <button id="reset" class="plain">Clear all</button>
+</div>
+<script>
+const PASSAGES = /*PASSAGES*/[];
+const STORE = "tts-bakeoff-ratings";
+const saved = JSON.parse(localStorage.getItem(STORE) || "{}");   // file id -> { rating, mispronounced }
+const LETTERS = "ABCDE";
+const root = document.getElementById("passages");
+
+function save() { localStorage.setItem(STORE, JSON.stringify(saved)); count(); }
+function count() {
+  const rated = Object.values(saved).filter((v) => v.rating).length;
+  document.getElementById("count").textContent = `${rated} of ${PASSAGES.length * LETTERS.length} rated`;
+}
+function el(tag, props = {}, ...kids) {
+  const e = Object.assign(document.createElement(tag), props);
+  e.append(...kids);
+  return e;
+}
+
+PASSAGES.forEach((p, pi) => {
+  const sec = el("section");
+  sec.append(el("h2", { textContent: `Passage ${pi + 1} of ${PASSAGES.length}` }), el("p", { className: "text", textContent: p.text }));
+  p.clips.forEach((file, i) => {
+    const letter = LETTERS[i], cur = saved[file] || {};
+    const clip = el("div", { className: "clip" }, el("b", { textContent: letter }), el("audio", { controls: true, preload: "none", src: `audio/${file}.wav`, ariaLabel: `Passage ${pi + 1}, clip ${letter}` }));
+    const rate = el("div", { className: "rate" });
+    for (let n = 1; n <= 5; n++) {
+      const r = el("input", { type: "radio", name: `r-${file}`, value: n, checked: cur.rating === n });
+      r.addEventListener("change", () => { saved[file] = { ...saved[file], rating: n }; save(); });
+      rate.append(el("label", {}, r, String(n)));
+    }
+    const w = el("input", { type: "checkbox", checked: !!cur.mispronounced });
+    w.addEventListener("change", () => { saved[file] = { ...saved[file], mispronounced: w.checked }; save(); });
+    rate.append(el("label", { className: "wrong" }, w, "mispronounced something"));
+    clip.append(rate);
+    sec.append(clip);
+  });
+  root.append(sec);
+});
+
+// Only one clip plays at a time, so two voices never overlap.
+document.addEventListener("play", (e) => { document.querySelectorAll("audio").forEach((a) => { if (a !== e.target) a.pause(); }); }, true);
+
+function results() {
+  return PASSAGES.flatMap((p) => p.clips.map((file, i) => ({
+    passage: p.id, label: LETTERS[i], file, rating: saved[file]?.rating ?? null, mispronounced: !!saved[file]?.mispronounced })));
+}
+document.getElementById("copy").addEventListener("click", async () => {
+  const text = JSON.stringify(results(), null, 1), box = document.getElementById("fallback");
+  try { await navigator.clipboard.writeText(text); document.getElementById("count").textContent = "Copied. Paste it to me."; }
+  catch { box.style.display = "block"; box.value = text; box.select(); document.getElementById("count").textContent = "Select all and copy the text above."; }
+});
+document.getElementById("reset").addEventListener("click", () => {
+  if (confirm("Clear every rating?")) { localStorage.removeItem(STORE); location.reload(); }
+});
+count();
+</script>
+</body>
+</html>

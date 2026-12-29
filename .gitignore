@@ -1,0 +1,22 @@
+.venv/
+__pycache__/
+data/
+runs/
+.env
+extension/public/grammar/
+.superpowers/
+
+# Website: generated copies of the extension files, and the Nov 13 page kept aside
+website/ext/
+website/_old-2026-11-13/
+
+# Desktop app: Rust build output
+desktop/target/
+demo/target/
+
+DATASETS/
+research_notes/
+reports/
+
+# Old score downloads and loose results, kept on this computer only
+archive/

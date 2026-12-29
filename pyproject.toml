@@ -1,0 +1,21 @@
+[project]
+name = "nitpicky-model"
+version = "0.1.0"
+description = "Open-source grammar and writing model: fix the writing, keep the writer's voice."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "errant==3.0.2",
+    "rapidfuzz>=3.4",
+    "spacy>=3.8,<3.9",
+    "en-core-web-sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl",
+    "pyarrow>=26.0.1",
+    "onnx-ir>=1.1.0",
+]
+
+[project.optional-dependencies]
+models = ["torch", "transformers"]
+
+[tool.uv]
+package = false

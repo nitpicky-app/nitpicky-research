@@ -1,0 +1,32 @@
+[
+ {
+  "original": "i went home. I was tired. it rained.",
+  "merged": "i went home. I was tired. it rained.",
+  "expected": "i went home. I was tired. it rained."
+ },
+ {
+  "original": "but we went home. I was tired. it rained.",
+  "merged": "but we went home. I was tired. it rained.",
+  "expected": "But we went home. I was tired. it rained."
+ },
+ {
+  "original": "but we went home.",
+  "merged": "but we went home.",
+  "expected": "but we went home."
+ },
+ {
+  "original": "but we went home.",
+  "merged": "but I went home.",
+  "expected": "but I went home."
+ },
+ {
+  "original": "but we went home. I was very tired. it rained.",
+  "merged": "but we went home. I was very tired. it rained.",
+  "expected": "But we went home. I was very tired. it rained."
+ },
+ {
+  "original": "but we went home. it was very tired. it rained.",
+  "merged": "but we went home. it was very tired. it rained.",
+  "expected": "but we went home. it was very tired. it rained."
+ }
+]

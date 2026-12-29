@@ -1,0 +1,20 @@
+{
+  "known": ["form", "from", "their", "there", "cat", "dog", "an", "in", "paris", "made", "mad", "its", "sea", "see", "été"],
+  "cases": [
+    {"old": "paris", "new": "Paris", "want": true, "why": "one word, capitals only"},
+    {"old": "i", "new": "I", "want": true, "why": "capitals only, one letter"},
+    {"old": "été", "new": "Été", "want": true, "why": "capitals only, not ASCII"},
+    {"old": "form", "new": "from", "want": true, "why": "two real words, two letters apart"},
+    {"old": "made", "new": "mad", "want": true, "why": "two real words, one letter apart"},
+    {"old": "sea", "new": "see", "want": true, "why": "two real words, one letter apart"},
+    {"old": "form", "new": "formx", "want": false, "why": "the new word is not in the dictionary"},
+    {"old": "cat", "new": "dog", "want": false, "why": "three letters apart"},
+    {"old": "an", "new": "in", "want": false, "why": "under three letters"},
+    {"old": "don't", "new": "dont", "want": false, "why": "not all letters"},
+    {"old": "b4", "new": "B4", "want": false, "why": "not all letters"},
+    {"old": "a cat", "new": "A cat", "want": false, "why": "more than one word"},
+    {"old": "cat", "new": "cat", "want": false, "why": "no change"},
+    {"old": "", "new": "cat", "want": false, "why": "nothing before"},
+    {"old": "cat", "new": "", "want": false, "why": "nothing after"}
+  ]
+}

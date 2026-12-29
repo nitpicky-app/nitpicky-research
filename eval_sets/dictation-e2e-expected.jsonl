@@ -1,0 +1,200 @@
+{"id": "dc-001", "kind": "filler", "setExpected": "I wanted to ask about the invoice", "expected": "I wanted to ask about the invoice."}
+{"id": "dc-002", "kind": "filler", "setExpected": "So the meeting moved to Thursday", "expected": "So the meeting moved to Thursday."}
+{"id": "dc-003", "kind": "filler", "setExpected": "Can you send me the file", "expected": "Can you send me the file?"}
+{"id": "dc-004", "kind": "filler", "setExpected": "Thanks for the update, I will review it tonight.", "expected": "Thanks for the update, I will review it tonight."}
+{"id": "dc-005", "kind": "filler", "setExpected": "The report is almost finished", "expected": "The report is almost finished."}
+{"id": "dc-006", "kind": "filler", "setExpected": "Can we push the call to Friday", "expected": "Can we push the call to Friday?"}
+{"id": "dc-007", "kind": "filler", "setExpected": "I'll be there around six", "expected": "I'll be there around six."}
+{"id": "dc-008", "kind": "filler", "setExpected": "Please let me know, if you need anything else.", "expected": "Please let me know, if you need anything else."}
+{"id": "dc-009", "kind": "filler", "setExpected": "Hi Sarah just checking in", "expected": "Hi Sarah just checking in."}
+{"id": "dc-010", "kind": "filler", "setExpected": "We should probably order more paper", "expected": "We should probably order more paper."}
+{"id": "dc-011", "kind": "filler", "setExpected": "I think the draft is ready", "expected": "I think the draft is ready."}
+{"id": "dc-012", "kind": "filler", "setExpected": "I will send it over tomorrow morning", "expected": "I will send it over tomorrow morning."}
+{"id": "dc-013", "kind": "filler", "setExpected": "The budget looks fine to me", "expected": "The budget looks fine to me."}
+{"id": "dc-014", "kind": "filler", "setExpected": "Okay, let's start with the agenda", "expected": "Okay, let's start with the agenda."}
+{"id": "dc-015", "kind": "filler", "setExpected": "I forgot the password again", "expected": "I forgot the password again."}
+{"id": "dc-016", "kind": "filler", "setExpected": "So the delivery is late. I will call them.", "expected": "So the delivery is late. I will call them."}
+{"id": "dc-017", "kind": "filler", "setExpected": "We can meet at the cafe on Main Street", "expected": "We can meet at the cafe on Main Street."}
+{"id": "dc-018", "kind": "filler", "setExpected": "Honestly I am not sure about the price", "expected": "Honestly I am not sure about the price."}
+{"id": "dc-019", "kind": "filler", "setExpected": "The printer on the second floor is broken again", "expected": "The printer on the second floor is broken again."}
+{"id": "dc-020", "kind": "filler", "setExpected": "Could you move the deadline to Monday?", "expected": "Could you move the deadline to Monday?"}
+{"id": "dc-021", "kind": "filler", "setExpected": "It was a long day, and I am tired.", "expected": "It was a long day, and I am tired."}
+{"id": "dc-022", "kind": "filler", "setExpected": "I think I left my keys at the office", "expected": "I think I left my keys at the office."}
+{"id": "dc-023", "kind": "filler", "setExpected": "The kids are at school until three", "expected": "The kids are at school until three."}
+{"id": "dc-024", "kind": "filler", "setExpected": "Let me know what you think, when you get a chance.", "expected": "Let me know what you think, when you get a chance."}
+{"id": "dc-025", "kind": "filler", "setExpected": "Please remind me to call the dentist", "expected": "Please remind me to call the dentist."}
+{"id": "dc-026", "kind": "filler", "setExpected": "Thanks again for your help yesterday", "expected": "Thanks again for your help yesterday."}
+{"id": "dc-027", "kind": "filler", "setExpected": "That sounds good to me.", "expected": "That sounds good to me."}
+{"id": "dc-028", "kind": "filler", "setExpected": "Please send the quarterly numbers by noon", "expected": "Please send the quarterly numbers by noon."}
+{"id": "dc-029", "kind": "filler", "setExpected": "Yes I can make it", "expected": "Yes I can make it."}
+{"id": "dc-030", "kind": "filler", "setExpected": "The new hire starts on the fourth.", "expected": "The new hire starts on the fourth."}
+{"id": "dc-031", "kind": "filler", "setExpected": "She said that the store closes early on Sundays", "expected": "She said that the store closes early on Sundays."}
+{"id": "dc-032", "kind": "filler", "setExpected": "Hi everyone, welcome to the call.", "expected": "Hi everyone, welcome to the call."}
+{"id": "dc-033", "kind": "filler", "setExpected": "We booked the flights last week", "expected": "We booked the flights last week."}
+{"id": "dc-034", "kind": "filler", "setExpected": "I was gonna say, never mind.", "expected": "I was gonna say, never mind."}
+{"id": "dc-035", "kind": "filler", "setExpected": "Do you want to grab lunch?", "expected": "Do you want to grab lunch?"}
+{"id": "dc-036", "kind": "repeat", "setExpected": "I think the plan works", "expected": "I think the plan works."}
+{"id": "dc-037", "kind": "repeat", "setExpected": "We need to update the schedule", "expected": "We need to update the schedule."}
+{"id": "dc-038", "kind": "repeat", "setExpected": "It is not ready yet", "expected": "It is not ready yet."}
+{"id": "dc-039", "kind": "repeat", "setExpected": "She wants a bigger desk", "expected": "She wants a bigger desk."}
+{"id": "dc-040", "kind": "repeat", "setExpected": "I am going to the store and buy milk", "expected": "I am going to the store and buy milk."}
+{"id": "dc-041", "kind": "repeat", "setExpected": "You should call him back", "expected": "You should call him back."}
+{"id": "dc-042", "kind": "repeat", "setExpected": "We are almost done", "expected": "We are almost done."}
+{"id": "dc-043", "kind": "repeat", "setExpected": "The report is on the desk", "expected": "The report is on the desk."}
+{"id": "dc-044", "kind": "repeat", "setExpected": "Please add it to the list", "expected": "Please add it to the list."}
+{"id": "dc-045", "kind": "repeat", "setExpected": "He lives in Denver now", "expected": "He lives in Denver now."}
+{"id": "dc-046", "kind": "repeat", "setExpected": "That is the end of the story", "expected": "That is the end of the story."}
+{"id": "dc-047", "kind": "repeat", "setExpected": "I will bring an extra chair", "expected": "I will bring an extra chair."}
+{"id": "dc-048", "kind": "repeat", "setExpected": "I really need a break", "expected": "I really need a break."}
+{"id": "dc-049", "kind": "repeat", "setExpected": "Is the door locked", "expected": "Is the door locked?"}
+{"id": "dc-050", "kind": "repeat", "setExpected": "Salt and pepper are on the table", "expected": "Salt and pepper are on the table."}
+{"id": "dc-051", "kind": "repeat", "setExpected": "I think you left your phone here", "expected": "I think you left your phone here."}
+{"id": "dc-052", "kind": "repeat", "setExpected": "The new schedule starts Monday", "expected": "The new schedule starts Monday."}
+{"id": "dc-053", "kind": "repeat", "setExpected": "We went to the park yesterday after work", "expected": "We went to the park yesterday after work."}
+{"id": "dc-054", "kind": "repeat", "setExpected": "Can you hear me", "expected": "Can you hear me?"}
+{"id": "dc-055", "kind": "repeat", "setExpected": "It works fine on my laptop", "expected": "It works fine on my laptop."}
+{"id": "dc-056", "kind": "repeat", "setExpected": "Both of them agreed to the terms", "expected": "Both of them agreed to the terms."}
+{"id": "dc-057", "kind": "repeat", "setExpected": "A few of us are staying late", "expected": "A few of us are staying late."}
+{"id": "dc-058", "kind": "repeat", "setExpected": "Tell them that we are on our way", "expected": "Tell them that we are on our way."}
+{"id": "dc-059", "kind": "repeat", "setExpected": "The team is happy with the result", "expected": "The team is happy with the result."}
+{"id": "dc-060", "kind": "repeat", "setExpected": "Please put the keys in the drawer", "expected": "Please put the keys in the drawer."}
+{"id": "dc-061", "kind": "repeat", "setExpected": "We have to finish this by Friday", "expected": "We have to finish this by Friday."}
+{"id": "dc-062", "kind": "selfcorrect", "setExpected": "Meet on Wednesday", "expected": "Meet on Wednesday."}
+{"id": "dc-063", "kind": "selfcorrect", "setExpected": "Call me at six", "expected": "Call me at six."}
+{"id": "dc-064", "kind": "selfcorrect", "setExpected": "The meeting is on Tuesday", "expected": "The meeting is on Tuesday."}
+{"id": "dc-065", "kind": "selfcorrect", "setExpected": "Send it to Michael", "expected": "Send it to Michael."}
+{"id": "dc-066", "kind": "selfcorrect", "setExpected": "We leave at 8", "expected": "We leave at 8."}
+{"id": "dc-067", "kind": "selfcorrect", "setExpected": "I need four tickets", "expected": "I need four tickets."}
+{"id": "dc-068", "kind": "selfcorrect", "setExpected": "The deadline is in April", "expected": "The deadline is in April."}
+{"id": "dc-069", "kind": "selfcorrect", "setExpected": "Ask Emily about the invoice", "expected": "Ask Emily about the invoice."}
+{"id": "dc-070", "kind": "selfcorrect", "setExpected": "I'll see you Friday", "expected": "I'll see you Friday."}
+{"id": "dc-071", "kind": "selfcorrect", "setExpected": "We're meeting in the cafe", "expected": "We're meeting in the cafe."}
+{"id": "dc-072", "kind": "selfcorrect", "setExpected": "Bring the blue folder", "expected": "Bring the blue folder."}
+{"id": "dc-073", "kind": "selfcorrect", "setExpected": "The package arrives Saturday morning", "expected": "The package arrives Saturday morning."}
+{"id": "dc-074", "kind": "selfcorrect", "setExpected": "Her name is Hannah", "expected": "Her name is Hannah."}
+{"id": "dc-075", "kind": "selfcorrect", "setExpected": "The flight lands at 7:30", "expected": "The flight lands at 7:30."}
+{"id": "dc-076", "kind": "selfcorrect", "setExpected": "Buy oats", "expected": "Buy oats."}
+{"id": "dc-077", "kind": "selfcorrect", "setExpected": "Set the alarm for seven.", "expected": "Set the alarm for seven."}
+{"id": "dc-078", "kind": "selfcorrect", "setExpected": "The package is under the table", "expected": "The package is under the table."}
+{"id": "dc-079", "kind": "selfcorrect", "setExpected": "Is that Thursday?", "expected": "Is that Thursday?"}
+{"id": "dc-080", "kind": "selfcorrect", "setExpected": "I'll take the bus", "expected": "I'll take the bus."}
+{"id": "dc-081", "kind": "selfcorrect", "setExpected": "Dinner is at 7 pm", "expected": "Dinner is at 7 pm."}
+{"id": "dc-082", "kind": "selfcorrect", "setExpected": "Tell Peter that I'm late", "expected": "Tell Peter that I'm late."}
+{"id": "dc-083", "kind": "selfcorrect", "setExpected": "The conference is in Chicago.", "expected": "The conference is in Chicago."}
+{"id": "dc-084", "kind": "selfcorrect", "setExpected": "Please book the room for Wednesday", "expected": "Please book the room for Wednesday."}
+{"id": "dc-085", "kind": "selfcorrect", "setExpected": "The invoice is due in May", "expected": "The invoice is due in May."}
+{"id": "dc-086", "kind": "selfcorrect", "setExpected": "She works at the library", "expected": "She works at the library."}
+{"id": "dc-087", "kind": "selfcorrect", "setExpected": "Pick me up at nine", "expected": "Pick me up at nine."}
+{"id": "dc-088", "kind": "selfcorrect", "setExpected": "Her flight is on Saturday", "expected": "Her flight is on Saturday."}
+{"id": "dc-089", "kind": "selfcorrect", "setExpected": "I'll bring the tablet", "expected": "I'll bring the tablet."}
+{"id": "dc-090", "kind": "selfcorrect", "setExpected": "He lives in Portugal", "expected": "He lives in Portugal."}
+{"id": "dc-091", "kind": "selfcorrect", "setExpected": "The code is 4812", "expected": "The code is 4812."}
+{"id": "dc-092", "kind": "selfcorrect", "setExpected": "We ordered it on Tuesday last week", "expected": "We ordered it on Tuesday last week."}
+{"id": "dc-093", "kind": "selfcorrect", "setExpected": "Reserve a table for six", "expected": "Reserve a table for six."}
+{"id": "dc-094", "kind": "selfcorrect", "setExpected": "The class starts tomorrow", "expected": "The class starts tomorrow."}
+{"id": "dc-095", "kind": "selfcorrect", "setExpected": "Leave it on the counter", "expected": "Leave it on the counter."}
+{"id": "dc-096", "kind": "scratch", "setExpected": "This is right.", "expected": "This is right."}
+{"id": "dc-097", "kind": "scratch", "setExpected": "Let's meet at one.", "expected": "Let's meet at one."}
+{"id": "dc-098", "kind": "scratch", "setExpected": "Thank you for inviting me.", "expected": "Thank you for inviting me."}
+{"id": "dc-099", "kind": "scratch", "setExpected": "The cat is under the bed", "expected": "The cat is under the bed."}
+{"id": "dc-100", "kind": "scratch", "setExpected": "I'll be on time.", "expected": "I'll be on time."}
+{"id": "dc-101", "kind": "scratch", "setExpected": "Hello team. Welcome to the meeting.", "expected": "Hello team. Welcome to the meeting."}
+{"id": "dc-102", "kind": "scratch", "setExpected": "The invoice is paid. Please ignore the last two lines.", "expected": "The invoice is paid. Please ignore the last two lines."}
+{"id": "dc-103", "kind": "scratch", "setExpected": "Call Anna today", "expected": "Call Anna today."}
+{"id": "dc-104", "kind": "scratch", "setExpected": "I think we should wait.", "expected": "I think we should wait."}
+{"id": "dc-105", "kind": "scratch", "setExpected": "Add oat milk to the list.", "expected": "Add oat milk to the list."}
+{"id": "dc-106", "kind": "scratch", "setExpected": "Please send it Friday.", "expected": "Please send it Friday."}
+{"id": "dc-107", "kind": "scratch", "setExpected": "Good morning everyone. We start at ten.", "expected": "Good morning everyone. We start at ten."}
+{"id": "dc-108", "kind": "scratch", "setExpected": "Reply to David and Dana.", "expected": "Reply to David and Dana."}
+{"id": "dc-109", "kind": "scratch", "setExpected": "The box is blue.", "expected": "The box is blue."}
+{"id": "dc-110", "kind": "scratch", "setExpected": "Dinner is at seven.", "expected": "Dinner is at seven."}
+{"id": "dc-111", "kind": "scratch", "setExpected": "Hi Ben. How is the project going?", "expected": "Hi Ben. How is the project going?"}
+{"id": "dc-112", "kind": "scratch", "setExpected": "We will launch in June.", "expected": "We will launch in June."}
+{"id": "dc-113", "kind": "scratch", "setExpected": "Let's order sushi.", "expected": "Let's order sushi."}
+{"id": "dc-114", "kind": "scratch", "setExpected": "Remind me at three.", "expected": "Remind me at three."}
+{"id": "dc-115", "kind": "scratch", "setExpected": "I really love this song.", "expected": "I really love this song."}
+{"id": "dc-116", "kind": "mixed", "setExpected": "So I think we should go", "expected": "So I think we should go."}
+{"id": "dc-117", "kind": "mixed", "setExpected": "I need a new charger", "expected": "I need a new charger."}
+{"id": "dc-118", "kind": "mixed", "setExpected": "Meet on Wednesday", "expected": "Meet on Wednesday."}
+{"id": "dc-119", "kind": "mixed", "setExpected": "Call me at six.", "expected": "Call me at six."}
+{"id": "dc-120", "kind": "mixed", "setExpected": "I will send it to Michael", "expected": "I will send it to Michael."}
+{"id": "dc-121", "kind": "mixed", "setExpected": "The meeting is on Tuesday", "expected": "The meeting is on Tuesday."}
+{"id": "dc-122", "kind": "mixed", "setExpected": "So we leave at eight", "expected": "So we leave at eight."}
+{"id": "dc-123", "kind": "mixed", "setExpected": "Thank you.", "expected": "Thank you."}
+{"id": "dc-124", "kind": "mixed", "setExpected": "Add the timeline", "expected": "Add the timeline."}
+{"id": "dc-125", "kind": "mixed", "setExpected": "Let's meet in the cafe", "expected": "Let's meet in the cafe."}
+{"id": "dc-126", "kind": "mixed", "setExpected": "I'm going to be late, about ten minutes", "expected": "I'm going to be late, about ten minutes."}
+{"id": "dc-127", "kind": "mixed", "setExpected": "We can order at one.", "expected": "We can order at one."}
+{"id": "dc-128", "kind": "mixed", "setExpected": "So the flight is at seven and we land at nine", "expected": "So the flight is at seven and we land at nine."}
+{"id": "dc-129", "kind": "mixed", "setExpected": "Send the file to Maria", "expected": "Send the file to Maria."}
+{"id": "dc-130", "kind": "mixed", "setExpected": "Okay, so the deadline is Friday", "expected": "Okay, so the deadline is Friday."}
+{"id": "dc-131", "kind": "mixed", "setExpected": "I will call you at ten", "expected": "I will call you at ten."}
+{"id": "dc-132", "kind": "mixed", "setExpected": "The room is on the third floor, near the lift", "expected": "The room is on the third floor, near the lift."}
+{"id": "dc-133", "kind": "mixed", "setExpected": "I need to email the bank.", "expected": "I need to email the bank."}
+{"id": "dc-134", "kind": "mixed", "setExpected": "Thank you for your patience, and for your help", "expected": "Thank you for your patience, and for your help."}
+{"id": "dc-135", "kind": "mixed", "setExpected": "We have to leave by nine", "expected": "We have to leave by nine."}
+{"id": "dc-136", "kind": "mixed", "setExpected": "The delivery is on Thursday.", "expected": "The delivery is on Thursday."}
+{"id": "dc-137", "kind": "mixed", "setExpected": "I forgot", "expected": "I forgot."}
+{"id": "dc-138", "kind": "mixed", "setExpected": "Please remind me to call Jane, tomorrow", "expected": "Please remind me to call Jane, tomorrow."}
+{"id": "dc-139", "kind": "mixed", "setExpected": "The invoice total is five hundred dollars", "expected": "The invoice total is five hundred dollars."}
+{"id": "dc-140", "kind": "mixed", "setExpected": "I'll see you on Tuesday, around noon", "expected": "I'll see you on Tuesday, around noon."}
+{"id": "dc-141", "kind": "mixed", "setExpected": "Hi Kate, quick question. When does the store open?", "expected": "Hi Kate, quick question. When does the store open?"}
+{"id": "dc-142", "kind": "mixed", "setExpected": "We should order the supplies this week", "expected": "We should order the supplies this week."}
+{"id": "dc-143", "kind": "mixed", "setExpected": "I booked the 10 am slot", "expected": "I booked the 10 am slot."}
+{"id": "dc-144", "kind": "mixed", "setExpected": "The budget is fine.", "expected": "The budget is fine."}
+{"id": "dc-145", "kind": "mixed", "setExpected": "Could you check the totals, for me", "expected": "Could you check the totals, for me?"}
+{"id": "dc-146", "kind": "mixed", "setExpected": "I'll take it to Ben's place", "expected": "I'll take it to Ben's place."}
+{"id": "dc-147", "kind": "mixed", "setExpected": "We're meeting at the studio", "expected": "We're meeting at the studio."}
+{"id": "dc-148", "kind": "mixed", "setExpected": "We're at five.", "expected": "We're at five."}
+{"id": "dc-149", "kind": "mixed", "setExpected": "The order number is 2209, please check", "expected": "The order number is 2209, please check."}
+{"id": "dc-150", "kind": "mixed", "setExpected": "Please ask Lara, to call me", "expected": "Please ask Lara, to call me."}
+{"id": "dc-nc-01", "kind": "unchanged", "setExpected": "I said no, Tuesday works.", "expected": "I said no, Tuesday works."}
+{"id": "dc-nc-02", "kind": "unchanged", "setExpected": "No, I mean it.", "expected": "No, I mean it."}
+{"id": "dc-nc-03", "kind": "unchanged", "setExpected": "That that is fine.", "expected": "That that is fine."}
+{"id": "dc-nc-04", "kind": "unchanged", "setExpected": "The pasta was very very good.", "expected": "The pasta was very very good."}
+{"id": "dc-nc-05", "kind": "unchanged", "setExpected": "She had had enough of the noise.", "expected": "She had had enough of the noise."}
+{"id": "dc-nc-06", "kind": "unchanged", "setExpected": "He said no, and that was that.", "expected": "He said no, and that was that."}
+{"id": "dc-nc-07", "kind": "unchanged", "setExpected": "No, no, no, I am not going.", "expected": "No, no, no, I am not going."}
+{"id": "dc-nc-08", "kind": "unchanged", "setExpected": "Sorry, I mean no harm by it.", "expected": "Sorry, I mean no harm by it."}
+{"id": "dc-nc-09", "kind": "unchanged", "setExpected": "I know that you know that I know.", "expected": "I know that you know that I know."}
+{"id": "dc-nc-10", "kind": "unchanged", "setExpected": "Honestly, no, that doesn't work for me.", "expected": "Honestly, no, that doesn't work for me."}
+{"id": "dc-nc-11", "kind": "unchanged", "setExpected": "It was, I mean, a long week.", "expected": "It was, I mean, a long week."}
+{"id": "dc-nc-12", "kind": "unchanged", "setExpected": "The answer is no, Wednesday doesn't work either.", "expected": "The answer is no, Wednesday doesn't work either."}
+{"id": "dc-nc-13", "kind": "unchanged", "setExpected": "Yes, no, maybe so.", "expected": "Yes, no, maybe so."}
+{"id": "dc-nc-14", "kind": "unchanged", "setExpected": "Her error message said the umbrella was missing.", "expected": "Her error message said the umbrella was missing."}
+{"id": "dc-nc-15", "kind": "unchanged", "setExpected": "I want hummus with the bread.", "expected": "I want hummus with the bread."}
+{"id": "dc-nc-16", "kind": "unchanged", "setExpected": "Please send the invoice by Friday.", "expected": "Please send the invoice by Friday."}
+{"id": "dc-nc-17", "kind": "unchanged", "setExpected": "We went to the market and bought some fruit.", "expected": "We went to the market and bought some fruit."}
+{"id": "dc-nc-18", "kind": "unchanged", "setExpected": "Thanks, that helps a lot.", "expected": "Thanks, that helps a lot."}
+{"id": "dc-nc-19", "kind": "unchanged", "setExpected": "And then it started to rain.", "expected": "And then it started to rain."}
+{"id": "dc-nc-20", "kind": "unchanged", "setExpected": "But I still think we should go.", "expected": "But I still think we should go."}
+{"id": "dc-nc-21", "kind": "unchanged", "setExpected": "Honestly, I never liked that movie.", "expected": "Honestly, I never liked that movie."}
+{"id": "dc-nc-22", "kind": "unchanged", "setExpected": "Can you call me when you land?", "expected": "Can you call me when you land?"}
+{"id": "dc-nc-23", "kind": "unchanged", "setExpected": "See you at the station at six.", "expected": "See you at the station at six."}
+{"id": "dc-nc-24", "kind": "unchanged", "setExpected": "Running late, back in ten.", "expected": "Running late, back in ten."}
+{"id": "dc-nc-25", "kind": "unchanged", "setExpected": "The deadline is Monday, not Tuesday.", "expected": "The deadline is Monday, not Tuesday."}
+{"id": "dc-nc-26", "kind": "unchanged", "setExpected": "I think the plan works well for everyone.", "expected": "I think the plan works well for everyone."}
+{"id": "dc-nc-27", "kind": "unchanged", "setExpected": "Please let me know if anything changes.", "expected": "Please let me know if anything changes."}
+{"id": "dc-nc-28", "kind": "unchanged", "setExpected": "What a long, long day.", "expected": "What a long, long day."}
+{"id": "dc-nc-29", "kind": "unchanged", "setExpected": "We talked for hours about nothing.", "expected": "We talked for hours about nothing."}
+{"id": "dc-nc-30", "kind": "unchanged", "setExpected": "Don't forget to bring the charger.", "expected": "Don't forget to bring the charger."}
+{"id": "dc-nc-31", "kind": "unchanged", "setExpected": "The meeting is at three in the conference room.", "expected": "The meeting is at three in the conference room."}
+{"id": "dc-nc-32", "kind": "unchanged", "setExpected": "I'm not sure, but I'll check.", "expected": "I'm not sure, but I'll check."}
+{"id": "dc-nc-33", "kind": "unchanged", "setExpected": "Good morning, everyone.", "expected": "Good morning, everyone."}
+{"id": "dc-nc-34", "kind": "unchanged", "setExpected": "So, what do you think?", "expected": "So, what do you think?"}
+{"id": "dc-nc-35", "kind": "unchanged", "setExpected": "Well, that was unexpected.", "expected": "Well, that was unexpected."}
+{"id": "dc-nc-36", "kind": "unchanged", "setExpected": "The kids love the new park near the river.", "expected": "The kids love the new park near the river."}
+{"id": "dc-nc-37", "kind": "unchanged", "setExpected": "I'll send the slides tonight.", "expected": "I'll send the slides tonight."}
+{"id": "dc-nc-38", "kind": "unchanged", "setExpected": "Tell Anna the files are ready.", "expected": "Tell Anna the files are ready."}
+{"id": "dc-nc-39", "kind": "unchanged", "setExpected": "Could you move it to Thursday?", "expected": "Could you move it to Thursday?"}
+{"id": "dc-nc-40", "kind": "unchanged", "setExpected": "It is what it is.", "expected": "It is what it is."}
+{"id": "dc-nc-41", "kind": "unchanged", "setExpected": "Great work on the launch.", "expected": "Great work on the launch."}
+{"id": "dc-nc-42", "kind": "unchanged", "setExpected": "The report covers March, April and May.", "expected": "The report covers March, April and May."}
+{"id": "dc-nc-43", "kind": "unchanged", "setExpected": "I need to book a table for four.", "expected": "I need to book a table for four."}
+{"id": "dc-nc-44", "kind": "unchanged", "setExpected": "She left her keys at the office again.", "expected": "She left her keys at the office again."}
+{"id": "dc-nc-45", "kind": "unchanged", "setExpected": "Hey, are you free for lunch tomorrow?", "expected": "Hey, are you free for lunch tomorrow?"}
+{"id": "dc-nc-46", "kind": "unchanged", "setExpected": "Just got home, talk soon.", "expected": "Just got home, talk soon."}
+{"id": "dc-nc-47", "kind": "unchanged", "setExpected": "The first draft is done, and the second is next.", "expected": "The first draft is done, and the second is next."}
+{"id": "dc-nc-48", "kind": "unchanged", "setExpected": "Let's keep it simple this time.", "expected": "Let's keep it simple this time."}
+{"id": "dc-nc-49", "kind": "unchanged", "setExpected": "My phone died, so I couldn't reply.", "expected": "My phone died, so I couldn't reply."}
+{"id": "dc-nc-50", "kind": "unchanged", "setExpected": "Okay, sounds good.", "expected": "Okay, sounds good."}

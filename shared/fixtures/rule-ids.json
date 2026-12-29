@@ -1,0 +1,1146 @@
+{
+ "grammar-model": {
+  "desk": {
+   "suggestions": [
+    [
+     5,
+     10,
+     "",
+     "grammar-model"
+    ]
+   ],
+   "rules": [
+    "grammar-model"
+   ]
+  },
+  "browser": {
+   "suggestions": [
+    [
+     5,
+     10,
+     "",
+     "grammar-model"
+    ]
+   ],
+   "rules": [
+    "grammar-model"
+   ]
+  }
+ },
+ "easy-model": {
+  "desk": {
+   "suggestions": [
+    [
+     34,
+     37,
+     ". We",
+     "easy-model"
+    ]
+   ],
+   "rules": [
+    "easy-model"
+   ]
+  },
+  "browser": {
+   "suggestions": [
+    [
+     34,
+     37,
+     ". We",
+     "easy-model"
+    ]
+   ],
+   "rules": [
+    "easy-model"
+   ]
+  }
+ },
+ "soundalike": {
+  "desk": {
+   "suggestions": [
+    [
+     0,
+     5,
+     "They're",
+     "soundalike"
+    ]
+   ],
+   "rules": [
+    "soundalike"
+   ]
+  },
+  "browser": {
+   "suggestions": [
+    [
+     0,
+     5,
+     "They're",
+     "soundalike"
+    ]
+   ],
+   "rules": [
+    "soundalike"
+   ]
+  }
+ },
+ "possessive": {
+  "desk": {
+   "suggestions": [
+    [
+     3,
+     10,
+     "mother's",
+     "possessive"
+    ]
+   ],
+   "rules": [
+    "possessive"
+   ]
+  },
+  "browser": {
+   "suggestions": [
+    [
+     3,
+     10,
+     "mother's",
+     "possessive"
+    ]
+   ],
+   "rules": [
+    "possessive"
+   ]
+  }
+ },
+ "spelling": {
+  "desk": {
+   "suggestions": [
+    [
+     12,
+     24,
+     "mischievous",
+     "spelling"
+    ]
+   ],
+   "rules": [
+    "spelling"
+   ]
+  },
+  "browser": {
+   "suggestions": [
+    [
+     12,
+     24,
+     "mischievous",
+     "spelling"
+    ]
+   ],
+   "rules": [
+    "spelling"
+   ]
+  }
+ },
+ "contractions": {
+  "desk": {
+   "suggestions": [
+    [
+     2,
+     6,
+     "don't",
+     "contractions"
+    ],
+    [
+     15,
+     18,
+     "he's",
+     "contractions"
+    ]
+   ],
+   "rules": [
+    "contractions"
+   ]
+  },
+  "browser": {
+   "suggestions": [
+    [
+     2,
+     6,
+     "don't",
+     "contractions"
+    ],
+    [
+     15,
+     18,
+     "he's",
+     "contractions"
+    ]
+   ],
+   "rules": [
+    "contractions"
+   ]
+  }
+ },
+ "spacing": {
+  "desk": {
+   "suggestions": [
+    [
+     16,
+     17,
+     ", ",
+     "spacing"
+    ]
+   ],
+   "rules": [
+    "spacing"
+   ]
+  },
+  "browser": {
+   "suggestions": [
+    [
+     16,
+     17,
+     ", ",
+     "spacing"
+    ]
+   ],
+   "rules": [
+    "spacing"
+   ]
+  }
+ },
+ "context": {
+  "desk": {
+   "suggestions": [
+    [
+     10,
+     14,
+     "catch",
+     "real-words"
+    ]
+   ],
+   "rules": [
+    "real-words"
+   ]
+  },
+  "browser": {
+   "suggestions": [
+    [
+     10,
+     14,
+     "catch",
+     "spelling"
+    ]
+   ],
+   "rules": [
+    "spelling"
+   ]
+  }
+ },
+ "channel": {
+  "desk": {
+   "suggestions": [
+    [
+     9,
+     19,
+     "incidentally",
+     "spelling"
+    ]
+   ],
+   "rules": [
+    "spelling"
+   ]
+  },
+  "browser": {
+   "suggestions": [
+    [
+     9,
+     19,
+     "incidentally",
+     "spelling"
+    ]
+   ],
+   "rules": [
+    "spelling"
+   ]
+  }
+ },
+ "spell-first": {
+  "desk": {
+   "suggestions": [
+    [
+     19,
+     32,
+     "explanations",
+     "spell-first"
+    ]
+   ],
+   "rules": [
+    "spell-first"
+   ]
+  },
+  "browser": {
+   "suggestions": [
+    [
+     19,
+     32,
+     "explanations",
+     "spell-first"
+    ]
+   ],
+   "rules": [
+    "spell-first"
+   ]
+  }
+ },
+ "real-words": {
+  "desk": {
+   "suggestions": [
+    [
+     24,
+     28,
+     "well",
+     "real-words"
+    ]
+   ],
+   "rules": [
+    "real-words"
+   ]
+  },
+  "browser": {
+   "suggestions": [
+    [
+     24,
+     28,
+     "well",
+     "real-words"
+    ]
+   ],
+   "rules": [
+    "real-words"
+   ]
+  }
+ },
+ "missing-words": {
+  "desk": {
+   "suggestions": [
+    [
+     2,
+     6,
+     "like to",
+     "missing-words"
+    ]
+   ],
+   "rules": [
+    "missing-words"
+   ]
+  }
+ },
+ "split-stops": {
+  "desk": {
+   "suggestions": [
+    [
+     29,
+     30,
+     ".",
+     "split-stops"
+    ]
+   ],
+   "rules": [
+    "split-stops"
+   ]
+  },
+  "browser": {
+   "suggestions": [
+    [
+     29,
+     30,
+     ".",
+     "split-stops"
+    ]
+   ],
+   "rules": [
+    "split-stops"
+   ]
+  }
+ },
+ "run-ons": {
+  "desk": {
+   "suggestions": [
+    [
+     46,
+     52,
+     "garden,",
+     "long-sentences"
+    ],
+    [
+     179,
+     183,
+     ". And",
+     "run-ons"
+    ]
+   ],
+   "rules": [
+    "long-sentences",
+    "run-ons"
+   ]
+  },
+  "browser": {
+   "suggestions": [
+    [
+     46,
+     52,
+     "garden,",
+     "long-sentences"
+    ],
+    [
+     179,
+     183,
+     ". And",
+     "run-ons"
+    ]
+   ],
+   "rules": [
+    "long-sentences",
+    "run-ons"
+   ]
+  }
+ },
+ "long-sentences": {
+  "desk": {
+   "suggestions": [
+    [
+     46,
+     52,
+     "garden,",
+     "long-sentences"
+    ],
+    [
+     179,
+     183,
+     ". And",
+     "run-ons"
+    ]
+   ],
+   "rules": [
+    "long-sentences",
+    "run-ons"
+   ]
+  },
+  "browser": {
+   "suggestions": [
+    [
+     46,
+     52,
+     "garden,",
+     "long-sentences"
+    ],
+    [
+     179,
+     183,
+     ". And",
+     "run-ons"
+    ]
+   ],
+   "rules": [
+    "long-sentences",
+    "run-ons"
+   ]
+  }
+ },
+ "cap1": {
+  "desk": {
+   "suggestions": [
+    [
+     0,
+     3,
+     "But",
+     "cap1"
+    ]
+   ],
+   "rules": [
+    "cap1"
+   ]
+  },
+  "browser": {
+   "suggestions": [
+    [
+     0,
+     3,
+     "But",
+     "cap1"
+    ]
+   ],
+   "rules": [
+    "cap1"
+   ]
+  }
+ },
+ "capitals": {
+  "desk": {
+   "suggestions": [
+    [
+     18,
+     22,
+     "Then",
+     "capitals"
+    ],
+    [
+     32,
+     33,
+     "I",
+     "grammar-model"
+    ]
+   ],
+   "rules": [
+    "capitals",
+    "grammar-model"
+   ]
+  },
+  "browser": {
+   "suggestions": [
+    [
+     18,
+     22,
+     "Then",
+     "capitals"
+    ],
+    [
+     32,
+     33,
+     "I",
+     "grammar-model"
+    ]
+   ],
+   "rules": [
+    "capitals",
+    "grammar-model"
+   ]
+  }
+ },
+ "bracket": {
+  "desk": {
+   "suggestions": [
+    [
+     3,
+     7,
+     "left ",
+     "bracket"
+    ],
+    [
+     27,
+     28,
+     ") ",
+     "bracket"
+    ]
+   ],
+   "rules": [
+    "bracket"
+   ]
+  },
+  "browser": {
+   "suggestions": [
+    [
+     3,
+     7,
+     "left ",
+     "bracket"
+    ],
+    [
+     27,
+     28,
+     ") ",
+     "bracket"
+    ]
+   ],
+   "rules": [
+    "bracket"
+   ]
+  }
+ },
+ "title": {
+  "desk": {
+   "suggestions": [
+    [
+     8,
+     16,
+     "Mr. Smith",
+     "title"
+    ]
+   ],
+   "rules": [
+    "grammar-model",
+    "title"
+   ]
+  },
+  "browser": {
+   "suggestions": [
+    [
+     8,
+     16,
+     "Mr. Smith",
+     "title"
+    ]
+   ],
+   "rules": [
+    "grammar-model",
+    "title"
+   ]
+  }
+ },
+ "overreg": {
+  "desk": {
+   "suggestions": [
+    [
+     4,
+     10,
+     "ran",
+     "overreg"
+    ]
+   ],
+   "rules": [
+    "overreg"
+   ]
+  },
+  "browser": {
+   "suggestions": [
+    [
+     4,
+     10,
+     "ran",
+     "overreg"
+    ]
+   ],
+   "rules": [
+    "overreg"
+   ]
+  }
+ },
+ "semi": {
+  "desk": {
+   "suggestions": [
+    [
+     0,
+     6,
+     "That's",
+     "semi"
+    ]
+   ],
+   "rules": [
+    "semi"
+   ]
+  },
+  "browser": {
+   "suggestions": [
+    [
+     0,
+     6,
+     "That's",
+     "semi"
+    ]
+   ],
+   "rules": [
+    "semi"
+   ]
+  }
+ },
+ "contractions-missing-apostrophe": {
+  "desk": {
+   "suggestions": [
+    [
+     13,
+     15,
+     "I'm",
+     "contractions-missing-apostrophe"
+    ]
+   ],
+   "rules": [
+    "contractions-missing-apostrophe"
+   ]
+  },
+  "browser": {
+   "suggestions": [
+    [
+     13,
+     15,
+     "I'm",
+     "contractions-missing-apostrophe"
+    ]
+   ],
+   "rules": [
+    "contractions-missing-apostrophe"
+   ]
+  }
+ },
+ "phrases": {
+  "desk": {
+   "suggestions": [
+    [
+     9,
+     15,
+     "any way",
+     "phrases"
+    ]
+   ],
+   "rules": [
+    "phrases"
+   ]
+  },
+  "browser": {
+   "suggestions": [
+    [
+     9,
+     15,
+     "any way",
+     "phrases"
+    ]
+   ],
+   "rules": [
+    "phrases"
+   ]
+  }
+ },
+ "name-capitals": {
+  "desk": {
+   "suggestions": [
+    [
+     18,
+     23,
+     "Gmail",
+     "name-capitals"
+    ]
+   ],
+   "rules": [
+    "name-capitals"
+   ]
+  },
+  "browser": {
+   "suggestions": [
+    [
+     18,
+     23,
+     "Gmail",
+     "name-capitals"
+    ]
+   ],
+   "rules": [
+    "name-capitals"
+   ]
+  }
+ },
+ "split": {
+  "desk": {
+   "suggestions": [
+    [
+     4,
+     14,
+     "shouldn't",
+     "split"
+    ]
+   ],
+   "rules": [
+    "split"
+   ]
+  },
+  "browser": {
+   "suggestions": [
+    [
+     4,
+     14,
+     "shouldn't",
+     "split"
+    ]
+   ],
+   "rules": [
+    "split"
+   ]
+  }
+ },
+ "too": {
+  "desk": {
+   "suggestions": [
+    [
+     8,
+     11,
+     "to",
+     "too"
+    ]
+   ],
+   "rules": [
+    "too"
+   ]
+  },
+  "browser": {
+   "suggestions": [
+    [
+     8,
+     11,
+     "to",
+     "too"
+    ]
+   ],
+   "rules": [
+    "too"
+   ]
+  }
+ },
+ "dup": {
+  "desk": {
+   "suggestions": [
+    [
+     11,
+     14,
+     "",
+     "dup"
+    ]
+   ],
+   "rules": [
+    "dup"
+   ]
+  },
+  "browser": {
+   "suggestions": [
+    [
+     11,
+     14,
+     "",
+     "dup"
+    ]
+   ],
+   "rules": [
+    "dup"
+   ]
+  }
+ },
+ "than": {
+  "desk": {
+   "suggestions": [
+    [
+     5,
+     9,
+     "than",
+     "than"
+    ]
+   ],
+   "rules": [
+    "than"
+   ]
+  },
+  "browser": {
+   "suggestions": [
+    [
+     5,
+     9,
+     "than",
+     "than"
+    ]
+   ],
+   "rules": [
+    "than"
+   ]
+  }
+ },
+ "spelling-dialect": {
+  "desk": {
+   "suggestions": [
+    [
+     11,
+     17,
+     "color",
+     "spelling-dialect"
+    ],
+    [
+     25,
+     31,
+     "center",
+     "spelling-dialect"
+    ]
+   ],
+   "rules": [
+    "spelling-dialect"
+   ]
+  },
+  "browser": {
+   "suggestions": [
+    [
+     11,
+     17,
+     "color",
+     "spelling-dialect"
+    ],
+    [
+     25,
+     31,
+     "center",
+     "spelling-dialect"
+    ]
+   ],
+   "rules": [
+    "spelling-dialect"
+   ]
+  }
+ },
+ "stray-quote": {
+  "desk": {
+   "suggestions": [
+    [
+     23,
+     25,
+     "",
+     "stray-quote"
+    ]
+   ],
+   "rules": [
+    "stray-quote"
+   ]
+  },
+  "browser": {
+   "suggestions": [
+    [
+     23,
+     25,
+     "",
+     "stray-quote"
+    ]
+   ],
+   "rules": [
+    "stray-quote"
+   ]
+  }
+ },
+ "lower-guard": {
+  "desk": {
+   "suggestions": [],
+   "rules": []
+  },
+  "browser": {
+   "suggestions": [],
+   "rules": []
+  }
+ },
+ "final-stop": {
+  "desk": {
+   "suggestions": [],
+   "rules": []
+  },
+  "browser": {
+   "suggestions": [],
+   "rules": []
+  }
+ },
+ "chat-words": {
+  "desk": {
+   "suggestions": [],
+   "rules": []
+  },
+  "browser": {
+   "suggestions": [],
+   "rules": []
+  }
+ },
+ "inline-code": {
+  "desk": {
+   "suggestions": [],
+   "rules": []
+  },
+  "browser": {
+   "suggestions": [],
+   "rules": []
+  }
+ },
+ "quoted": {
+  "desk": {
+   "suggestions": [],
+   "rules": []
+  },
+  "browser": {
+   "suggestions": [],
+   "rules": []
+  }
+ },
+ "names": {
+  "desk": {
+   "suggestions": [],
+   "rules": []
+  },
+  "browser": {
+   "suggestions": [],
+   "rules": []
+  }
+ },
+ "foreign": {
+  "desk": {
+   "suggestions": [],
+   "rules": []
+  },
+  "browser": {
+   "suggestions": [],
+   "rules": []
+  }
+ },
+ "affix": {
+  "desk": {
+   "suggestions": [],
+   "rules": []
+  },
+  "browser": {
+   "suggestions": [],
+   "rules": []
+  }
+ },
+ "risky": {
+  "desk": {
+   "suggestions": [],
+   "rules": []
+  },
+  "browser": {
+   "suggestions": [],
+   "rules": []
+  }
+ },
+ "web-words": {
+  "desk": {
+   "suggestions": [],
+   "rules": []
+  }
+ },
+ "abbreviations": {
+  "desk": {
+   "suggestions": [],
+   "rules": []
+  },
+  "browser": {
+   "suggestions": [],
+   "rules": []
+  }
+ },
+ "identifiers": {
+  "desk": {
+   "suggestions": [],
+   "rules": []
+  },
+  "browser": {
+   "suggestions": [],
+   "rules": []
+  }
+ },
+ "repeated-terms": {
+  "desk": {
+   "suggestions": [],
+   "rules": []
+  },
+  "browser": {
+   "suggestions": [],
+   "rules": []
+  }
+ },
+ "dropped-g": {
+  "desk": {
+   "suggestions": [],
+   "rules": []
+  },
+  "browser": {
+   "suggestions": [],
+   "rules": []
+  }
+ },
+ "quote-marks": {
+  "desk": {
+   "suggestions": [],
+   "rules": []
+  },
+  "browser": {
+   "suggestions": [],
+   "rules": []
+  }
+ },
+ "dialect": {},
+ "references": {
+  "desk": {
+   "suggestions": [],
+   "rules": []
+  },
+  "browser": {
+   "suggestions": [],
+   "rules": []
+  }
+ },
+ "change-limit": {
+  "desk": {
+   "suggestions": [],
+   "rules": []
+  },
+  "browser": {
+   "suggestions": [],
+   "rules": []
+  }
+ },
+ "ai-words": {
+  "desk": {
+   "suggestions": [],
+   "rules": []
+  },
+  "browser": {
+   "suggestions": [],
+   "rules": []
+  }
+ },
+ "formal-tone": {
+  "desk": {
+   "suggestions": [],
+   "rules": []
+  },
+  "browser": {
+   "suggestions": [],
+   "rules": []
+  }
+ },
+ "word-swaps": {
+  "desk": {
+   "suggestions": [],
+   "rules": []
+  },
+  "browser": {
+   "suggestions": [],
+   "rules": []
+  }
+ },
+ "gate-cap": {
+  "desk": {
+   "suggestions": [],
+   "rules": []
+  },
+  "browser": {
+   "suggestions": [],
+   "rules": []
+  }
+ },
+ "gate-an": {
+  "desk": {
+   "suggestions": [],
+   "rules": []
+  },
+  "browser": {
+   "suggestions": [],
+   "rules": []
+  }
+ },
+ "gate-repeat": {
+  "desk": {
+   "suggestions": [],
+   "rules": []
+  },
+  "browser": {
+   "suggestions": [],
+   "rules": []
+  }
+ },
+ "gate-comma": {
+  "desk": {
+   "suggestions": [],
+   "rules": []
+  },
+  "browser": {
+   "suggestions": [],
+   "rules": []
+  }
+ }
+}

@@ -1,0 +1,90 @@
+[
+ {
+  "text": "I saw teh cat on the mat today.",
+  "start": 6,
+  "end": 9,
+  "replacement": "the",
+  "key": "859891ef59d1ceddb3095abd3c0b43bbeeae16a1",
+  "context": "I saw teh cat on the"
+ },
+ {
+  "text": "I saw teh cat on the mat today.",
+  "start": 6,
+  "end": 9,
+  "replacement": "that",
+  "key": "92265476ebce3d866af118482d41833143ab3e7c",
+  "context": "I saw teh cat on the"
+ },
+ {
+  "text": "He saw teh cat on the mat today.",
+  "start": 7,
+  "end": 10,
+  "replacement": "the",
+  "key": "c457c0a51b1684f54d63a4e7afd12589aa47652f",
+  "context": "He saw teh cat on the"
+ },
+ {
+  "text": "I saw teh cat on a mat today.",
+  "start": 6,
+  "end": 9,
+  "replacement": "the",
+  "key": "f846d161fd76f12e850b8c8dfd765d542612b22b",
+  "context": "I saw teh cat on a"
+ },
+ {
+  "text": "I saw teh cat on the mat.",
+  "start": 6,
+  "end": 9,
+  "replacement": "the",
+  "key": "859891ef59d1ceddb3095abd3c0b43bbeeae16a1",
+  "context": "I saw teh cat on the"
+ },
+ {
+  "text": "teh end",
+  "start": 0,
+  "end": 3,
+  "replacement": "the",
+  "key": "74ff5bdb713a3362700949f8ce6e9c726548f030",
+  "context": "teh end"
+ },
+ {
+  "text": "Is this  Teh\tCAT  here now?",
+  "start": 9,
+  "end": 12,
+  "replacement": "The",
+  "key": "4f080dafa9925c01f37370a7dba0724d5ae19845",
+  "context": "Is this Teh CAT here now?"
+ },
+ {
+  "text": "Café wíth über résumé and naïve façade.",
+  "start": 5,
+  "end": 9,
+  "replacement": "with",
+  "key": "f080033506f0f4f2b586d670270db409bf750650",
+  "context": "Café wíth über résumé and"
+ },
+ {
+  "text": "It cost  too  much\nfor us.",
+  "start": 9,
+  "end": 18,
+  "replacement": "too much",
+  "key": "f9d1403258a06493575e571d1e52ed396b578ab0",
+  "context": "It cost too  much for us."
+ },
+ {
+  "text": "Please   dont go.",
+  "start": 9,
+  "end": 13,
+  "replacement": "don't",
+  "key": "ef3a16c3b48e85d7f30ec688f6c2cdc493642a85",
+  "context": "Please dont go."
+ },
+ {
+  "text": "Is this  teh cat\u001c here?",
+  "start": 9,
+  "end": 12,
+  "replacement": "the",
+  "key": "62e6a70d8f602a0edda6ef1231cb278e475e0851",
+  "context": "Is this  teh cat\u001c here?"
+ }
+]

@@ -1,0 +1,35 @@
+{
+  "_about": "What the spelling-dialect fix gives. nitpicky_model/dialect.py is the reference; rules-new.js (dialectFix) and dialect.rs must agree. Written by hand.",
+  "cases": [
+    {"dialect": "us", "text": "The colour of the sky.", "out": "The color of the sky."},
+    {"dialect": "uk", "text": "The color of the sky.", "out": "The colour of the sky."},
+    {"dialect": "us", "text": "We should organise the files.", "out": "We should organize the files."},
+    {"dialect": "us", "text": "He travelled to the centre of town.", "out": "He traveled to the center of town."},
+    {"dialect": "us", "text": "My favourite colours, and the colour's name.", "out": "My favorite colors, and the color's name."},
+    {"dialect": "us", "text": "The colour’s name.", "out": "The color’s name."},
+    {"dialect": "us", "text": "Colour me surprised.", "out": "Colour me surprised."},
+    {"dialect": "us", "text": "'colour' and (centre).", "out": "'color' and (center)."},
+    {"dialect": "uk", "text": "The colour of the sky.", "out": "The colour of the sky."},
+    {"dialect": "us", "text": "The color of the sky.", "out": "The color of the sky."},
+    {"dialect": "us", "text": "I live in Colorado.", "out": "I live in Colorado."},
+    {"dialect": "uk", "text": "I live in Colorado.", "out": "I live in Colorado."},
+    {"dialect": "us", "text": "Teh quick brown fox jumps.", "out": "Teh quick brown fox jumps."},
+    {"dialect": "us", "text": "A colour-blind man.", "out": "A colour-blind man."},
+    {"dialect": "us", "text": "Use `colour` here, see https://colour.example.com or colour@example.com or a/colour/b.", "out": "Use `colour` here, see https://colour.example.com or colour@example.com or a/colour/b."},
+    {"dialect": "uk", "text": "We organize and analyze it.", "out": "We organize and analyse it."},
+    {"dialect": "uk", "text": "Her favorite flavor.", "out": "Her favourite flavour."},
+    {"dialect": "ca", "text": "The colour of the centre.", "out": "The colour of the centre."},
+    {"dialect": "ca", "text": "We should organise the licence.", "out": "We should organize the licence."},
+    {"dialect": "au", "text": "We organize it, in color.", "out": "We organize it, in color."},
+    {"dialect": "au", "text": "We analyze the defense.", "out": "We analyse the defence."},
+    {"dialect": "any", "text": "The colour of the sky.", "out": "The colour of the sky."},
+    {"dialect": "us", "text": "colour", "out": "color"},
+    {"dialect": "us", "text": "The colour.\nThe centre!", "out": "The color.\nThe center!"}
+  ],
+  "locales": [
+    ["en-US", "us"], ["en", "us"], ["", "us"], ["fr-FR", "us"], ["de-DE", "us"], ["en-ZA", "us"], ["en-IN", "us"], ["fr-CA", "us"],
+    ["en-GB", "uk"], ["en-IE", "uk"], ["en_GB", "uk"], ["EN-gb", "uk"],
+    ["en-CA", "ca"],
+    ["en-AU", "au"], ["en-NZ", "au"]
+  ]
+}
