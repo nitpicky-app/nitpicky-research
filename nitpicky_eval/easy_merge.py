@@ -11,7 +11,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from nitpicky_model import provenance, rules, rules_new
-from nitpicky_model.edits import apply_edits, span_edits, words_apart
+from nitpicky_model.edits import apply_edits, span_edits, swaps_words, words_apart
 from nitpicky_model.soundalike import CACHE_TAG, HEAD_DIR
 
 from .__main__ import read_lines
@@ -213,10 +213,11 @@ def spelling_edits(src, taken, detect=None, gate=0.0, doc=None, guard=False, las
         before, after = src[max(0, m.start() - 1):m.start()], src[m.end():m.end() + 2]
         # Flag 14: a lowercase hyphenated compound whose other parts are dictionary words is prose ("non-overidden"), unless it
         # sits in a path, handle or address.
-        a = m.start() - len(re.search(r"[A-Za-z-]*\Z", src[:m.start()])[0])
-        b = m.end() + len(re.match(r"[A-Za-z-]*", src[m.end():])[0])
-        parts = src[a:b].split("-")
-        compound = (FLAGS["hyphen"] and len(parts) > 1 and all(parts) and src[a:b].islower() and all(spell.known(p) for p in parts if p != m.group())
+        # The same for two words with a slash between them ("browser/networke"), when the slip is a long one.
+        a = m.start() - len(re.search(r"[A-Za-z/-]*\Z", src[:m.start()])[0])
+        b = m.end() + len(re.match(r"[A-Za-z/-]*", src[m.end():])[0])
+        parts = re.split("[/-]", src[a:b])
+        compound = (FLAGS["hyphen"] and len(parts) > 1 and all(parts) and src[a:b].islower() and src[a:b].count("/") <= (len(m.group()) > 5) and all(spell.known(p) for p in parts if p != m.group())
                  and not re.search(r"[\w@#/\\.:]\Z", src[:a]) and not re.match(r"[\w@/]|\.\w", src[b:]))
         # Part of a name, path or identifier ("conda-forge", "yii2", "waf-samba.bbclass", "@user"): not prose, so left alone.
         if compound:
@@ -334,6 +335,8 @@ def head_comma_out(src, cands, t):
 
 
 TOKENIZED = re.compile(r"(?<=\w) ([.,;:!?])(?=\s|$)")
+# a hyphen the model puts after a number stands alone in its tokens: "a five - day trip"
+NUMBER_HYPHEN = re.compile(r"(?<![A-Za-z0-9])([0-9]+|one|two|three|four|five|six|seven|eight|nine|ten|twelve|fifteen|twenty|thirty|forty|fifty|sixty|ninety|hundred) - ([a-z]+)( - (?=old))?", re.I)
 def sound_edits(name, texts):
     """The sound-alike head's candidates for texts (G14 step 3): every confusion-set word where it prefers another member, with its
     probability and set; merge() applies those above the set's threshold, and uses the rest to repair the taggers' own fixes."""
@@ -485,12 +488,12 @@ def spacing(text):
             return chunk  # a URL, address, path, file name, code or number
         def joint(j):
             left, mark, right = j.group(1), j.group(2), j.group(3)
-            # Both sides ordinary dictionary words, the left one lowercase (so "ASP.NET", "Node.JS", "U.S.A." are left alone).
-            if left.islower() and known(left) and known(right.lower()) and (mark == "," or right[:1].isupper() and right[1:].islower()):
-                return f"{left}{mark} {right}"
+            # Both sides ordinary dictionary words, the left one lowercase (so "ASP.NET", "Node.JS", "U.S.A." are left alone) or a sentence's first ("So,they").
+            if (left if mark != "," else left[1:]).islower() and known(left.lower()) and (right == "I" or known(right.lower()) and (mark == "," or right[:1].isupper() and right[1:].islower())):
+                return f"{left}{mark} "
             return j.group()
-        return re.sub(r"([A-Za-z]{2,})([.?!,])([A-Za-z]{2,})(?=[^A-Za-z]|$)", joint, chunk)
-    return re.sub(r"\S+", fix, text)
+        return re.sub(r"([A-Za-z]{2,})([.?!,])(?=([A-Za-z]{2,}|I)(?:[^A-Za-z]|$))", joint, chunk)
+    return re.sub(r"\S+", fix, re.sub(r"(?<=[A-Za-z]) ,(?=[A-Za-z]{2,})", ", ", text))  # "apples ,bananas"
 
 
 def spacing_demo():
@@ -498,7 +501,10 @@ def spacing_demo():
     cases = {"I finished the draft.Can you review it?": "I finished the draft. Can you review it?",
              "a slot for a neutral,a ground": "a slot for a neutral,a ground",  # "a" is one letter: left alone
              "a slot for a neutral,ground and live": "a slot for a neutral, ground and live",
-             "Is it ready?Yes it is.": "Is it ready? Yes it is."}
+             "So,they left cats,dogs,birds and fish.": "So, they left cats, dogs, birds and fish.",
+             "Is it ready?Yes it is.": "Is it ready? Yes it is.",
+             "It is cold.I need a coat,I think.": "It is cold. I need a coat, I think.",
+             "We sell apples ,bananas and pears.": "We sell apples, bananas and pears."}
     for same in ("We use ASP.NET and Node.JS here.", "He moved to the U.S.A. last year.", "See example.com for details.",
                  "Open report.PDF now.", "Version v2.1 is out.", "Use e.g. or i.e. here.", "Visit www.Example.com today.",
                  "Mail billing@example.com today.", "Run it on localhost:3000 now.", "Get a 3.5-inch drive.",
@@ -574,7 +580,7 @@ def voice_guard_demo():
     assert DIALECT.search("I don't want no trouble") and not DIALECT.search("I don't know.")
 
 
-NOT_ENDS = {"e.g", "i.e", "etc", "vs", "mr", "mrs", "ms", "dr", "prof", "st", "jr", "sr", "no", "fig", "approx", "cf", "al"}
+NOT_ENDS = {"e.g", "i.e", "etc", "vs", "mr", "mrs", "ms", "dr", "prof", "st", "jr", "sr", "no", "fig", "approx", "cf", "al", "esp", "incl", "wrt", "cp", "resp", "ca", "viz"}
 
 
 def capital_after_new_stop(src, out):
@@ -629,21 +635,28 @@ def no_new_end_demo():
 
 
 LONE_I = re.compile(r"(?<![\w'’@#/.-])(?<!\ba )(?<!\bthe )i(?=['’](?:m|ve|ll|d)\b|[\s,;:!?)]|\.(?:\s|$)|$)")
-START = re.compile(r"(^|(\S*?)[.!?]\s+)([\"'(]?)([a-z][a-z'’]*)(?=[\s,;:!?)\"]|\.(?:\s|$)|$)")
+START = re.compile(r"(^|(\S*?)[.!?]\s+)([\"'(]?)([a-z][a-z'’]*)(?=[\s,;!?)\"]|[.:](?:\s|$)|$)")  # "http://" is no word
 
 
-def case_rules(out, has_caps, after_stop=False):
+def tidy_caps(text):
+    """Whether a text otherwise uses capitals: it starts with one, or has a capital "I"."""
+    return text.lstrip("\"'“‘([*-_ \t\n")[:1].isupper() or bool(CAP_I.search(text))
+
+
+def case_rules(out, has_caps, after_stop=False, tidy=True, alien=False):
     """"Everyday mistakes" flags 1 and 9, on a sentence of a text that has capitals somewhere (has_caps) or none.
     9: in text with capitals, a lone lowercase i (and i'm, i've, i'll, i'd) and a lowercase dictionary word after . ? ! get
        capitals: inside the sentence, and at its start when the text has a stop before it (after_stop). A text's first word is
        left (pasted or wrapped text starts mid-sentence: "the branches just as you would..."), and so are words after an
-       abbreviation ("e.g. this", "U.S. dollar", "A. Smith").
+       abbreviation ("e.g. this", "U.S. dollar", "A. Smith", "collab. and"), a sentence in another language ("tots i totes")
+       and every sentence start of a text that doesn't otherwise use capitals (tidy: tidy_caps of the whole text).
     1: in text with no capital letter, no edit from any source adds one: all-lowercase chat is the writer's style."""
-    from nitpicky_model.spell import FLAGS, known
-    if FLAGS["capitals"] and has_caps:
-        out = START.sub(lambda m: m[0] if not m[1] and not after_stop or m[2] and (
-            m[2].lower() in NOT_ENDS or "." in m[2] or len(m[2]) == 1) or not known(m[4])
-                        else m[1] + m[3] + m[4][0].upper() + m[4][1:], LONE_I.sub("I", out))
+    from nitpicky_model.spell import CHAT, FLAGS, foreign, known
+    if FLAGS["capitals"] and has_caps and not (alien or foreign(out)):
+        text = LONE_I.sub(lambda m: "i" if re.match(r"\s+[A-Z]", m.string[m.end():]) else "I", out)  # "Supernatural i Fringe"
+        out = START.sub(lambda m: m[0] if not tidy or not m[1] and not after_stop or m[1] and not m[2] or m[2] and (
+            m[2].lower() in NOT_ENDS or "." in m[2] or len(m[2]) == 1 or re.fullmatch(r"[a-z]+", m[2]) and m[2] not in CHAT and not known(m[2])) or m[4] in NOT_ENDS or m[4] in CHAT or not known(m[4])
+                        else m[1] + m[3] + m[4][0].upper() + m[4][1:], text)
     return out.lower() if FLAGS["lower_guard"] and not has_caps else out
 
 
@@ -736,7 +749,9 @@ MONTHS = set("January February March April May June July August September Octobe
 DAY = re.compile(r" \S+ (?:the )?[0-9]{1,2}(?:st|nd|rd|th)?\b")  # a month and its day: "febuary 3rd"
 AGREES = {"am", "is", "are", "was", "were", "has", "have", "do", "does", "don't"}
 PLURAL_SUBJECTS = {"i", "you", "we", "they"}
-ASKS_WHERE = re.compile(r" (?:you|they|we) [a-z]+ing\b", re.I)
+THIRD_S = re.compile(r" (?:[a-z]+ ){0,2}[a-z]+sss\b", re.I)
+ASKS_WHERE = re.compile(r" (?:you|they|we) (?:[a-z]+ing|go|went|live|lived|put|get|got|find|found|work|worked|buy|bought|come|came|eat|ate|stay|stayed|see|saw|keep|kept|park|parked|sleep|slept)\b", re.I)
+PLURAL_OF = re.compile(r"\b(?:neither|either|none) of (?:my|the|his|her|our|your|their|these|those) \Z", re.I)
 
 
 def merge(src, base, easy, spelling=False, runon=False, comma=None, quote_guard=False, sound=None, easy_kinds=None, possessive=None,
@@ -789,7 +804,9 @@ def merge(src, base, easy, spelling=False, runon=False, comma=None, quote_guard=
     # provenance.py: the rule of each edit; a model edit that only passes the quote guard through rule "stray-quote"'s exception is that rule's
     stray = lambda e: quote_guard and QUOTE_TRAIL["on"] and quotes(src[e["start"]:e["end"]]) != quotes(e["replacement"])
     main = [{"rule": "stray-quote" if stray(e) else "grammar-model", **e} for e in main]
-    kept_ending = lambda e, f: (e["start"], e["end"]) == (f["start"], f["end"]) and spell.own_ending(src[e["start"]:e["end"]], e["replacement"], f["replacement"])
+    # the layer's fix keeps the typo's ending, or the model has another word for it ("reqquest" -> "ask for")
+    kept_ending = lambda e, f: (e["start"], e["end"]) == (f["start"], f["end"]) and (
+        spell.own_ending(src[e["start"]:e["end"]], e["replacement"], f["replacement"]) or swaps_words(src[e["start"]:e["end"]], e["replacement"]))
     first = [f for f in first if not any(over(e, f) and not junk(e) and not kept_ending(e, f) for e in main)]  # a model's real word keeps its span
     first = [{**f, "rule": "spell-first" if any(over(e, f) for e in main) else "spelling"} for f in first]  # "spell-first": it took a model's edit's place
     # semi, split and the apostrophe rule: sure fixes, before the spelling layer and over the models; a contraction fix inside a
@@ -809,7 +826,11 @@ def merge(src, base, easy, spelling=False, runon=False, comma=None, quote_guard=
         rest, tail, after = src[e["end"]:], new.rstrip(), e["start"] + len(old.rstrip()) + 1
         adds = lambda a: tail == old.rstrip() + a
         before = src[:e["start"]].lower().split()
-        if (new == old + "'s" and rest.lstrip().startswith("ap") and "ointment" in rest  # "a dentist appointment" is right as it is
+        if (new == old + "'s" and rest.lstrip().startswith("ap") and "oint" in rest  # "a dentist appointment" is right as it is
+                or old.endswith("s") and new == old[:-1] + "'s" and (rest.startswith(" them")  # "the rules themselves"
+                    or PLURAL_OF.search(src[:e["start"]])  # "neither of my brothers like", not "brother's"
+                    or any(f["end"] + 1 == e["start"] and f["replacement"].endswith(("these", "those")) for f in first))  # "do these words mean", not "word's"
+                or old in ("thats", "whats", "hes", "shes", "theres", "wheres", "whos", "heres") and new == old[:-1]  # "thats fine" is "that's fine", not "that fine"
                 or new and any(w in spell.IN_LIST["slang"] and w not in new for w in old.split(" "))
                 or (adds(" a") or adds(" an")) and any(f["start"] == after for f in phrases)  # "gave me sum money": no "a" before the table's "some"
                 or (adds(" do") or adds(" did")) and any(f["start"] in (e["end"], e["end"] + 1) for f in phrases)  # "I not know": the table adds the "do"
@@ -818,6 +839,8 @@ def merge(src, base, easy, spelling=False, runon=False, comma=None, quote_guard=
                 # "be quite please" and "ask a questions", where the table's fix leaves "please" and "a" right
                 or old == "please" and new == "pleased" and any(f["end"] + 1 == e["start"] for f in phrases)
                 or not new.strip() and old.strip() in ("a", "an") and any(f["start"] in (e["end"], e["end"] + 1) for f in phrases)
+                or old in AGREES and new in AGREES and THIRD_S.match(rest)  # "your addresss" is one address
+                or old == "on" and new == "on a" and rest.startswith(" safari")
                 or old == "to" and new == "too" and spell.name_next(rest)  # "move it to thrusday": no "too" before a name
                 # "in febuary 1998": "on" is for a day
                 or old == "in" and new == "on" and any(f["start"] == e["end"] + 1 and f["replacement"] in MONTHS for f in first) and not DAY.match(rest)
@@ -831,6 +854,8 @@ def merge(src, base, easy, spelling=False, runon=False, comma=None, quote_guard=
             return True
         return old == "where" and new == "were" and bool(ASKS_WHERE.match(src[e["end"]:])) or old in AGREES and new in AGREES and any(
             f["end"] + 1 == e["start"] and f["replacement"].lower() in PLURAL_SUBJECTS for f in first)
+    # "However their are": the table and the model both add the comma
+    main = [e | {"replacement": e["replacement"][1:]} if e["replacement"].startswith(",") and any(f["end"] == e["start"] and f["replacement"].endswith(",") for f in first) else e for e in main]
     kept = rules_new.mend(src, first + [e for e in main if not misread(e) and not any(over(e, f) for f in first)])
     taken = [(e["start"], e["end"]) for e in kept]
     free = lambda e: not any(e["start"] < b and a < e["end"] or e["start"] == a for a, b in taken)
@@ -844,7 +869,7 @@ def merge(src, base, easy, spelling=False, runon=False, comma=None, quote_guard=
             kept.append(e)
             taken.append((e["start"], e["end"]))
     for e in possessive or []:  # The possessive head's edits (already above its threshold), where nothing else edits
-        if free(e) and src[e["start"] - 1:e["start"]] != "-" and src[e["end"]:e["end"] + 1] != "-":
+        if free(e) and not misread(e) and src[e["start"] - 1:e["start"]] != "-" and src[e["end"]:e["end"] + 1] != "-":
             e = {k: e[k] for k in ("start", "end", "replacement")} | {"rule": "possessive"}
             kept.append(e)
             taken.append((e["start"], e["end"]))
@@ -882,6 +907,8 @@ def merge(src, base, easy, spelling=False, runon=False, comma=None, quote_guard=
     trace.step(out)
     if not tokenized(src):  # raw text: a split run-on is "tires. The", not "tires . The" (tokenized benchmarks keep theirs)
         out = TOKENIZED.sub(r"\1", out)
+        if " - " not in src:
+            out = NUMBER_HYPHEN.sub(lambda m: f"{m[1]}-{m[2]}" + ("-" if m[3] else ""), out)
         trace.step(out)
         if on["spacing"]:
             out = spacing(out)
@@ -904,7 +931,7 @@ def merge(src, base, easy, spelling=False, runon=False, comma=None, quote_guard=
         out = fix(out)
         trace.step(out, name)
     has_caps = bool(doc[1]) if doc is not None else any(c.isupper() for c in src)
-    out = case_rules(out, has_caps, after_stop)
+    out = case_rules(out, has_caps, after_stop, tidy_caps(text), alien)
     trace.step(out, "capitals" if has_caps else "lower-guard")
     return out
 

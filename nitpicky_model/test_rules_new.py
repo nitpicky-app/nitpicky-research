@@ -3,7 +3,7 @@ bracket spacing, title abbreviations, over-regularized forms, and the gates (a) 
 
 uv run --no-sync python -m nitpicky_model.test_rules_new
 """
-from nitpicky_eval.easy_merge import agree, cap_starts, case_rules, merge
+from nitpicky_eval.easy_merge import agree, cap_starts, case_rules, merge, tidy_caps
 from nitpicky_model import rules_new as r
 from nitpicky_model import spell
 
@@ -21,7 +21,7 @@ def test_bracket():
             "see en.wikipedia.org/wiki/A_(b)", "See https://en.wikipedia.org/wiki/Foo_(bar baz) for more.", "Use `foo(bar baz)tried` here.",
             "The [x] box and {x} stay.", "He left (and never came back) yesterday.", "x = foo(a b);\ny = bar(c d);", "call run(a, b) now",
             "He said (who is x. y)tried it.", "It's (really) fine", "build CMS in React JSX(XML-like) for Firebase", "in kelantan( u might may not know) ok", "end(of the line", "line)of text", "", "()ok", "a)b c(d",
-            'print("hello world")', "foo(bar baz)", "obj.method(first second)", "my_func(first second)", "echo('two words')", "call(“one two”)"]
+            'print("hello world")', "foo(bar baz)", "obj.method(first second)", "my_func(first second)", "echo('two words')", "call(“one two”)", "Call SizeInput(hwnd, false) first."]
     for s in keep:
         assert r.bracket_space(s) == s, (s, r.bracket_space(s))
 
@@ -76,6 +76,24 @@ MEND = [("I am living here since May.", "am", "have", "have been"), ("I am happy
         ("They're here.", "They're", "They're are", "They're are"), ("Theyre late now.", "Theyre late", "They're are late", "They're late"), ("It was fine.", "It was", "It's was", "It's was")]
 
 
+# (text, old, new, whether the edit is stopped)
+HELD = [("Use it iff x is true.", "iff", "if", True), ("Leaders can effect change here.", "effect", "affect", True), ("The rules effect me.", "effect", "affect", False),
+        ("The paper you referred to to write this.", "to to", "to", True), ("I have to to go now.", "to to", "to", False),
+        ("My app in .NET MAUI.", " in ", "", True), ("My app in .NET MAUI.", " ", "", False), ("Copy the .env file.", " .", ".", True),
+        ("I like it .", " .", ".", False), ("I like it .You too.", " .", ". ", False), ("What gists do you have?", "gists", "gifts", True),
+        ("Is raining.", "Is", "is", True), ("Is raining.", "Is", "It is", False), ("I is here.", "I", "i", False), ("The iPhone Is.", "Is", "is", False),
+        ("My feet's are cold.", "feet's are", "feet", True), ("How many people are coming?", "are ", "", True), ("It is not true.", " is", "", True),
+        ("The server is not is down.", "is down", "down", False), ("What are you are doing?", "are doing", "doing", False), ("What are you are doing?", "you are", "you", False),
+        ("He is playing in it.", "is playing", "plays", False), ("They are in it.", "are", "were", False), ("Are far as I know.", "Are", "As", False), ("I am agree with you.", "am ", "", False)]
+
+
+def test_held():
+    """The table's "keep" list, and marks that open the next word."""
+    for s, old, new, expected in HELD:
+        i = s.index(old)
+        assert r.held(s, {"start": i, "end": i + len(old), "replacement": new}) == expected, (s, old, new)
+
+
 def test_verb_forms():
     """he/she/it + don't -> doesn't, a subject + seen -> saw."""
     fix = {"He don't know.": "He doesn't know.", "He don't know the answer.": "He doesn't know the answer.", "He don't want to go.": "He doesn't want to go.", "She dont like it.": "She doesnt like it.", "it don’t matter": "it doesn’t matter", "SHE DON'T CARE": "SHE DOESN'T CARE", "I seen it yesterday.": "I saw it yesterday.", "I seen that movie twice.": "I saw that movie twice.", "They seen it twice.": "They saw it twice.", "the man I seen": "the man I saw", "i seen u": "i saw u"}
@@ -105,7 +123,7 @@ def test_agree_takes_a_deletion():
 
 def test_apply_text_and_switches():
     s = "I met dr johnson(who is x and y)tried and layed it."
-    assert [k for k, v in r.RULES.items() if not v] == ["name_capitals"], "every other rule is on by default (the spelling dialect too)"
+    assert [k for k, v in r.RULES.items() if not v] == ["oxford_comma", "no_oxford_comma"], "every other rule is on by default (the spelling dialect too)"
     assert r.apply_text(s, s) == "I met Dr. johnson (who is x and y) tried and laid it."
     with r.only("bracket"):
         assert r.apply_text(s, s) == "I met dr johnson (who is x and y) tried and layed it."
@@ -138,8 +156,10 @@ def test_gate_a_full_sentence():
 def test_gate_b_a_an():
     # (b) a / an by sound; silent when the pronunciation is ambiguous
     sure = {"apple": "an", "umbrella": "an", "hour": "an", "honest": "an", "car": "a", "university": "a", "user": "a", "one-time": "a",
-            "egg": "an", "European": "a", "hotel": "a", "house": "a"}
-    amb = ["historic", "historical", "FBI", "UN", "8", "11th", "herb", "hotel", "habitual", "heroic"]
+            "egg": "an", "European": "a", "hotel": "a", "house": "a",
+            "unanswered": "an", "unanimous": "a", "usable": "a", "FBI": "an", "MRIs": "an", "MSc": "an", "US": "a", "UFO": "a", "EU": "an", "SUV": "an", "A": "an", "B": "a",
+            "8": "an", "11th": "an", "18,000": "an", "1st": "a", "100": "a", "80s": "an", "110": "a", "NBA": "an", "BBC": "a", "MP3": "an"}
+    amb = ["historic", "historical", "SAT", "NATO", "SQL", "1800s", "1100", "herb", "hotel", "habitual", "heroic"]
     for w, a in sure.items():
         if w != "hotel":
             assert r.a_an(w) == a, (w, r.a_an(w))
@@ -151,6 +171,7 @@ def test_gate_b_a_an():
         assert merge("He saw a historic event.", "He saw an historic event.", None) == "He saw a historic event."
         assert merge("He saw a apple fall.", "He saw an apple fall.", None) == "He saw an apple fall."  # sure: kept
         assert merge("He saw an FBI agent.", "He saw a FBI agent.", None) == "He saw an FBI agent."
+        assert merge("He saw a FBI agent.", "He saw an FBI agent.", None) == "He saw an FBI agent."
         assert merge("He is a honest man.", "He is an honest man.", None) == "He is an honest man."
         assert merge("He is a good man.", "He is the good man.", None) == "He is the good man."  # not an a/an edit
 
@@ -204,7 +225,11 @@ def test_gate_d_discourse():
 
 def one(src):
     """merge with the models silent: only the pre / late edits of rules_new (and nothing else) can change src."""
-    return merge(src, src, None)
+    old, spell.FLAGS["capitals"] = spell.FLAGS["capitals"], False
+    try:
+        return merge(src, src, None)
+    finally:
+        spell.FLAGS["capitals"] = old
 
 
 def edited(src, hyp=None):
@@ -266,15 +291,43 @@ PHRASES = {"Is there anyway to do it?": "Is there any way to do it?", "I went wi
            "It holds upto 20 people.": "It holds up to 20 people.", "Can some one help me?": "Can someone help me?", "Bring it incase it rains.": "Bring it in case it rains.",
            "I want to proof that it works.": "I want to prove that it works.", "For all intensive purposes it is done.": "For all intents and purposes it is done.",
            "May be I can come.": "Maybe I can come.", "It is more better now.": "It is better now.", "He came aswell.": "He came as well.", "I need to proof it.": "I need to prove it.",
+           "I love my Iphone.": "I love my iPhone.", "Send me the Pdf by email.": "Send me the PDF by email.", "I saw it on Youtube.": "I saw it on YouTube.",
+           "I like it, but lets go now.": "I like it, but let's go now.", "For example, lets say it rains.": "For example, let's say it rains.",
+           "I don't care, nor I would ask.": "I don't care, nor would I ask.", "This is way to expensive.": "This is way too expensive.",
            "Ok, lets see how many.": "Ok, let's see how many.", "Lets go home.": "Let's go home.", "So lets try it.": "So let's try it.",
            "Lets analyze this statement.": "Let's analyze this statement.", "So, lets report the main feature.": "So, let's report the main feature."}
-PHRASES_KEEP = ["Anyway, I left.", "He came anyway.", "I need to proof the dough.", "We need to proof the draft.", "It may be I who left.", "There is no where clause.", "He comes with out of date maps.",
+PHRASES_KEEP = ["I play Watch Dogs.", "It was a one night stand.", "He knows how fire works.", "The blood shed by them.", "Anyway, I left.", "He came anyway.", "I need to proof the dough.", "We need to proof the draft.", "It may be I who left.", "There is no where clause.", "He comes with out of date maps.",
                 "See alot.txt now.", "ALOT is a town.", "Some one of these fits.", "The thankyou note came, a thankyou.", "There are many more better options.", "What ever happened to him?",
-                "She smiles, lets go of the rope.", "It lets you see more.", "This lets see work.", "He lets go of it and lets see happen."]
+                "She smiles, lets go of the rope.", "It lets you see more.", "This lets see work.", "He lets go of it and lets see happen.",
+                "Many software development platforms exist.", "Send the pdf.", "SEND THE PDF.", "It has a mass of 3 GPa and 2 pC.", "The inFront button is there.", "Use Json.NET here.",
+                "He opens his hand, lets go of it.", "Read the vi and I are chords.", "I need access to backup files.", "The way to many hearts is food."]
 NAMES = {"I sent it from my gmail account.": "I sent it from my Gmail account.", "I use windows 10 at work.": "I use Windows 10 at work.", "Open the url in google chrome.": "Open the URL in Google Chrome.",
-         "I saw it on youtube.": "I saw it on YouTube.", "It is a 3d printer.": "It is a 3D printer."}
+         "I saw it on youtube.": "I saw it on YouTube.", "It is a 3d printer.": "It is a 3D printer.",
+         "My iphone died.": "My iPhone died.", "iphone cases are cheap. We saw it on netflix.": "iPhone cases are cheap. We saw it on Netflix.", "I like youtube's new look.": "I like YouTube's new look.",
+         "I took an uber home.": "I took an Uber home.", "Is there an atm near here?": "Is there an ATM near here?", "The ceo read the html page.": "The CEO read the HTML page."}
 NAMES_KEEP = ["i use gmail at work.", "open the url please", "Just google it.", "I cleaned the windows today.", "They excel at sports.", "Go to gmail.com now.", "Run `python` here.", "A 3d party did it.",
-              "So i use Gmail and gmail.", "I like mac and cheese."]
+              "So i use Gmail and gmail.", "I like mac and cheese.", "We went on safari in Kenya.", "Zoom in and cut some slack.", "That is uber cool.", "I am busy atm.", "Can you snapchat me?", "It has a 3 tesla magnet.",
+              "He sent a gif."]
+
+
+ARTICLES = {"It's a honor to meet you.": "It's an honor to meet you.", "I need a app and an unique idea.": "I need an app and a unique idea.", "A apple a day.": "An apple a day.",
+            "It works. An user came.": "It works. A user came.", "I had a iPhone and a mRNA vaccine.": "I had an iPhone and an mRNA vaccine.", "It is a 8-bit game.": "It is an 8-bit game.",
+            "Send me a e-mail.": "Send me an e-mail.", "She called it a “ugly” car.": "She called it an “ugly” car.", "It took a hour.\nThat was an long time.": "It took an hour.\nThat was a long time.",
+            "He is a FBI agent.": "He is an FBI agent.", "It is an usb stick.": "It is a usb stick.", "“An unicorn,” she said.": "“A unicorn,” she said.", "Café was a awful place.": "Café was an awful place.",
+            "See https://a.b/a and a old map.": "See https://a.b/a and an old map."}
+ARTICLES_KEEP = ["Plan A is good.", "option a is an iPhone", "between a and b", "cats an dogs are here", "a f/1.4 lens", "It is a IV chord.", "an xbox", "a utopia", "Write An Unique Title",
+                 "fui a una fiesta", "She got a A in math.", "It was an historic day.", "It was a historic day.", "We try an calculate it.", "`a apple`", "a Ozzfest", "a SW corner", "the nth time, an nth time",
+                 "x = a apple();\ny = b();\nz = c();", "Vitamin a is good.", "a / an apple", "u-a apple", "Ich war an einem Tag dort und habe einen Apfel gekauft."]
+
+
+def test_articles():
+    for src, want in ARTICLES.items():
+        assert r.articles(src) == want, (src, r.articles(src))
+    for src in ARTICLES_KEEP:
+        assert r.apply_text(src, src) == src, (src, r.apply_text(src, src))
+    src = "It took a hour."
+    with r.only("bracket"):
+        assert r.apply_text(src, src) == src
 
 
 def test_phrases_and_names():
@@ -283,6 +336,14 @@ def test_phrases_and_names():
     table = [{"start": 17, "end": 23, "replacement": "in case"}]
     for at, new, want in ((9, "receipt in", True), (9, "receipt,", False), (9, "receipts in", False), (9, "receipt and", False)):
         assert r.echoes(src, {"start": at, "end": 16, "replacement": new}, table) is want, new
+    for text, e, f, want in [("She always is late.", (0, 3, "She is"), [], True), ("She late is here.", (0, 3, "She is"), [], False),
+                             ("I have high standard.", (2, 6, "have a"), [(12, 20, "standards")], True), ("I have high fevar.", (2, 6, "have a"), [(12, 17, "fever")], False),
+                             ("I like very much it all.", (2, 6, "like it"), [(7, 16, "it all")], True)]:
+        e, *f = [dict(zip(("start", "end", "replacement"), x)) for x in (e, *f)]
+        assert r.echoes(text, e, f) is want, text
+    assert r.echoes("She has broke it.", {"start": 4, "end": 8, "replacement": ""}, [{"start": 8, "end": 13, "replacement": "broken"}])
+    assert r.echoes("He is always complain.", {"start": 2, "end": 5, "replacement": ""}, [{"start": 13, "end": 21, "replacement": "complaining"}])
+    assert not r.echoes("He is here and I broke it.", {"start": 2, "end": 5, "replacement": ""}, [{"start": 17, "end": 22, "replacement": "broken"}])
     assert r.echoes(src, {"start": 24, "end": 27, "replacement": "case you"}, table) and not r.echoes(src, {"start": 28, "end": 32, "replacement": "in need"}, table)
     for switch, fix, keep in (("phrases", PHRASES, PHRASES_KEEP), ("name_capitals", NAMES, NAMES_KEEP)):
         with r.only(switch):
@@ -292,6 +353,10 @@ def test_phrases_and_names():
                 assert one(s) == s, (s, one(s))
         with r.only():
             assert all(one(s) == s for s in fix), "off: nothing changes"
+    with r.only("name_capitals"):
+        s = "The biggest contributor of netflix."
+        assert r.phrase_edits(s, True, [{"start": 24, "end": 34, "replacement": "to Netflix"}]) == [], "a larger edit that has the capitals stays"
+        assert len(r.phrase_edits(s, True, [{"start": 24, "end": 34, "replacement": "to netflix"}])) == 1
     with r.only("phrases"):
         assert merge("It holds upto 20 people.", "It holds up 20 people.", None) == "It holds up to 20 people.", "the table wins over the model"
         assert merge("Oke, lets see how many.", "Oke, let see how many.", None) == "Oke, let's see how many.", "lets: the table wins over the model's let"
@@ -476,16 +541,18 @@ def test_whose():
 
 
 def test_dup():
-    # a doubled closed-class word is removed ("the the" -> "the"); never "had had", "that that", "is is", names, or a pair across a line break
+    # a doubled closed-class word is removed ("the the" -> "the"); never "had had", "that that", names, or a pair across a line break
     fix = {"There are cases where the the standard checkers fail.": "There are cases where the standard checkers fail.",
            "I want to to go home.": "I want to go home.", "She bought a a car.": "She bought a car.", "It is the end of of the road.": "It is the end of the road.",
            "The the cat sat.": "The cat sat.", "Write the the, and then stop.": "Write the, and then stop.",
-           "Lets see how how many it catches.": "Lets see how many it catches.", "Why why did you go?": "Why did you go?", "I I think so.": "I think so."}
-    keep = ["She had had enough.", "I know that that is true.", "What it is is clear.", "The The are a band.", "Is is a word?", "Paris Paris is nice.",
+           "Lets see how how many it catches.": "Lets see how many it catches.", "Why why did you go?": "Why did you go?", "I I think so.": "I think so.",
+           "They are are ready.": "They are ready.", "It was in in the Middle East.": "It was in the Middle East.", "It is not not related.": "It is not related.",
+           "We would would go.": "We would go.", "He knows knows it.": "He knows it.", "Who who said that?": "Who said that?", "A good teacher is is also critical.": "A good teacher is also critical.", "It is a thing thing that broke.": "It is a thing that broke."}
+    keep = ["She had had enough.", "I know that that is true.", "What it is is clear.", "The way it is is fine.", "All I want is is love.", "The The are a band.", "Is is a word?", "Paris Paris is nice.",
             "the\nthe", "I like the\r\nthe", "see `the the` here", "http://x.co/the the", "very very good", "no no no", "so so", "Hello, hello.", "the, the",
             "the - the", "the  the", "to-to", "that that", "Bye bye.", "of Of", "Then we saw the The Who show.",
             "Turn it on on Monday.", "I logged in in Chrome yesterday.", "Come in in five minutes.", "Switch it off off the main.", "Hand it in in person.", "Look it up up there.", "Take it out out front.", "Go over over the hill.", "Stand by by the door.",
-            "Say when when you're ready.", "Doctor Who who?", "How, how could you?"]
+            "Say when when you're ready.", "Doctor Who who?", "Turn the lights on on Monday.", "The Will will tell us.", "How, how could you?"]
     with r.only("dup"):
         for s, want in fix.items():
             assert r.dup_fix(s) == want, (s, r.dup_fix(s))
@@ -519,8 +586,9 @@ def test_than():
 
 
 def test_capitals_flag_9():
-    # flag 9 ("capitals", opt-in, off): in text with capitals, lowercase i and sentence starts get capitals; with it off, nothing changes
-    assert spell.FLAGS["capitals"] is False
+    # flag 9 ("capitals"): in text with capitals, lowercase i and sentence starts get capitals; with it off, nothing changes
+    assert spell.FLAGS["capitals"] is True
+    spell.FLAGS["capitals"] = False
     s = "I went home. then i slept. and i'm tired"
     assert case_rules(s, True, False) == s
     spell.FLAGS["capitals"] = True
@@ -533,9 +601,17 @@ def test_capitals_flag_9():
         assert case_rules("hello. www.site.com is up", True, False) == "hello. www.site.com is up"  # a link stays
         assert case_rules("lol i think so. then i left", False, False) == "lol i think so. then i left"  # no capitals in the text: chat stays
         assert case_rules("i think so", True, False) == "I think so"
+        for same in ("Read this. http://example.com is up", "It is an experim. and more", "All that. etc.", "It is on the site. . . and more", "Is it good? lol yes", "Fa una dinar a casa! i seguim amb la feina",
+                     "The film Supernatural i Fringe"):  # a link, a short form, another language, a name
+            assert case_rules(same, True, False) == same, (same, case_rules(same, True, False))
+        assert case_rules("it was so good. then we left", True, False, tidy_caps("omg NO. it was so good. then we left")) == "it was so good. then we left"  # one loud word is no use of capitals
+        assert case_rules("my friend Ahmed said i should go. he left", True, False, False) == "my friend Ahmed said I should go. he left"
+        assert tidy_caps("Hello there") and tidy_caps("well, I left") and not tidy_caps("we saw NASA")
     finally:
         spell.FLAGS["capitals"] = False
-    assert case_rules(s, True, False) == s
+        off = case_rules(s, True, False)
+        spell.FLAGS["capitals"] = True
+    assert off == s
 
 
 def test_fixture_rows_with_the_dialect_fix_off():

@@ -878,6 +878,62 @@
    ]
   }
  },
+ "oxford-comma": {
+  "desk": {
+   "suggestions": [
+    [
+     16,
+     20,
+     "milk,",
+     "oxford-comma"
+    ]
+   ],
+   "rules": [
+    "oxford-comma"
+   ]
+  },
+  "browser": {
+   "suggestions": [
+    [
+     16,
+     20,
+     "milk,",
+     "oxford-comma"
+    ]
+   ],
+   "rules": [
+    "oxford-comma"
+   ]
+  }
+ },
+ "no-oxford-comma": {
+  "desk": {
+   "suggestions": [
+    [
+     16,
+     21,
+     "milk",
+     "no-oxford-comma"
+    ]
+   ],
+   "rules": [
+    "no-oxford-comma"
+   ]
+  },
+  "browser": {
+   "suggestions": [
+    [
+     16,
+     21,
+     "milk",
+     "no-oxford-comma"
+    ]
+   ],
+   "rules": [
+    "no-oxford-comma"
+   ]
+  }
+ },
  "stray-quote": {
   "desk": {
    "suggestions": [
@@ -1115,12 +1171,30 @@
  },
  "gate-an": {
   "desk": {
-   "suggestions": [],
-   "rules": []
+   "suggestions": [
+    [
+     0,
+     1,
+     "An",
+     "gate-an"
+    ]
+   ],
+   "rules": [
+    "gate-an"
+   ]
   },
   "browser": {
-   "suggestions": [],
-   "rules": []
+   "suggestions": [
+    [
+     0,
+     1,
+     "An",
+     "gate-an"
+    ]
+   ],
+   "rules": [
+    "gate-an"
+   ]
   }
  },
  "gate-repeat": {

@@ -27,6 +27,7 @@ PAST_TIME = re.compile(r"\b(?:yesterday|ago|last\s+(?:night|week|weekend|month|y
 PRESENT_TIME = re.compile(r"\b(?:tomorrow|next|nowadays|currently)\b", re.I)
 _VERBS = json.loads((Path(__file__).resolve().parents[1] / "shared" / "irregulars.json").read_text(encoding="utf-8"))["verbs"]
 JOINS = frozenset("and but so then or".split())
+WISHES = frozenset("want wants need needs hope hopes wish wishes".split())  # still true after a past verb: "I received the wrong size and want to exchange it"
 PARTICIPLES = {p for _, _, p in _VERBS}
 
 
@@ -126,7 +127,7 @@ def _joined(o, n, shift, before, after):
     """The verb o after the words `before` is joined to another one ("survived and grow") and every other verb of the sentence is in the tense it
     moves to. Never be, have, do or a modal ("We stayed, but the walls are thin")."""
     near = [w for w in before if w not in ADVERBS and not w.endswith("ly")][-3:]
-    return o not in _FINITE and n not in _FINITE and not JOINS.isdisjoint(near) and _tenses([], before, []) | _tenses(before + [o], after, []) == {shift}
+    return o not in _FINITE and o not in WISHES and n not in _FINITE and not JOINS.isdisjoint(near) and _tenses([], before, []) | _tenses(before + [o], after, []) == {shift}
 
 
 def moves_tense(src, start, end, new, timed=False):
@@ -155,7 +156,8 @@ def moves_tense(src, start, end, new, timed=False):
     perfects = _perfects(before + b + after) - _perfects(before + a + after)
     if haves < 0 and perfects < 0:
         return True
-    if haves > 0 and perfects > 0 and not _heard_have(before, a, b, after) and (_tenses(before, a, after) or not added[1:] and _past((b[b.index(added[0]) + 1:] + after + [""])[0])):
+    spelled = any(x not in _FORMS and SequenceMatcher(None, w, x).ratio() >= 0.75 for w in added if w in ("have", "has") for x in gone)  # "hvae" -> "have"
+    if haves > 0 and perfects > 0 and not spelled and not _heard_have(before, a, b, after) and (_tenses(before, a, after) or not added[1:] and _past((b[b.index(added[0]) + 1:] + after + [""])[0])):
         return True
     if all(w in BE for w in gone + added):  # a be that comes or goes: "It called football" -> "is called"
         return False

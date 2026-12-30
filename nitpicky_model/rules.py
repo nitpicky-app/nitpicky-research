@@ -93,7 +93,7 @@ for i, flag in (("lower-guard", "lower_guard"), ("final-stop", "final_stop"), ("
 
 # rules_new.RULES: the rules of rules_new.py and gates
 for i, name in (("bracket", "bracket"), ("title", "title"), ("overreg", "overreg"), ("semi", "semi"), ("contractions-missing-apostrophe", "contractions_missing_apostrophe"), ("phrases", "phrases"), ("name-capitals", "name_capitals"), ("split", "split"), ("too", "too"),
-                ("dup", "dup"), ("than", "than"), ("spelling-dialect", "spelling_dialect"), ("gate-cap", "gate_cap"), ("gate-an", "gate_an"), ("gate-repeat", "gate_repeat"),
+                ("dup", "dup"), ("than", "than"), ("spelling-dialect", "spelling_dialect"), ("oxford-comma", "oxford_comma"), ("no-oxford-comma", "no_oxford_comma"), ("gate-cap", "gate_cap"), ("gate-an", "gate_an"), ("gate-repeat", "gate_repeat"),
                 ("gate-comma", "gate_comma")):
     _dict_cell(i, _rules_new, name)
 

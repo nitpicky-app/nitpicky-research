@@ -8,6 +8,7 @@ uv run --no-sync python -m nitpicky_model.export_rules_new_fixture
 import json
 import random
 import re
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 from nitpicky_model import rules_new as r
@@ -15,6 +16,10 @@ from nitpicky_model import rules_new as r
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "shared" / "fixtures" / "rules-new.json"
 CAP = 220  # rows that fire, per function; the same number of quiet ones
+
+
+def switches(rules):
+    r.RULES.update(rules)  # a worker starts with the rules as shipped
 
 
 def read_sets():
@@ -138,20 +143,26 @@ def main():
             befores = ["", "Then it was ", "We say, "] + [f"So {w} " for k in ("prev", "not_prev") for w in c.get(k, [])[:2] if w[0].isalpha()]
             afters = [".", " zebra.", ", ok"] + [f" {w} it." for k in ("next", "not_next", "never") for w in c.get(k, [])[:2]]
             made += [b + (wrong if b else wrong[0].upper() + wrong[1:]) + a for b in befores for a in afters]
-    named = [f"Then it was {n.lower()}." for n in lists["names"].split(", ")] + ["New zealand is far.", "i saw new zealand."]
+    named = [f"Then it was {n.lower()}." for n in lists["names"].split(", ")] + [f"Then it was {n[0].upper()}{n[1:].lower()}." for n in lists["recase"].split(", ")] + ["New zealand is far.", "i saw new zealand."]
     made += [f"{wrong} i saw" for wrong in ("gmail", "alot", "ALOT", "with  out", "with\tout", "with\nout")] + ["see alot.txt, /alot and `alot`", "x = foo();\ny = alot;\nz = bar();"]
     # every pattern's own example, as written, in capitals and with a word before it
     shown = [x for *_, example, fixed in lists["patterns"]["rows"] for x in (example, fixed, example.lower(), example.upper(), "Well, " + example)]
     for _, _, example, fixed in lists["patterns"]["rows"]:
         assert apply_edits(example, r.phrase_edits(example)) == fixed, example
     picked = pick(sentences + cases, lambda s: bool(r.phrase_edits(s)), rng)[:60] + shown + made + named
-    phrases = [{"src": s, "caps": caps, "expected": r.phrase_edits(s, caps)} for s in picked for caps in ((True, False) if s in made[:40] or s in named[:9] else (True,))]
+    both = set(made[:40] + named[:9])
+    asked = [(s, caps) for s in picked for caps in ((True, False) if s in both else (True,))]
+    with ProcessPoolExecutor(initializer=switches, initargs=(dict(r.RULES),)) as pool:
+        phrases = [{"src": s, "caps": caps, "expected": edits} for (s, caps), edits in zip(asked, pool.map(r.phrase_edits, *zip(*asked), chunksize=500))]
     fired = {x["src"][e["start"]:e["end"]].lower() for x in phrases for e in x["expected"]}
     assert all(" ".join(row[0]) in fired for rows_ in r.phrase_table().values() for row in rows_), "a row of the table never fires"
-    from nitpicky_model.test_rules_new import MEND
+    from nitpicky_model.test_rules_new import ARTICLES, ARTICLES_KEEP, HELD, MEND
     mend = [{"src": s, "edit": e, "expected": r.mend(s, [e])[0]["replacement"]} for s, old, new, _ in MEND
             for e in [{"start": s.index(old), "end": s.index(old) + len(old), "replacement": new}]]
-    out = {"mend": mend, "negative": negative, "phrases": phrases, "text": text, "pre": pre, "too": too, "gate": gate, "respelled": respelled, "sentence": sentence, "an": an, "dup": dup, "than": than}
+    held = [{"src": s, "edit": e, "expected": r.held(s, e)} for s, old, new, _ in HELD
+            for e in [{"start": s.index(old), "end": s.index(old) + len(old), "replacement": new}]]
+    articles = [{"src": s, "expected": r.apply_text(s, s)} for s in [*ARTICLES, *ARTICLES_KEEP]]
+    out = {"articles": articles, "mend": mend, "held": held, "negative": negative, "phrases": phrases, "text": text, "pre": pre, "too": too, "gate": gate, "respelled": respelled, "sentence": sentence, "an": an, "dup": dup, "than": than}
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
     print({k: len(v) for k, v in out.items()}, f"-> {OUT} ({OUT.stat().st_size // 1024} KiB)")

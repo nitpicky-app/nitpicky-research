@@ -29,7 +29,7 @@ from pathlib import Path
 from nitpicky_model import provenance, rules, rules_new
 
 TAG = "rules-examples.se2"
-STOP = re.compile(r"[.!?][\"')\]]*\s+$")
+STOP = re.compile(r"[.!?]\s+$")
 
 
 class Session:
@@ -86,7 +86,7 @@ class Session:
             trace = provenance.Trace(s)
             merged = em.merge(s, p["main"][k] if fed is None else fed, p["easy"][k], True, True, quote_guard=True, sound=p["sound"][k], possessive=self.poss[k], doc=doc,
                               spell_guard=True, after_stop=after, trace=trace)
-            flagged = em.case_rules(with_flags(merged, em.runons().flags), bool(doc[1]), after)
+            flagged = em.case_rules(with_flags(merged, em.runons().flags), bool(doc[1]), after, em.tidy_caps(text))
             fixes = suggestions(s, merged, trace.owners())
             same = lambda a, b: (a["start"], a["end"], a["replacement"]) == (b["start"], b["end"], b["replacement"])
             flags = [{**e, "rule": "long-sentences"} for e in suggestions(s, flagged)

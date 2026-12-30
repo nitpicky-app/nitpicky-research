@@ -23,8 +23,8 @@ def adopted():
     assert fixed("I dotn know if he's fine.") == "I don't know if he's fine."
     # The main tagger's "n't" on "dotn" no longer blocks the dictionary's "don't" (flag 10, "nonword")...
     assert merged("I dotn know if he's fine.", base="I n't know if he's fine.") == "I don't know if he's fine."
-    # ...but a real word from the model keeps its span.
-    assert merged("I like his maner of speaking.", base="I like his way of speaking.") == "I like his way of speaking."
+    # ...and a word close to the typed one wins over the model's different word.
+    assert merged("I like his maner of speaking.", base="I like his way of speaking.") == "I like his manner of speaking."
     # Rare real words and names stay (doth: not in SCOWL, but common on the web).
     for s in ("She let out a wail when she heard the news.", "Work on the new bridge is moving apace.",
               "The lady doth protest too much, methinks.", "We met Sachin and Alessandro at the station.",
@@ -135,7 +135,7 @@ def g7():
     had = spell.SP & parts
     spell.SP.difference_update(parts)
     cases = [("She was hired by the personel office.", None, "She was hired by the personnel office."),
-             ("My belife in him was shaken.", "My believed in him was shaken.", "My belief in him was shaken."),
+             ("I lost belife in him.", "I lost believed in him.", "I lost belief in him."),
              ("She teached me how to swim.", None, "She teached me how to swim.")]  # left to the table of rule "overreg", which runs last
     said = lambda s, base: merged(s, base=base) if base else fixed(s)
     try:

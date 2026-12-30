@@ -81,7 +81,9 @@ class Trace:
     def owners(self):
         # a word that goes leaves a space, which may be on the mark's other side
         at = lambda c, d, near: next((m[2] for m in self.marks if m[0] <= d + near and c <= m[1] + near), None)
-        return [(a, b, at(c, d, 0) or at(c, d, int(c == d)) or DEFAULT) for a, b, c, d in diff_groups(self.src, self.text)]
+        # a word the table took away beside another fix ("reevrt back" -> "revert back" -> "revert"): one change, the table's
+        gone = lambda c, d: "phrases" if any(m[2] == "phrases" and m[0] == m[1] and c <= m[0] <= d + 1 for m in self.marks) else None
+        return [(a, b, gone(c, d) or at(c, d, 0) or at(c, d, int(c == d)) or DEFAULT) for a, b, c, d in diff_groups(self.src, self.text)]
 
 
     def rules(self):

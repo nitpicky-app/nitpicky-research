@@ -77,6 +77,7 @@ def main():
     assert [e["replacement"] for e in suggestions("She don't like the new office.", "She doesn't like the new office.")] == ["doesn't"]
     assert suggestions("He don't know the answer.", "He didn't know the answer.") == []  # a tense change is no agreement fix
     assert [e["replacement"] for e in suggestions("A pet friendly hotel.", "A pet-friendly hotel.")] == ["pet-friendly"]  # not a word swap
+    assert [e["replacement"] for e in suggestions("The diningroom is big.", "The dining room is big.", [(4, 14, "spelling")])] == ["dining room"]
     assert suggestions("I like the blue car.", "I like the red car.") == []
     # Fixes stay; rewording the writer doesn't.
     for src, hyp in (("Yet she was jollier than ever.", "Yet she was happier than ever."), ("It was on the theatres.", "It was on the stage."),

@@ -25,7 +25,7 @@ TEST_SHA = "3980fd88e41326e12f190517623678639c327108b80e54b56895f469aa38a78c"
 LOG = Path("runs/everyday-flags.jsonl")
 STYLE_SETS = ("bea19-dev", "conll14", "voice", "casual")
 norm = lambda s: " ".join(s.split())
-STOP = re.compile(r"[.!?][\"')\]]*\s+$")  # the text before a sentence ends with a stop
+STOP = re.compile(r"[.!?]\s+$")  # the text before a sentence ends with a stop
 
 
 LABELS = Path("runs/everyday-labels.json")  # spell.LABEL_CACHE for every half's sentences, so tuning runs skip the model pass
@@ -95,7 +95,7 @@ def outputs(prep):
         for start, s in cut:
             merged = em.merge(s, prep["main"][k], prep["easy"][k], True, True, quote_guard=True, sound=prep["sound"][k],
                               possessive=poss[k], doc=doc, spell_guard=True, after_stop=bool(STOP.search(text[:start])))
-            flagged = em.case_rules(with_flags(merged, em.runons().flags), bool(doc[1]), bool(STOP.search(text[:start])))
+            flagged = em.case_rules(with_flags(merged, em.runons().flags), bool(doc[1]), bool(STOP.search(text[:start])), em.tidy_caps(text))
             fixes = suggestions(s, merged)
             same = lambda a, b: (a["start"], a["end"], a["replacement"]) == (b["start"], b["end"], b["replacement"])
             flags = [e for e in suggestions(s, flagged) if not any(same(e, f) or e["start"] < f["end"] and f["start"] < e["end"] for f in fixes)]

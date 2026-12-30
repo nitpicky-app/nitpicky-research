@@ -261,7 +261,7 @@ def keeps_meaning(src, start, old, new):
                         or lost > 0 and not b and all(w in before[-3:] for w in a if negations(w)))
 
 
-TABLE_RULES = ("phrases", "name-capitals", "contractions-missing-apostrophe", "overreg")  # rules_new's closed tables of fixes: no word of them is the model's own idea
+TABLE_RULES = ("phrases", "name-capitals", "contractions-missing-apostrophe", "overreg", "dup")  # rules_new's closed tables of fixes: no word of them is the model's own idea
 
 
 RESPELLS = ("spelling", "dialect", "overreg", "phrases")  # layers that only respell a word: no tense ("rendere" -> "rendered", "teached" -> "taught")
@@ -279,6 +279,7 @@ def suggestions(src, hyp, owners=None):
     """Span edits that pass the voice filters. An edit that changes too much is dropped entirely.
     Each carries "rule", the rules.json id of the layer that made it: owners is provenance.Trace.owners() of the steps from src to hyp
     (hyp as the trace ended it); without it every edit is the grammar model's."""
+    from nitpicky_model import rules_new
     hyp = hyp.strip()
     # Counted as keep_spacing sees it: a run of whitespace is one space, so a tab-separated row's tabs aren't changes.
     s, h = re.sub(r"\s+", " ", src), re.sub(r"\s+", " ", hyp)
@@ -289,11 +290,13 @@ def suggestions(src, hyp, owners=None):
     on = rules.ON  # rule toggles: each voice filter can be switched off alone
     # "crutial" -> "crucial", "faciliate" -> "facilitate": the writer's own word, spelled right
     respelled_tell = lambda old, tell: any(SequenceMatcher(None, w.lower(), tell).ratio() >= RESPELLED_TELL for w in _WORD.findall(old))
+    # the spelling layer's "diningroom" -> "dining room" swaps nothing
+    run_apart = lambda old, new, rule: rule in ("spelling", "spell-first") and new.replace(" ", "").lower() == old.lower()
     keep = lambda old, new, rule: not (on["ai-words"] and any(not respelled_tell(old, t) for t in added_tells(old, new))) and (
-        rule in TABLE_RULES or respelled(old, new) or not (on["formal-tone"] and formalizes(old, new)) and not (on["word-swaps"] and swaps_words(old, new)))
+        rule in TABLE_RULES or respelled(old, new) or not (on["formal-tone"] and formalizes(old, new)) and not (on["word-swaps"] and swaps_words(old, new) and not run_apart(old, new, rule)))
     # the meaning guard holds every edit, whatever the switches (a meaning change is never the writer's style)
     ruled = lambda e: {**e, "rule": provenance.rule_of(owners, e["start"], e["end"])}
-    passes = lambda e: ((not too_much or e["rule"] == "phrases") and keep(src[e["start"]:e["end"]], e["replacement"], e["rule"])
+    passes = lambda e: ((not too_much or e["rule"] == "phrases") and not rules_new.held(src, e) and keep(src[e["start"]:e["end"]], e["replacement"], e["rule"])
                         and (e["rule"] == "phrases" or keeps_meaning(src, e["start"], src[e["start"]:e["end"]], e["replacement"]))  # the table's "duznt" is "doesn't"
                         and (e["rule"] in RESPELLS or not moves_tense(src, e["start"], e["end"], e["replacement"], timed=True)))
     edits = []

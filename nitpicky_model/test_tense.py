@@ -54,6 +54,8 @@ KEEPS = [
     ("an increase [of] sales", "in"),
     ("[internet]", "the Internet"),
     ("which [that] is", ""),
+    ("We should [hvae] brought a map", "have"),
+    ("He should [havee] told me", "have"),
 ]
 
 
@@ -70,3 +72,5 @@ def test_form_and_agreement_fixes_are_not(marked, new):
 def test_a_named_time_can_excuse_it():
     assert not moves_tense(*edit("I [go] there yesterday", "went"), timed=True)
     assert moves_tense(*edit("I [go] there every year", "went"), timed=True)
+    assert not moves_tense(*edit("She got up and [look] around", "looked"), timed=True)
+    assert moves_tense(*edit("I received the wrong size and [want] to exchange it", "wanted"), timed=True)

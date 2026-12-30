@@ -374,6 +374,37 @@
    "hyp": "I could have asked her earlier.",
    "want": "I asked her earlier.",
    "why": "the writer never wrote could"
+  },
+  {
+   "src": "I received the wrong size and want to exchange it.",
+   "hyp": "I received the wrong size and wanted to exchange it.",
+   "want": "I received the wrong size and want to exchange it.",
+   "why": "the wish still holds"
+  },
+  {
+   "src": "She got up and look around.",
+   "hyp": "She got up and looked around.",
+   "want": "She got up and looked around.",
+   "why": "a verb joined to a past one"
+  },
+  {
+   "src": "The diningroom is big.",
+   "hyp": "The dining room is big.",
+   "owners": [
+    [
+     4,
+     14,
+     "spelling"
+    ]
+   ],
+   "want": "The dining room is big.",
+   "why": "two words run together, none swapped"
+  },
+  {
+   "src": "The dining is big.",
+   "hyp": "The dining room is big.",
+   "want": "The dining is big.",
+   "why": "a word of its own"
   }
  ]
 }

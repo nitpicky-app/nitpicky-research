@@ -67,6 +67,9 @@ CWEB = DATA / "runs/llm-probe-gemma4-12b.cweb-tune.input.txt"
 CASUAL = DATA / "runs/llm-probe-gemma4-12b.casual.input.txt"
 EASY = Path("eval_sets/easy_mistakes.jsonl")
 EDGES = ["Café 😀 naïve its fine.\r\nNext line, their going home.", "We met at the station , then we left .", "I finished the draft.Can you check it,please?",
+         "So,they sold cats,dogs,birds and fish.",
+         "It was a five days trip.",
+         "i dont think thats a good idea tbh",
          "He said “its fine” and left.", 'She said "your late" twice. he laughed.', "dont worry, im sure youre right and thats that.",
          "IM fine but @im and x/im are handles.", "I could of done it and I seen it yesterday.", "Its a long way.. but ok",
          "its a long way to go and their going to be late so we should leave now because the traffic gets really bad after five and nobody "

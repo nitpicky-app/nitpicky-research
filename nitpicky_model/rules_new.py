@@ -22,7 +22,7 @@ Dup       a doubled closed-class word is dropped ("the the" -> "the"; the list o
   than      "that" -> "than" after a comparative when a number, a name or "before / ever / usual ..." that ends its clause follows ("faster that Grammarly")
 Gates on existing edits (cheap checks before acting; easy_merge.merge and easy_merge.cap_starts call them):
   gate_cap     (a) CAP1 adds a capital only to something that reads as a sentence, not a short label or list item
-  gate_an      (b) an a <-> an edit is dropped when the next word's pronunciation is ambiguous ("a historic", acronyms, numbers)
+  gate_an      (b) an a <-> an edit is dropped when the next word is said both ways ("a historic") or its sound asks for the other one
   gate_repeat  (c) an edit that drops a repeated word is dropped unless the word is closed-class ("the the", "to to"; never "that that", "had had")
   gate_comma   (d) a comma added after a sentence-initial discourse marker needs a next word that is not an adjective, adverb, preposition,
                conjunction or verb
@@ -47,11 +47,13 @@ from nitpicky_model import provenance, spell
 RULES = {"bracket": True, "title": True, "overreg": True, "gate_cap": True, "gate_an": True, "gate_repeat": True, "gate_comma": True,
          "semi": True, "split": True, "too": True,
          "dup": True, "than": True,  
-         "phrases": True, "name_capitals": False,  # The table phrases.json; the names missed a frozen bar, so they are opt-in
+         "phrases": True, "name_capitals": True,  # The table phrases.json
          "contractions_missing_apostrophe": True}  # "im" -> "I'm", "dont" -> "don't" ... (rule id "contractions-missing-apostrophe")
 # The spelling-dialect fix (dialect.py) is on by default (it did not pass its pass rule, see
 # shared-ux-task-2.md). A writer can turn it off in Customize rules ("spelling-dialect"); it is the last text step.
 RULES["spelling_dialect"] = True
+# The comma before the last "and" of a list (oxford.py): the writer picks always, never, or neither (as shipped)
+RULES["oxford_comma"] = RULES["no_oxford_comma"] = False
 
 
 def for_scoring():
@@ -80,6 +82,14 @@ def apply_text(src, out, dialect="us", trace=None):
         if RULES[name]:
             out = f(out)
             trace.step(out, name)
+    if RULES["gate_an"] and len(CODE_TOKEN.findall(out)) < 2:
+        out = articles(out)
+        trace.step(out, "gate-an")
+    for name, always in (("oxford_comma", True), ("no_oxford_comma", False)):
+        if RULES[name] and len(CODE_TOKEN.findall(out)) < 2:
+            from nitpicky_model import oxford
+            out = oxford.fix(out, always)
+            trace.step(out, name.replace("_", "-"))
     if RULES["spelling_dialect"]:
         from nitpicky_model import dialect as d
         out = d.fix(out, dialect)
@@ -115,7 +125,7 @@ def bracket_space(text):
             continue
         s, e = m.start(), m.end()
         glued = GLUED.search(masked[:s])
-        if inner[0] in QUOTES or glued and (re.search(r"[._]", glued[0]) or glued[0].lower() in CODE_WORDS):  # pasted code: print("a b"), obj.f(a b)
+        if inner[0] in QUOTES or glued and (re.search(r"[._]|[a-z][A-Z]", glued[0]) or glued[0].lower() in CODE_WORDS):  # pasted code: print("a b"), obj.f(a b)
             continue
         before = re.search(r"\S+$", masked[:s])
         if before and HEAD_WORD.fullmatch(before[0]):
@@ -325,27 +335,88 @@ def reads_as_sentence(line):
 # ---------------------------------------------------------------------------------------------- gate (b): a / an by sound
 H_EITHER = ("histor", "hotel", "herb", "homage", "habitual", "heroic", "hysteri", "hereditary")  # pronounced or not
 H_SILENT = ("hour", "honest", "honor", "honour", "heir")
-YOO = ("uni", "unan", "use", "usu", "uti", "ute", "uk", "ubiq", "ura", "uri", "uro", "usi", "uta", "eu", "ew", "one", "once")  # a "y" or "w" sound
-NOT_YOO = ("unin", "unim", "unid")
+YOO = ("uni", "unanim", "use", "usa", "usu", "uti", "ute", "uk", "ubiq", "ura", "uri", "uro", "usi", "uta", "eu", "ew", "one", "once", "uto", "ouij", "oaxa", "usb", "usc", "usd", "usp", "uss", "utc", "ufo", "uhf", "ucl", "url", "uv")  # a "y" or "w" sound
+NOT_YOO = ("unin", "unim", "unid", "uniro", "onero", "euler", "ewok")
+SPELLED = ("SUV", "HIV", "LED", "SOS", "SEO", "NYC", "MIT", "HOA", "FAA")  # said letter by letter, though they could be words
+ONSETS = ("FL", "FR", "RH", "SC", "SH", "SK", "SL", "SM", "SN", "SP", "SQ", "SR", "ST", "SW")
+
+
+def number_a_an(digits):
+    """an 8, an 11, an 18 and an 18,000 ("18" is cut at the comma); 1100 and 1800 are said both ways."""
+    if digits[0] == "8" or len(digits) != 4 and len(digits) % 3 == 2 and digits[:2] in ("11", "18"):
+        return "an"
+    return None if len(digits) == 4 and digits[:2] in ("11", "18") else "a"
+
+
+def acronym_a_an(t):
+    """By the name of the first letter ("an FBI agent", "a US company"); None when the letters could be read as a word ("SAT", "NATO")."""
+    if t[0] in "AEIO":
+        return None if len(t) > 2 and t.lower().startswith(YOO) else "an"
+    if t[0] == "U":
+        return "a" if len(t) < 6 else None
+    if t[0] not in "FHLMNRSX":
+        return "a"
+    spelled = len(t) == 1 or t in SPELLED or t != "SQL" and not re.search("[AEIOUY]", t) or t[1] not in "AEIOUY" and not t.startswith(ONSETS)
+    return "an" if spelled else None
 
 
 def a_an(word):
-    """"a" or "an" by the first sound of `word` (cut at the first non-alphanumeric character), or None when it is ambiguous: an acronym
-    (all capitals), a number, a single letter, or a word like "historic" / "herb" that people say both ways."""
+    """"a" or "an" by the first sound of `word` (cut at the first non-alphanumeric character), or None when people say it both ways: "historic",
+    "herb", 1800, or letters that may be read as a word ("SAT")."""
     m = re.match(r"[A-Za-z0-9]+", word)
     if not m:
         return None
     tok = m[0]
-    if tok[0].isdigit() or len(tok) == 1 or tok.isupper():
-        return None
+    if tok[0].isdigit():
+        return number_a_an(re.match("[0-9]+", tok)[0])
+    if len(tok) == 1 or tok.isupper() or tok[:2].isupper():  # "MRI", "MRIs", "MSc"
+        return acronym_a_an(re.match("[A-Z0-9]+", tok.upper() if len(tok) == 1 else tok)[0])
+    if tok[0].islower() and re.match("[A-Z0-9]", tok[1]):  # "iPhone", "mRNA", "f1"
+        return acronym_a_an(tok[0].upper())
     w = tok.lower()
-    if w.startswith(H_EITHER):
+    if w[0] == "x" and w[1] not in "aeiouy":  # "xbox"
+        return "an"
+    if w.startswith(H_EITHER) or not re.match("[a-z]*[aeiouy]", w):  # "nth", "mr", "ssDNA"
         return None
     if w.startswith(H_SILENT):
         return "an"
     if w.startswith(YOO) and not w.startswith(NOT_YOO):
         return "a"
     return "an" if w[0] in "aeiou" else "a"
+
+
+ARTICLE = re.compile(r"(?<![\w'’@#/.*(\[$<&+=–—-])([Aa]n?) [\"“'‘]?([A-Za-z0-9]+)(?=(.?))")
+ROMAN = re.compile(r"(?i)[ivx]+[0-9]*$")
+
+
+@lru_cache(maxsize=None)
+def article_words():
+    return {k: frozenset(v.split()) for k, v in phrases_json()["a-an"].items()}
+
+
+def articles(text):
+    """"a hour" -> "an hour", "an unique" -> "a unique" in the final text, where the sound is sure. Silent where the "a" may be a letter or a slip for "and"
+    ("a and b", "option a", "cats an dogs"), before a word the dictionary lacks, and in a line of another language."""
+    out, last, masked = "", 0, MASK.sub(lambda m: "\0" * len(m[0]), text)
+    lists = article_words()
+    for m in ARTICLE.finditer(masked):
+        art, tok, nxt = m[1], m[2], m[3]
+        low, before = tok.lower(), masked[:m.start()].rstrip(" ")
+        want = a_an(tok)
+        if want in (None, art.lower()) or ROMAN.match(tok) or low in lists["either"]:
+            continue
+        if nxt != "-" and (len(tok) == 1 or low in lists["before"]):
+            continue
+        prev = re.search(r"[A-Za-z]+$", before)
+        if prev and prev[0].lower() in lists["after"] | (lists["slip"] if art == "an" else set()) or art[0] == "A" and (before and before[-1] not in ".!?:\n\"“" or tok[0].isupper() and not tok[-1].isupper()):
+            continue
+        if tok.isalpha() and tok[1:].islower() and (not spell.known(tok) or low.endswith("s") and len(tok) > 3 and spell.known(low[:-1])):  # a name nobody knows; "an dogs"
+            continue
+        line = text[text.rfind("\n", 0, m.start()) + 1:].split("\n")[0]
+        if spell.foreign(line, None, APOS_FOREIGN_SHARE):
+            continue
+        out, last = out + text[last:m.start()] + art[0] + want[1:], m.end(1)
+    return out + text[last:]
 
 
 # ---------------------------------------------------------------------------------------------- gate (c): repeated words
@@ -415,7 +486,7 @@ def edit_gated(src, e):
     old = src[s:t]
     if RULES["gate_an"] and old.strip().lower() in ("a", "an") and new.strip().lower() in ("a", "an") and old.strip().lower() != new.strip().lower():
         nxt = re.match(r"\s*([A-Za-z0-9][^\s]*)", src[t:])
-        if nxt and a_an(nxt[1]) is None:
+        if nxt and a_an(nxt[1]) != new.strip().lower():
             return True
     if RULES["gate_repeat"] and len(WORDS.findall(new)) < len(WORDS.findall(old)):
         dup = repeated_dup(src, s, t)
@@ -559,6 +630,8 @@ def phrase_table():
             table.setdefault(wrong.split()[0], []).append((wrong.split(), right, {k: set(v.split()) for k, v in cond.items()}, rule))
     for name in lists["names"].split(", "):
         table.setdefault(name.lower().split()[0], []).append((name.lower().split(), name, {}, "phrases"))
+    for name in lists["recase"].split(", "):
+        table.setdefault(name.lower(), []).append(([name.lower()], name, {}, "recase"))
     for rows in table.values():
         rows.sort(key=lambda r: -len(r[0]))  # "visual studio code" before "visual studio"
     return table
@@ -576,11 +649,11 @@ def phrase_edits(src, caps=True, others=()):
     for i, (w, s, _) in enumerate(words):
         for wrong, right, cond, rule in phrase_table().get(w, ()) if s >= end else ():
             got = words[i:i + len(wrong)]
-            if not RULES["name_capitals" if rule == "name-capitals" else "phrases"] or not capitals and right.lower() == " ".join(wrong) or [g[0] for g in got] != wrong or any(
+            if not RULES["name_capitals" if rule == "name-capitals" else "phrases"] or rule != "recase" and not capitals and right.lower() == " ".join(wrong) or [g[0] for g in got] != wrong or any(
                     masked[a[2]:b[1]].strip(" \t") for a, b in zip(got, got[1:])):
                 continue
             e, after = got[-1][2], words[i + len(wrong)] if i + len(wrong) < len(words) else None
-            if rule == "name-capitals" and not masked[s:e].islower() or rule == "phrases" and e - s > 1 and masked[s:e].isupper():
+            if rule == "name-capitals" and not masked[s:e].islower() or rule != "name-capitals" and e - s > 1 and masked[s:e].isupper() or rule == "recase" and (masked[s:e].islower() or right.isupper() and not masked[s + 1:e].islower()):
                 continue
             gap = masked[words[i - 1][2] if i else 0:s].strip()
             prev = gap[-1] if gap else words[i - 1][0] if i else "^"
@@ -589,9 +662,15 @@ def phrase_edits(src, caps=True, others=()):
             if ("next" in cond and nxt not in cond["next"] or "prev" in cond and prev not in cond["prev"] or nxt in cond.get("not_next", ())
                     or prev in cond.get("not_prev", ()) or any(x[0] in cond.get("never", ()) for x in words)):
                 continue
-            if rule == "phrases" and len(wrong) == 1 and src[s].isupper() and right[0].islower() and i and not masked[words[i - 1][2]:s].strip():
-                continue  # a capital after another word: a name ("a Trane furnace")
-            if src[s].isupper() or any(o["start"] == s and o["replacement"][:1].isupper() for o in others):
+            if rule == "phrases" and len(wrong) == 1 and right[0].islower() and (src[s].isupper() and i and not masked[words[i - 1][2]:s].strip() or re.search("[a-z][A-Z]", src[s:e])):
+                continue  # a capital after another word or inside it: a name ("a Trane furnace", "inFront")
+            if len(wrong) == 2 and right == "".join(wrong) and src[got[1][1]].isupper():
+                continue  # "Watch Dogs", "Mail Boxes Etc": a name, not a word in two pieces
+            if rule == "recase":  # "Iphone", "Pdf": one capital is there, but not where the name has it
+                rule = "phrases"
+            elif re.match("[a-z]+[A-Z]", right):
+                pass  # "iPhone" and "macOS" stay so at the start of a sentence
+            elif src[s].isupper() or any(o["start"] == s and o["replacement"][:1].isupper() for o in others):
                 right = right[0].upper() + right[1:]
             elif not caps and right[0] == "I" and wrong[0][0] == "i":  # in all-lowercase text the writer's "i" stays
                 right = "i" + right[1:]
@@ -599,28 +678,81 @@ def phrase_edits(src, caps=True, others=()):
                 right = right.replace("'", "’")
             if right == src[s:e]:
                 continue  # "on Hugging Face" has its capitals
+            if right.lower() == src[s:e].lower() and any(o["start"] <= s and e <= o["end"] and o["end"] - o["start"] > e - s and right in o["replacement"] for o in others):
+                continue  # "contributor of netflix" -> "to Netflix": that edit has the capitals too
             out.append({"start": s, "end": e, "replacement": right, "rule": rule})
             end = e
             break
     return sorted(out + [e for e in pattern_edits(src, masked) if not any(e["start"] < o["end"] and o["start"] < e["end"] for o in out)], key=lambda e: e["start"]) if RULES["phrases"] else out
 
 
-# phrases.json's "patterns": {"words": {NAME: "a|b"}, "rows": [[pattern, replacement, example, the example fixed]]}. "~" is the edge of a word (letters,
+# phrases.json's "patterns": {"words": {NAME: "a|b"}, "keep": [pattern], "rows": [[pattern, replacement, example, the example fixed]]}. "~" is the edge of a word (letters,
 # digits, "'" and "-"), {NAME} one of the lists, $1 a group; case doesn't matter. Twins: patternEdits (rules-new.js), pattern_edits (rules_new.rs).
 EDGE = r"(?:(?<![\w'-])(?=[\w'-])|(?<=[\w'-])(?![\w'-]))"
+
+
+def key_words(pattern):
+    """Words of which one stands in every sentence the pattern fits (one of its plain words, or a group of them), the rarest-looking choice; None when it has no such part."""
+    best, i, edge = None, 0, False
+    cost = lambda ws: sum({1: 40, 2: 40, 3: 12, 4: 4}.get(len(w), 1) for w in ws)
+    ends = lambda k: re.match(r"~| (?![?*{])|\(\?= \*\[\.", pattern[k:])  # a word is whole here
+    while i < len(pattern):
+        look, group, word = (re.compile(p).match(pattern, i) for p in (r"\(\?<?[=!]", r"\((?:\?:)?", r"[A-Za-z0-9'-]+"))
+        ws = None
+        if group:
+            depth, j = 0, i
+            while depth or j == i:
+                skip = re.compile(r"\[[^\]]*\]").match(pattern, j)
+                depth += {"(": 1, ")": -1}.get(pattern[j], 0)
+                j = skip.end() if skip else j + 1
+            if look:
+                edge, i = edge or pattern[i:j] == "(?<=^)", j
+                continue
+            ws = pattern[group.end():j - 1].split("|")
+            ws = ws if all(re.fullmatch(r"[A-Za-z0-9'-]+(?: [A-Za-z0-9' -]+)?", w) for w in ws) else None
+        elif word:
+            ws, j = [word[0]], word.end()
+        elif pattern[i] == "|":
+            return None
+        elif pattern[i] == "[":
+            edge, i = False, pattern.index("]", i) + 1
+            continue
+        else:
+            edge, i = pattern[i] in "~^" or bool(re.match(" (?![?*{])", pattern[i:])), i + 1
+            continue
+        if ws and edge and ends(j):
+            ws = [w.split(" ")[0].lower() for w in ws]
+            best = ws if best is None or cost(ws) < cost(best) else best
+        edge, i = False, j
+    return best
+
+
+@lru_cache(None)
+def pattern_keys():
+    """{word: [the rows that need it]}, and the rows without such a word."""
+    by, always, table = {}, [], phrases_json()["patterns"]
+    for i, (pattern, *_) in enumerate(table["rows"]):
+        ws = key_words(re.sub(r"\{([A-Z]+)\}", lambda m: table["words"][m[1]], pattern))
+        for w in dict.fromkeys(ws or ()):
+            by.setdefault(w, []).append(i)
+        if ws is None:
+            always.append(i)
+    return by, always
 
 
 @lru_cache(None)
 def patterns():
     table = phrases_json()["patterns"]
     full = lambda p: re.sub(r"\{([A-Z]+)\}", lambda m: table["words"][m[1]], p).replace("~", EDGE)
-    return [(re.compile(full(p), re.I), right) for p, right, *_ in table["rows"]]
+    return [(re.compile(full(p), re.I), right) for p, right, *_ in table["rows"]], [re.compile(full(p), re.I) for p in table["keep"]], re.compile(full(table["be"]), re.I), re.compile(full(table["be-before"]), re.I)
 
 
 def pattern_edits(src, masked):
     """The table's patterns over the sentence src: each edit without the words it leaves as they are. The first pattern that fits a place has it."""
     out, text = [], masked.replace("’", "'")
-    for pattern, right in patterns():
+    by, always = pattern_keys()
+    for i in sorted({*always, *(i for w in set(re.findall(r"[\w'-]+", text.lower())) for i in by.get(w, ()))}):
+        pattern, right = patterns()[0][i]
         for m in pattern.finditer(text):
             old = src[m.start():m.end()]
             if "\0" in m[0] or len(old) > 1 and old.isupper():
@@ -643,13 +775,47 @@ def pattern_edits(src, masked):
     return out
 
 
+MARK_JOINED = re.compile(r"(?:^|\S)[.!?]\w")
+BE_WORD = re.compile(r"(?:\b(?:is|are|was|were|am|be|been)\b|'(?:s|re|m)\b)", re.I)
+
+
+def held(src, e):
+    """No edit changes what a "keep" pattern finds (its group 1, if it has one): "iff", "effect change". Nor does one join a word to a mark that
+    opens the next one: "in .NET" -> "in.NET". Nor does one leave a sentence without its "is": "My feet are cold" -> "My feet cold", nor
+    takes the capital from its first word."""
+    text, (s, t) = src.replace("’", "'"), (e["start"], e["end"])
+    if any(s < m.end(m.re.groups) and m.start(m.re.groups) < t for p in patterns()[1] for m in p.finditer(text)):
+        return True
+    if s == 0 and src[:1].isupper() and e["replacement"] == src[:t].lower() and t > 1:
+        return True
+    _, _, be, be_before = patterns()
+    if len(e["replacement"].split()) < len(src[s:t].split()) and not BE_WORD.search(e["replacement"].replace("’", "'")) and any(s <= m.start(1) and m.end(1) <= t <= m.end(1) + 1 and not be_before.search(text[:m.start(1)]) for m in be.finditer(text)):
+        return True
+    after, before = src[t:t + 2], src[s - 1:s] if s else " "
+    return bool(re.search(r"\s[.!?]\w", src[s:t] + after) and MARK_JOINED.search(before + e["replacement"] + after))
+
+
+NEXT_BE = re.compile(r"\s*(?:always|often|never|usually|sometimes|rarely|still|also|really|just|already|both|all) (?:is|are|was|were)\b", re.I)
+
+
 def echoes(src, e, fixes):
-    """A model's edit beside a table fix that only adds the fix's own words: "receipt incase" -> "receipt in" + "in case"."""
+    """A model's edit beside a table fix that only adds the fix's own words ("receipt incase" -> "receipt in" + "in case") or only takes the "has" or
+    "is" before it away ("has broke" -> "" + "broken", "is always complain" -> "always" + "complaining"). Nor may it only add an "is" when the next one is
+    a word away ("She is always is late"), "a" before the fix's plural ("a high standards"), or "it" before the thing the fix moves there ("like it this song")."""
     words = lambda s: re.findall(r"[a-z']+", s.lower())
     new = words(e["replacement"])
     for w in words(src[e["start"]:e["end"]]):
         if w in new:
             new.remove(w)
+    if not e["replacement"].strip() and src[e["start"]:e["end"]].strip().lower() in ("has", "have", "had", "am", "is", "are", "was", "were") and any(
+            e["end"] <= f["start"] and len(src[e["end"]:f["start"]].split()) <= 1 for f in fixes):
+        return True
+    if len(new) == 1 and len(words(e["replacement"])) == len(words(src[e["start"]:e["end"]])) + 1:
+        if new[0] in ("is", "are", "was", "were") and NEXT_BE.match(src[e["end"]:]):
+            return True
+        near = [f for f in fixes if 0 <= f["start"] - e["end"] and len(src[e["end"]:f["start"]].split()) <= 1]
+        if new[0] in ("a", "an") and any(f["replacement"].endswith("s") for f in near) or new[0] == "it" and any(f["start"] - e["end"] <= 1 for f in near):
+            return True
     return bool(new) and any((0 <= f["start"] - e["end"] <= 1 or 0 <= e["start"] - f["end"] <= 1) and set(new) <= set(words(f["replacement"])) for f in fixes)
 
 
@@ -898,18 +1064,32 @@ def too_fix(out):
 DUP = re.compile(r"(?<![\w'’@#/.-])(\w+)((?: \1)+)(?![\w'’@/-])", re.I)
 DUP_SKIP = {"her", "my", "in", "on", "off", "up", "out", "over", "by"}  # "give her her book", "my my!"; particles after a verb: "turn it on on Monday", "logged in in Chrome"
 # (not dropped from CLOSED_CLASS: gate (c) still lets the model remove a repeated "on")
-DUP_ALSO = {"how", "why", "where", "which", "whose", "whom"}  # never doubled on purpose ("see how how many"); not "when" ("say when when ready") or "who" ("Doctor Who who")
+DUP_ALSO = set("""how why where which whose whom been are have be would not what was were has can could should will might must does other who if being just because before any get both after through given most since whether without behind while every also during it's each until around against one some them between like make said knows thing people under against another barely hardly nearly almost already maybe perhaps even usually sometimes finally suddenly eventually recently actually probably definitely""".split())  # never doubled on purpose ("see how how many"); not "when" ("say when when ready")
+# Before one of these (up to five words back) a doubled "in" or "on" may be right: "turn it on on Monday"
+PARTICLE_VERBS = set("""log logs logged logging sign signs signed signing turn turns turned turning switch switches switched switching hand hands handed handing come comes came coming go goes went going look looks looked looking take takes took taken taking stand stands stood standing check checks checked checking fill fills filled filling bring brings brought bringing move moves moved moving get gets got getting gotten let lets letting break breaks broke broken breaking give gives gave given giving call calls called calling stop stops stopped stopping drop drops dropped dropping put puts putting keep keeps kept keeping stay stays stayed staying hold holds held holding hang hangs hung hanging pull pulls pulled pulling plug plugs plugged plugging tune tunes tuned kick kicks kicked kicking set sets setting fit fits fitted sleep sleeps slept sleeping live lives lived living join joins joined joining cash type types typed typing step steps stepped stepping walk walks walked walking run runs ran running drive drives drove driving fly flies flew flying settle settles settled settling zoom zooms zoomed zooming tap taps tapped tapping dive dives dived diving press pressed push pushed lock locks locked locking pass passes passed passing carry carries carried start started creep creeps lay lays laid load loads loaded try tries tried trying build built sit sits sat sitting bed breakfast""".split())
+
+
+ASKED = set("what whatever how who whoever where why when all which".split())  # "what it is is clear"
+
+
+def dup_word(w, before, rest):
+    """Whether the doubled word w is a slip; before: the text up to it, rest: its copies."""
+    if w in ("in", "on"):
+        return rest.islower() and not PARTICLE_VERBS & set(re.findall(r"[a-z']+", before.lower())[-5:])
+    if w == "is":  # not "What he needs is is", "the way it is is fine", "Is is a word?"
+        near = re.findall(r"[a-z']+", re.split(r"[.!?]", before.lower())[-1])
+        return rest.islower() and bool(near) and near[-1] not in ("it", "this", "that", "he", "she", "there") and not ASKED & set(near)
+    return (w in CLOSED_CLASS or w in DUP_ALSO) and w not in DUP_SKIP and (w == "i" or not any(t[0].isupper() for t in rest.split()))
 
 
 def dup_fix(out):
     """The switch dup: a doubled closed-class word is dropped ("the the" -> "the"), same CLOSED_CLASS as gate (c). One plain space between the
-    two (a line break, a comma or a dash keeps them), the second not capitalized ("The The" is a name), never "had had", "that that", "is is"."""
+    two (a line break, a comma or a dash keeps them), the second not capitalized ("The The" is a name), never "had had", "that that"."""
     if not RULES["dup"] or len(CODE_TOKEN.findall(out)) >= 2:
         return out
     masked = MASK.sub(lambda m: "\0" * len(m[0]), out)
     for m in reversed(list(DUP.finditer(masked))):
-        w = m[1].lower()
-        if (w in CLOSED_CLASS or w in DUP_ALSO) and w not in DUP_SKIP and (w == "i" or not any(t[0].isupper() for t in m[2].split())):
+        if dup_word(m[1].lower(), masked[:m.start()], m[2]) and not (m[1][0].isupper() and m[1] != "I" and re.search(r"[^\s.?!\"'(]\s+\Z", masked[:m.start()])):  # "the Will will", "Doctor Who who"
             out = out[:m.end(1)] + out[m.end():]
     return out
 

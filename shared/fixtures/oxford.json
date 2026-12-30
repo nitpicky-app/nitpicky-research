@@ -1,0 +1,330 @@
+{
+ "_about": "[text, with the comma before the last item, without it]. nitpicky_model/oxford.py is the reference; rules-new.js and rules_new.rs must agree.",
+ "rows": [
+  [
+   "I bought eggs, milk and bread.",
+   "I bought eggs, milk, and bread.",
+   "I bought eggs, milk and bread."
+  ],
+  [
+   "She was tired, cold and hungry.",
+   "She was tired, cold, and hungry.",
+   "She was tired, cold and hungry."
+  ],
+  [
+   "Tom, Mary and I went home.",
+   "Tom, Mary, and I went home.",
+   "Tom, Mary and I went home."
+  ],
+  [
+   "We packed socks, shirts, shoes and a coat.",
+   "We packed socks, shirts, shoes, and a coat.",
+   "We packed socks, shirts, shoes and a coat."
+  ],
+  [
+   "He came in, sat down and ate.",
+   "He came in, sat down, and ate.",
+   "He came in, sat down and ate."
+  ],
+  [
+   "I like red, blue or green.",
+   "I like red, blue, or green.",
+   "I like red, blue or green."
+  ],
+  [
+   "Bring a pen, a notebook and an eraser.",
+   "Bring a pen, a notebook, and an eraser.",
+   "Bring a pen, a notebook and an eraser."
+  ],
+  [
+   "We need to clean the kitchen, wash the car and feed the dog.",
+   "We need to clean the kitchen, wash the car, and feed the dog.",
+   "We need to clean the kitchen, wash the car and feed the dog."
+  ],
+  [
+   "The potatoes are filled with cheese, bacon and other things.",
+   "The potatoes are filled with cheese, bacon, and other things.",
+   "The potatoes are filled with cheese, bacon and other things."
+  ],
+  [
+   "My favorite colors are blue, green and yellow.",
+   "My favorite colors are blue, green, and yellow.",
+   "My favorite colors are blue, green and yellow."
+  ],
+  [
+   "We went to Paris, Rome and Berlin.",
+   "We went to Paris, Rome, and Berlin.",
+   "We went to Paris, Rome and Berlin."
+  ],
+  [
+   "The soup was hot, salty and delicious.",
+   "The soup was hot, salty, and delicious.",
+   "The soup was hot, salty and delicious."
+  ],
+  [
+   "At the store we bought eggs, milk and bread.",
+   "At the store we bought eggs, milk, and bread.",
+   "At the store we bought eggs, milk and bread."
+  ],
+  [
+   "I love reading, writing and drawing.",
+   "I love reading, writing, and drawing.",
+   "I love reading, writing and drawing."
+  ],
+  [
+   "Please send the report, the invoice and the receipt.",
+   "Please send the report, the invoice, and the receipt.",
+   "Please send the report, the invoice and the receipt."
+  ],
+  [
+   "She spoke slowly, quietly and clearly.",
+   "She spoke slowly, quietly, and clearly.",
+   "She spoke slowly, quietly and clearly."
+  ],
+  [
+   "We sell apples, pears, plums, grapes and so on.",
+   "We sell apples, pears, plums, grapes, and so on.",
+   "We sell apples, pears, plums, grapes and so on."
+  ],
+  [
+   "Her café has tea, crêpes and Éclairs’ cousins.",
+   "Her café has tea, crêpes, and Éclairs’ cousins.",
+   "Her café has tea, crêpes and Éclairs’ cousins."
+  ],
+  [
+   "First list: eggs, milk and bread. Second list: tea, coffee or juice?",
+   "First list: eggs, milk, and bread. Second list: tea, coffee, or juice?",
+   "First list: eggs, milk and bread. Second list: tea, coffee or juice?"
+  ],
+  [
+   "On Monday, John and Mary left.",
+   "On Monday, John and Mary left.",
+   "On Monday, John and Mary left."
+  ],
+  [
+   "However, Tom and I went home.",
+   "However, Tom and I went home.",
+   "However, Tom and I went home."
+  ],
+  [
+   "My sisters, Anna and Beth, are here.",
+   "My sisters, Anna and Beth, are here.",
+   "My sisters, Anna and Beth, are here."
+  ],
+  [
+   "I called my sisters, Anna and Beth.",
+   "I called my sisters, Anna and Beth.",
+   "I called my sisters, Anna and Beth."
+  ],
+  [
+   "In Paris, food and wine are cheap.",
+   "In Paris, food and wine are cheap.",
+   "In Paris, food and wine are cheap."
+  ],
+  [
+   "Thanks, Tom and Mary!",
+   "Thanks, Tom and Mary!",
+   "Thanks, Tom and Mary!"
+  ],
+  [
+   "I was late, and she left.",
+   "I was late, and she left.",
+   "I was late, and she left."
+  ],
+  [
+   "I like tea, coffee, and she likes milk.",
+   "I like tea, coffee, and she likes milk.",
+   "I like tea, coffee, and she likes milk."
+  ],
+  [
+   "He smiled, laughing and waving.",
+   "He smiled, laughing and waving.",
+   "He smiled, laughing and waving."
+  ],
+  [
+   "We have two pets, a cat and a dog.",
+   "We have two pets, a cat and a dog.",
+   "We have two pets, a cat and a dog."
+  ],
+  [
+   "Yesterday, Tom and I ate.",
+   "Yesterday, Tom and I ate.",
+   "Yesterday, Tom and I ate."
+  ],
+  [
+   "We had eggs, bread and butter.",
+   "We had eggs, bread and butter.",
+   "We had eggs, bread and butter."
+  ],
+  [
+   "I live in Austin, Texas and work there.",
+   "I live in Austin, Texas and work there.",
+   "I live in Austin, Texas and work there."
+  ],
+  [
+   "When we arrived, John and Mary left.",
+   "When we arrived, John and Mary left.",
+   "When we arrived, John and Mary left."
+  ],
+  [
+   "It was good, but slow and boring.",
+   "It was good, but slow and boring.",
+   "It was good, but slow and boring."
+  ],
+  [
+   "Paris, France and Berlin, Germany are far.",
+   "Paris, France and Berlin, Germany are far.",
+   "Paris, France and Berlin, Germany are far."
+  ],
+  [
+   "He was tired, I think, and left.",
+   "He was tired, I think, and left.",
+   "He was tired, I think, and left."
+  ],
+  [
+   "On Monday, John, and Mary left.",
+   "On Monday, John, and Mary left.",
+   "On Monday, John, and Mary left."
+  ],
+  [
+   "My brother, Tom, and I went.",
+   "My brother, Tom, and I went.",
+   "My brother, Tom, and I went."
+  ],
+  [
+   "There is, of course, bread and wine.",
+   "There is, of course, bread and wine.",
+   "There is, of course, bread and wine."
+  ],
+  [
+   "We met on May 5, 2020 and talked.",
+   "We met on May 5, 2020 and talked.",
+   "We met on May 5, 2020 and talked."
+  ],
+  [
+   "A day later, Tom closed the shop and left.",
+   "A day later, Tom closed the shop and left.",
+   "A day later, Tom closed the shop and left."
+  ],
+  [
+   "Be careful, go and find it.",
+   "Be careful, go and find it.",
+   "Be careful, go and find it."
+  ],
+  [
+   "He won, not once and not twice.",
+   "He won, not once and not twice.",
+   "He won, not once and not twice."
+  ],
+  [
+   "Please, Tom and Mary, sit down.",
+   "Please, Tom and Mary, sit down.",
+   "Please, Tom and Mary, sit down."
+  ],
+  [
+   "bread and butter",
+   "bread and butter",
+   "bread and butter"
+  ],
+  [
+   "and so on",
+   "and so on",
+   "and so on"
+  ],
+  [
+   "I bought eggs, milk, and bread.",
+   "I bought eggs, milk, and bread.",
+   "I bought eggs, milk and bread."
+  ],
+  [
+   "She was tired, cold, and hungry.",
+   "She was tired, cold, and hungry.",
+   "She was tired, cold and hungry."
+  ],
+  [
+   "Tom, Mary, and I went home.",
+   "Tom, Mary, and I went home.",
+   "Tom, Mary and I went home."
+  ],
+  [
+   "We packed socks, shirts, shoes, and a coat.",
+   "We packed socks, shirts, shoes, and a coat.",
+   "We packed socks, shirts, shoes and a coat."
+  ],
+  [
+   "He came in, sat down, and ate.",
+   "He came in, sat down, and ate.",
+   "He came in, sat down and ate."
+  ],
+  [
+   "I like red, blue, or green.",
+   "I like red, blue, or green.",
+   "I like red, blue or green."
+  ],
+  [
+   "Bring a pen, a notebook, and an eraser.",
+   "Bring a pen, a notebook, and an eraser.",
+   "Bring a pen, a notebook and an eraser."
+  ],
+  [
+   "We need to clean the kitchen, wash the car, and feed the dog.",
+   "We need to clean the kitchen, wash the car, and feed the dog.",
+   "We need to clean the kitchen, wash the car and feed the dog."
+  ],
+  [
+   "The potatoes are filled with cheese, bacon, and other things.",
+   "The potatoes are filled with cheese, bacon, and other things.",
+   "The potatoes are filled with cheese, bacon and other things."
+  ],
+  [
+   "My favorite colors are blue, green, and yellow.",
+   "My favorite colors are blue, green, and yellow.",
+   "My favorite colors are blue, green and yellow."
+  ],
+  [
+   "We went to Paris, Rome, and Berlin.",
+   "We went to Paris, Rome, and Berlin.",
+   "We went to Paris, Rome and Berlin."
+  ],
+  [
+   "The soup was hot, salty, and delicious.",
+   "The soup was hot, salty, and delicious.",
+   "The soup was hot, salty and delicious."
+  ],
+  [
+   "At the store we bought eggs, milk, and bread.",
+   "At the store we bought eggs, milk, and bread.",
+   "At the store we bought eggs, milk and bread."
+  ],
+  [
+   "I love reading, writing, and drawing.",
+   "I love reading, writing, and drawing.",
+   "I love reading, writing and drawing."
+  ],
+  [
+   "Please send the report, the invoice, and the receipt.",
+   "Please send the report, the invoice, and the receipt.",
+   "Please send the report, the invoice and the receipt."
+  ],
+  [
+   "She spoke slowly, quietly, and clearly.",
+   "She spoke slowly, quietly, and clearly.",
+   "She spoke slowly, quietly and clearly."
+  ],
+  [
+   "We sell apples, pears, plums, grapes, and so on.",
+   "We sell apples, pears, plums, grapes, and so on.",
+   "We sell apples, pears, plums, grapes and so on."
+  ],
+  [
+   "Her café has tea, crêpes, and Éclairs’ cousins.",
+   "Her café has tea, crêpes, and Éclairs’ cousins.",
+   "Her café has tea, crêpes, and Éclairs’ cousins."
+  ],
+  [
+   "First list: eggs, milk, and bread. Second list: tea, coffee, or juice?",
+   "First list: eggs, milk, and bread. Second list: tea, coffee, or juice?",
+   "First list: eggs, milk and bread. Second list: tea, coffee or juice?"
+  ]
+ ]
+}

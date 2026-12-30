@@ -35,11 +35,14 @@ WORD = re.compile(r"(?<![\w'-])[a-z]{4,20}(?![\w'-])")
 #   english          everyday words no neighbouring language writes the same way: they say a message is English (foreign)
 #   other_languages  everyday words of other languages that are no English word: two of them, a quarter of the words, and the text is not English
 #   slang            everyday online words the dictionary doesn't have: nobody who types "smol" or "rlly" means "symbol" or "ally" (added to CHAT)
+#   filtered         words the web text the counts come from was cleaned of: each is taken as seen FILTERED_COUNT times, so a slip of one is not turned into another word
 #   listed_off       entries of the misspelling list that are words of their own, names, or slips of something else ("eles": "else")
+#   after_letter     words one letter stands before in a term ("pvalue", "bschool"): that letter is no slip (first_letter)
 #   short_words      the one- and two-letter words a run-together word may hold ("alot"), and not "rd" or "es"
 #   names            names everybody writes: days, months, places, languages, holidays and the big apps. The dictionary's other names are never offered as a fix
 #   names_follow     a capitalized word after these is one of `names` or like them, rarely a person
 LISTS = {k: tuple(v.split()) for k, v in json.loads((HERE.parent / "shared" / "words.json").read_text(encoding="utf-8")).items()} if (HERE.parent / "shared" / "words.json").exists() else {}
+FILTERED_COUNT = 400
 IN_LIST = {k: frozenset(v) for k, v in LISTS.items()}
 NAME_OF = {n.lower().replace("'", ""): n for n in LISTS.get("names", ())}  # the names by their key
 
@@ -63,6 +66,7 @@ def dictionary():
 @lru_cache(maxsize=1)
 def counts():
     found = json.loads(find("counts").read_text(encoding="utf-8"))
+    found.update({w: max(found.get(w, 0), FILTERED_COUNT) for w in LISTS.get("filtered", ())})
     return {**found, **{n: found.get(n.lower(), 0) for n in NAME_OF.values()}}
 
 
@@ -116,6 +120,29 @@ def split(word):
         return None
     a, b = max(options, key=lambda ab: (min(c.get(ab[0].lower(), 0), c.get(ab[1].lower(), 0)), ab))
     return f"{a} {b}"
+
+
+SMALL_FIRST = "the his her their our your this that these those with from was were has have been and for are into very would could should will can not".split()
+SMALL_LAST = "of and the for with from that was were has have are will is to in on at".split()
+
+
+def with_small_word(w):
+    """A small word and a common one run together ("lecturerof", "hisdistrict"), where the two are seen side by side and no word is a letter away: the words, or None."""
+    if len(w) < 7 or counts().get(w, 0) > 1:
+        return None
+    both = [(w[len(p):], f"{p} {w[len(p):]}") for p in SMALL_FIRST if w.startswith(p)] + [(w[:-len(p)], f"{w[:-len(p)]} {p}") for p in SMALL_LAST if w.endswith(p)]
+    two = next((s for rest, s in both if len(rest) > 3 and counts().get(rest, 0) >= 100 and known(rest) and pairs().get(s, 0) >= PAIR_MIN), None)
+    return None if two is None or any(x != w for x in lexicon_near(w, 1)) else two
+
+
+def run_together(w):
+    """Two common words nobody writes as one ("diningroom", "theirown"): the words, where they often stand side by side and no usual word is a letter
+    away ("importand" is "important"); or None. The models read past such a word, or keep half of it ("fastfood": "fast")."""
+    if small := with_small_word(w):
+        return small
+    if len(w) < 7 or counts().get(w, 0) > 3 or not (s := split(w)) or " " not in s or min(map(len, s.split(" "))) < 3 or pairs().get(s, 0) < SPLIT_PAIR_MIN:
+        return None
+    return None if any(counts().get(x, 0) >= 20 for x in one_edit(w) & dictionary()[1]) else s
 
 
 @lru_cache(maxsize=1)
@@ -177,7 +204,7 @@ def candidates(word, left="", right="", k=3, margin=2.0, start=False, context=No
         return {"words": [name], "sure": True}
     if not word.isalpha() or known(word) or len(word) < 3 or not (word.islower() or title) or word.lower() in INFORMAL_PIECES:
         return None
-    if FLAGS["skip"] and rules.ON["chat-words"] and (word.lower() in CHAT or word.lower() in CHAT_EXTRA or re.search(r"(.)\1\1$", word)):  # "yasss", "sooo": drawn out on purpose
+    if FLAGS["skip"] and rules.ON["chat-words"] and (word.lower() in CHAT or word.lower() in CHAT_EXTRA or re.search(r"(.)\1\1$", word) and not first_letter(word)):  # "yasss", "sooo": drawn out on purpose
         # (only at the end: "dresssing", "acccused" are slips)
         return None
     for end, right_end in (("ys", "ies"), ("yed", "ied")):  # "partys", "bodys", "marryed": a y after a consonant
@@ -186,6 +213,8 @@ def candidates(word, left="", right="", k=3, margin=2.0, start=False, context=No
             return {"words": [stem + right_end], "sure": True}
     if mined(word):
         return {"words": [same_case(word, mined(word))], "sure": True}
+    if word.islower() and (two := run_together(word)):
+        return {"words": [two], "sure": True}
     w, uni, pair = word.lower(), counts(), pairs()
     left, right = left.lower(), right.lower()
     lower = dictionary()[1]
@@ -207,6 +236,8 @@ def candidates(word, left="", right="", k=3, margin=2.0, start=False, context=No
         return {"words": [same_case(word, listed_fix(w))], "sure": True}
     if w in IN_LIST["other_languages"] or doer(w):
         return None  # "muy" is no "may"
+    if word.islower() and (x := first_letter(w)):
+        return {"words": [x], "sure": True}
     if FLAGS["channel"]:
         found = channel_pick(word, w, left, right, k, context if FLAGS["context"] else None, opens)
         if "used" in SP and found and not (not capital and is_name(found["words"][0])) and w not in misspellings() and w in uses()["used"] and not sp_same(word, found["words"][0]):
@@ -304,9 +335,9 @@ FLAGS = {
     "starts": False,       # 6: a capitalized word at a sentence start is checked
     "apostrophe": False,   # 7: apostrophe forms one edit past the bare word
     "skip": True,          # 8: inline code (easy_merge.spelling_edits), CHAT and drawn-out words are skipped
-    "capitals": False,     # 9: lowercase i and sentence starts get capitals in text that has capitals (easy_merge.merge)
+    "capitals": True,      # 9: lowercase i and sentence starts get capitals in text that has capitals (easy_merge.merge)
     "spell_first": True,   # 10: on a word missing from the dictionary, the layer's sure fix beats the models' edits (easy_merge.merge)
-    "hyphen": False,       # 14: a hyphenated compound's unknown part is checked when the other parts are words (easy_merge)
+    "hyphen": True,        # 14: a hyphenated compound's unknown part is checked when the other parts are words (easy_merge)
     "quoted": True,        # 15: a word alone inside quotes is a mention ("nor does it catch \"cach\""), left (easy_merge)
     "channel": True,       # 13:candidates up to 2-3 edits, ranked by a learned error model, frequency and context (channel_pick)
     # PF1 "Precision fixes from real casual text"
@@ -315,7 +346,7 @@ FLAGS = {
     "risky": True,         # a new first letter or 3+ changes must win by RISKY_GAP (risky(); spell.channel_pick)
     "foreign": True,       # a sentence in another language gets no spelling fix (foreign(); easy_merge.merge)
 }
-PORTED = {"lower_guard", "context", "skip", "spell_first", "channel", "quoted",  # what spell.js and spell.rs have
+PORTED = {"lower_guard", "context", "skip", "spell_first", "channel", "quoted", "hyphen",  # what spell.js and spell.rs have
           "final_stop", "affix", "risky", "foreign"}  # PF1
 MARGIN = 2.0              # flag 3 alone, web-count units
 CONTEXT_MARGIN = 2.0      # flag 3 with flag 4
@@ -457,7 +488,7 @@ SLIP_LEAD, LETTERS_GAP, OWN_LEAD = 4.0, 5.0, 3.0
 CLEAR_COUNT, CLEAR_LEN, CLEAR_TYPED, RARE_LEAD, RIVAL_TYPED = 2, 6, -8.0, 2.5, -9.0
 FAR, MADE_COUNT = -7.0, 20  # letters this far apart are a weak reason for a fix; a word is a part of another from this count
 # A capitalised word that opens a sentence is a slip and no name from this length, for a word this common, this near and this far ahead of the rest
-NAME_MIN, NAME_FAR, NAME_LEN, NAME_COUNT, NAME_TYPED, NAME_LEAD = 5, 7, 8, 20, -5.0, 4.0
+NAME_MIN, NAME_FAR, NAME_LEN, NAME_COUNT, NAME_TYPED, NAME_LEAD, PLAIN_LEN = 5, 7, 8, 20, -5.0, 4.0, 7
 # The picker's weights beside the channel's, fitted on real slips and their corrections; PLAIN_KEEP: the reading the first plain word needs when a bolder one leads
 RANK_COUNT, RANK_CONTEXT, RANK_KEEP = 0.53, 0.67, 1.1
 DOUBLED, SAME_CONSONANTS, SAME_LETTERS, SAME_END, NEW_FIRST, POSSESSIVE = 2.8, 1.8, 1.5, 1.3, -3.0, -8.0
@@ -507,6 +538,20 @@ def made_of(w, x):
             or any(part(w[:i], 3) and part(w[i:], 4) for i in range(3, len(w) - 3)))
 
 
+def first_letter(w):
+    """The common word `w` is with its first letter missing or one typed before it ("articularly", "sbegan"), or with a third s at its end ("addresss"); None when
+    another word is as near or a writer may mean `w`."""
+    if counts().get(w, 0) > 2 or not w.islower() or len(w) < 5 or w in uses()["used"] or w in uses().get("terms", ()):
+        return None
+    if w.endswith("sss"):
+        return w[:-1] if len(w) > 5 and known(w[:-1]) and counts().get(w[:-1], 0) >= 20 else None
+    near = [c for c in one_edit(w) if "'" not in c and counts().get(c, 0) >= 50 and known(c)]
+    x = near[0] if len(near) == 1 else ""
+    if x[1:] == w:
+        return x if counts()[x] >= (200 if len(w) > 5 else 1000) else None
+    return x if x and x == w[1:] and len(w) > 5 and w[0] not in "aei" and counts()[x] >= 200 and x not in IN_LIST["after_letter"] else None
+
+
 def doer(w):
     """Somebody who does it, made of a word ("commenters", "promenaders"), and no slip of "-or" or of a doubled letter ("visiter", "controler")."""
     m = re.fullmatch("([a-z]{4,}[a-xz])ers?", w)
@@ -551,11 +596,22 @@ def name_next(text):
         n == w or n[0] == w[0] and not known(w) and osa(w, n) <= 2 and letters(w, n) >= SAME_CONSONANTS for n in NAME_OF)
 
 
+def plain_slip(w, x):
+    """A long word that is a common one but for a letter doubled or left single ("Personaly", "Ussually"), or, longer still, for a vowel or two letters
+    the other way round ("Definetely", "Unfortuantely"): no name is that near."""
+    single = lambda s: re.sub(r"(.)\1+", r"\1", s)
+    unseen = counts().get(w, 0) <= max(CLEAR_COUNT, counts().get(x, 0) / 200)  # "Watters" and "Wallington" are people
+    return (len(w) >= PLAIN_LEN and counts().get(x, 0) >= NAME_COUNT and single(w) == single(x) and (unseen or len(w) < len(x))
+            or len(w) >= PLAIN_LEN + 2 and unseen and counts().get(x, 0) >= 5 * NAME_COUNT and w[-3:] == x[-3:] and letters(w, x) >= SAME_CONSONANTS)
+
+
 def rare_use(w, found):
     """True when slips of `found`, the dictionary words in reach, more than explain how often w is seen: e below START_USE. A word the table lacks counts as
     never seen, with the 2M counts standing in for the 200M ones."""
     import math
     near = [c for c in found if " " not in c]
+    if w not in uses()["used"] and any(plain_slip(w, c) for c in near):
+        return True
     return bool(near) and not any(w in uses()[k] for k in ("used", "starts")) and (
         math.log(4) - max(math.log(100 * max(counts().get(c, 0), 1)) + channel_logp(w, c) for c in near) < START_USE or no_name(w, found))
 
@@ -806,12 +862,13 @@ def foreign(text, minimum=None, share=None):
 # ("aprodites" -> "parodies", "xans" -> "cans", "websocket" -> "socket"); it is sure only when it beats the runner-up by RISKY_GAP
 # (tuned on everyday dev), never alone.
 RISKY_GAP = 3.0
+SWAP_LEN = 5  # "ehlpful" is "helpful": from this length the first two letters typed the other way round are no new first letter
 
 
 def risky(w, c):
     from rapidfuzz.distance import OSA
     a, b = w.replace("'", ""), c.replace("'", "").replace(" ", "").lower()
-    return a[:1] != b[:1] or OSA.distance(a, b) >= 3
+    return a[:1] != b[:1] and not (len(a) >= SWAP_LEN and slipped(a, b)) or OSA.distance(a, b) >= 3
 
 
 # Parts named in SP are on. SP = SP1 by default; SP0 (none) is what every result recorded before it used, and what the ported engines
@@ -899,12 +956,21 @@ def proper_words():
 RERANK_K, RERANK_W, RERANK_CLAMP = 8, 3.0, 6.0  # K, W tuned on everyday dev + casual-real dev (K {5, 8} x W {0.5, 1, 2, 3, 5})
 
 
+KEYS_BY = {"a": "qwsz", "e": "wrsd", "i": "jk", "o": "klp", "u": "hjy"}  # the consonants beside each vowel on the keyboard
+
+
+def vowel_slip(w, x):
+    """`w` is `x` with one vowel typed as the key beside it ("wprk": "work"): no abbreviation, if nobody writes `w`."""
+    off = [(a, b) for a, b in zip(w, x) if a != b]
+    return len(w) == len(x) >= 4 and len(off) == 1 and off[0][0] in KEYS_BY.get(off[0][1], "") and not counts().get(w) and not term(w)
+
+
 def sp_same(word, replacement):
     """SP1: the word's letters survive in the replacement (an apostrophe, a space or a capital: "thats" -> "That's", "infront" ->
     "in front"); the parts block respellings only. A negative's agreement fix ("dont" -> "doesn't") and a dropped plural s
     ("informations" -> "information") are fixes too (the meaning guard plan)."""
     w, new = word.lower().replace("'", ""), replacement.lower().replace("’", "'")
-    return (w in re.sub(r"[^a-z]", "", new) or w.endswith("nt") and bool(re.search(r"n't\b", new))
+    return (w in re.sub(r"[^a-z]", "", new) or vowel_slip(w, new) or w.endswith("nt") and bool(re.search(r"n't\b", new))
             or w.endswith("s") and w[:-1] in NO_PLURAL and w[:-1] in re.findall(r"[a-z]+", new))
 
 
@@ -938,6 +1004,8 @@ def own_ending(word, model, fix):
     """SP "ending": the layer's `fix` is one letter from the typed word and keeps its last two letters, the grammar model's word is further away and doesn't
     ("frequecies": "frequencies", not "frequently"). SP "closer" (G7d): the endings don't matter."""
     w, m, f = word.lower(), model.lower(), fix.lower()
+    if " " in f and f.replace(" ", "") == w and re.sub("[^a-z]", "", m) != w:
+        return True  # "fastfood" is "fast food", not "fast"
     if m.rstrip(".,!?").endswith("ing") and not f.endswith("ing") and "in" not in w[-3:] and one_stem(m, f):
         return False  # "without apprecciate": the sentence wants "appreciating"
     if m != f and (f == mined(w) or f == listed_fix(w) and not same_word(m, f) and not one_stem(m, f)):
@@ -949,6 +1017,8 @@ def own_ending(word, model, fix):
         return True
     if not all(x.isascii() and x.isalpha() for x in (w, m, f)) or f not in one_edit(w) or m == w or m in one_edit(w):
         return False
+    if f.startswith(m) and len(f) - len(m) > 2:
+        return True  # "therrefore" is "therefore", not "there"
     return "ending" in SP and f[-2:] == w[-2:] != m[-2:] or "closer" in SP
 
 
@@ -995,7 +1065,7 @@ def label_probs(sentence):
 
 
 def opens_sentence(before):
-    return bool(not re.search(r"\w", before) or re.search(r"[.!?][\"')\]]*\s+$", before))
+    return bool(not re.search(r"\w", before) or re.search(r"[.!?][\"')\]]*\s+$", before) and not after_title(before))  # "the U.S. millionares"
 
 
 def keep_prob(sentence, start, capital=False, own=False):
@@ -1118,7 +1188,7 @@ if __name__ == "__main__":
                            ("untill", "until", True), ("stay", "say", True), ("unfollowed", "un followed", True)]:
         assert keeps_affix(old, new) == want, (old, new)
     SP.update({"ending"})
-    for w, model, fix, want in [("frequecies", "frequently", "frequencies", True), ("celcius", "calcium", "celsius", True), ("recieve", "received", "receive", True),
+    for w, model, fix, want in [("frequecies", "frequently", "frequencies", True), ("celcius", "calcium", "celsius", True), ("recieve", "received", "receive", True), ("therrefore", "there", "therefore", True),
                                 ("choosed", "chose", "choose", True), ("thier", "there", "their", True), ("crached", "cached", "crashed", False),
                                 ("dont", "doesn't", "don't", True), ("parrent", "parents", "parent", True), ("apprecciate", "appreciating", "appreciate", False)]:
         assert own_ending(w, model, fix) is want, w
@@ -1130,6 +1200,8 @@ if __name__ == "__main__":
                             ("drawed", ["drew", "drowned"], "drew"), ("wonderfull", ["wonderful", "wonderfully"], "wonderful")]:
         assert keep_ending(w, ranked, {ranked[0]: 0.0, ranked[1]: -8.0})[0] == want, w
     assert keep_ending("senarios", ["scenario", "scenarios"], {"scenario": 0.0, "scenarios": -13.0})[0] == "scenario"
+    assert sp_same("wprk", "work") and sp_same("wlrks", "works") and not sp_same("wnts", "wants") and not sp_same("pfp", "pop")
+    assert not risky("ehlpful", "helpful") and risky("hwo", "who") and risky("ehlpful", "shelfful")
     assert risky("aprodites", "parodies") and risky("websocket", "socket") and not risky("dotn", "don't") and not risky("acurate", "accurate")
     assert foreign("Flamengo fez 21 faltas jogando contra o Boavista, quase o dobro do adversario.")
     assert not foreign("I dont drink but thats a funny little remark, redditor")
@@ -1156,6 +1228,11 @@ if __name__ == "__main__":
     SP.update({"mined"})
     assert sure("personel") == "personnel" and sure("Contex", start=True) == "Context" and not sp_leave("contex") and sure("goin") != "going"
     assert own_ending("personel", "personal", "personnel") and not own_ending("personel", "personnel", "personnel")
+    assert sure("diningroom") == "dining room" and sure("theirown") == "their own" and run_together("importand") is None
+    assert sure("lecturerof") == "lecturer of" and sure("hisdistrict") == "his district" and sure("forarms") != "for arms"
+    assert sure("Personaly", start=True) == "Personally" and sure("Definetely", start=True) == "Definitely" and sure("Watters", start=True) is None
+    assert run_together("importand") is None and run_together("nobodys") is None
+    assert own_ending("fastfood", "fast", "fast food") and not own_ending("fastfood", "fast food", "fast food")
     assert sure("storebought") == "store bought" and sure("Anthropic", start=True) is None and sure("Accordng") is None
     SP.clear()
     SP.update(SP1)  # back to the default

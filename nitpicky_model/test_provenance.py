@@ -15,6 +15,13 @@ def test_a_trace_keeps_the_first_rule_of_a_region():
     assert t.rules() == ["missing-words", "spelling"]
 
 
+def test_a_table_fix_that_takes_in_a_spelling_fix_is_the_tables():
+    t = Trace("Please reevrt back to me")
+    t.step("Please revert back to me", "spelling")
+    t.step("Please revert to me", "phrases")
+    assert t.owners() == [(7, 18, "phrases")], t.owners()
+
+
 def test_edits_made_together_and_a_change_nobody_claims():
     t = Trace("I dont know hes here  now")
     t.edits([{"start": 2, "end": 6, "replacement": "don't", "rule": "contractions"}, {"start": 12, "end": 15, "replacement": "he's", "rule": "contractions"}])
