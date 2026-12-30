@@ -116,7 +116,7 @@ Our main models are trained on non-commercial learner data. **Models trained on 
 
 | Component | License | Status |
 |---|---|---|
-| [wllama](https://github.com/ngxson/wllama) 4.1.0 | MIT | Runs the rewriter in the online demo's page. Fetched by `scripts/push_space.py`, with its licence. |
+| [wllama](https://github.com/ngxson/wllama) 4.1.0 | MIT | Runs the rewriter in the browser extension and in the online demo's page. Fetched by `extension/setup-grammar.mjs` and `scripts/push_space.py`, with its licence. |
 | [onnxruntime-web](https://github.com/microsoft/onnxruntime) 1.31.1, WebAssembly build only | MIT | Runs the grammar tagger in the extension. Fetched by `extension/setup-grammar.mjs` into `extension/grammar/` with `npm pack` (no install scripts). |
 
 ## Read-aloud voice (downloaded on first use)

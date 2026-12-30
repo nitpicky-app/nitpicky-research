@@ -4,6 +4,7 @@ data/
 runs/
 .env
 extension/public/grammar/
+extension/public/wllama/
 .superpowers/
 
 # Website: generated copies of the extension files, and the Nov 13 page kept aside
