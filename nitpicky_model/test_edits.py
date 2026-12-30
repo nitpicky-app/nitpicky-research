@@ -66,6 +66,10 @@ def main():
     # Voice filters.
     assert [e["replacement"] for e in suggestions("She go home.", "She goes home.")] == ["goes"]
     assert suggestions("We use this tool.", "We leverage this tool.") == []
+    for src, hyp, end, want in (("Me and Priya has been late.", "Priya and I have been late.", 16, "Priya and I have"), ("Me and him went out.", "He and I went out.", 10, "He and I")):
+        assert [(e["start"], e["end"], e["replacement"]) for e in suggestions(src, hyp, [(0, end, "phrases")])] == [(0, end, want)], "two words that changed places are one fix"
+    assert len(suggestions("Him and me was late.", "He and I were late.", [(0, 14, "phrases")])) == 2
+    assert [(e["start"], e["end"], e["replacement"], e["reason"]) for e in suggestions("I don't know where is he.", "I don't know where he is.")] == [(13, 24, "where he is", "Word order")]
     assert suggestions("I don't know.", "I do not know.") == []
     assert suggestions("I'm gonna go.", "I'm going to go.") == []
     assert suggestions("I dont know.", "I don't know.")  # a real fix keeps its contraction

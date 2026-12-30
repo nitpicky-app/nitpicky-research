@@ -63,6 +63,8 @@ def reason(old, new):
         return "Missing word"
     if len(nw) < len(ow) and (ow[:len(nw)] == nw or ow[len(ow) - len(nw):] == nw):
         return "Extra word"
+    if sorted(ow) == sorted(nw):
+        return "Word order"
     if SequenceMatcher(None, o.lower(), n.lower()).ratio() >= 0.6:
         return "Spelling or word form"
     return "Word choice"
@@ -299,11 +301,9 @@ def suggestions(src, hyp, owners=None):
     passes = lambda e: ((not too_much or e["rule"] == "phrases") and not rules_new.held(src, e) and keep(src[e["start"]:e["end"]], e["replacement"], e["rule"])
                         and (e["rule"] == "phrases" or keeps_meaning(src, e["start"], src[e["start"]:e["end"]], e["replacement"]))  # the table's "duznt" is "doesn't"
                         and (e["rule"] in RESPELLS or not moves_tense(src, e["start"], e["end"], e["replacement"], timed=True)))
-    edits = []
-    for e in map(ruled, span_edits(src, hyp, keep_spacing=True)):
-        moved(src, edits, e)
+    edits = joined(src, map(ruled, span_edits(src, hyp, keep_spacing=True)), moved)
     # side-by-side fixes that don't pass together are judged one by one: one risky word doesn't cost the typos beside it their fixes
-    return [x for e in edits for x in ([e] if passes(e) else filter(passes, map(ruled, word_by_word(src, e))))]
+    return joined(src, [x for e in edits for x in ([e] if passes(e) else filter(passes, map(ruled, word_by_word(src, e))))], swapped)
 
 
 def words_apart(src, edits, known):
@@ -328,19 +328,37 @@ def words_apart(src, edits, known):
     return out
 
 
-def moved(src, out, e):
-    """`e` added to `out`; a word the table moved ("explain me this" -> "explain this to me") is one fix, not one half that takes it away and one
-    that puts it back."""
-    last = out[-1] if out else None
+SUBJECT = {"me": "i", "him": "he", "her": "she", "us": "we", "them": "they"}
+
+
+def moved(src, last, e):
+    """A word the table moved ("explain me this" -> "explain this to me") is one fix, not one half that takes it away and one that puts it back."""
     has = lambda e, words: f" {words.lower()} " in f" {e['replacement'].lower()} "
     gone = lambda e: src[e["start"]:e["end"]].strip() if not e["replacement"].strip() and e["end"] > e["start"] else None
-    if not (last and last["rule"] == e["rule"] == "phrases" and (gone(e) is not None and has(last, gone(e)) or gone(last) is not None and has(e, gone(last)))):
-        out.append(e)
-        return
-    new, end = last["replacement"] + src[last["end"]:e["start"]] + e["replacement"], e["end"]
-    if new.endswith(" ") and src[end - 1:end] == " ":
-        new, end = new[:-1], end - 1
-    out[-1] = {**last, "end": end, "replacement": new, "reason": reason(src[last["start"]:end], new)}
+    return last["rule"] == e["rule"] == "phrases" and (gone(e) is not None and has(last, gone(e)) or gone(last) is not None and has(e, gone(last)))
+
+
+def swapped(src, last, e):
+    """So are two words that changed places ("Me and Priya" -> "Priya and I", "where is he" -> "where he is"): either half alone says one of them twice."""
+    words = lambda text: {SUBJECT.get(w, w) for w in text.lower().split()}
+    old = lambda e: words(src[e["start"]:e["end"]])
+    crossed = lambda a, b: words(a["replacement"]) & (old(b) - words(b["replacement"])) - old(a)
+    return "soundalike" not in (last["rule"], e["rule"]) and len(src[last["end"]:e["start"]].split()) <= 2 and bool(crossed(last, e) or crossed(e, last))
+
+
+def joined(src, edits, together):
+    """`edits` with each one that is `together` with the one before it made one edit."""
+    out = []
+    for e in edits:
+        if not (out and together(src, out[-1], e)):
+            out.append(e)
+            continue
+        last = out[-1]
+        new, end = last["replacement"] + src[last["end"]:e["start"]] + e["replacement"], e["end"]
+        if new.endswith(" ") and src[end - 1:end] == " ":
+            new, end = new[:-1], end - 1
+        out[-1] = {**last, "end": end, "replacement": new, "reason": reason(src[last["start"]:end], new)}
+    return out
 
 
 def paired(a, b):
