@@ -71,6 +71,14 @@ def known(word):
     return word in words or word.lower() in lower
 
 
+def two_capitals(word, opens):
+    """"HEllo", "THe": shift held too long on an everyday word. The word as it was meant, or None ("PCs" and "PhDs" are right)."""
+    w = word.lower()
+    if not re.fullmatch(r"[A-Z]{2}[a-z]+", word) or re.fullmatch(r"..s", word) or w not in dictionary()[0] or counts().get(w, 0) < 200:
+        return None
+    return word[0] + w[1:] if opens else w
+
+
 def one_edit(word):
     splits = [(word[:i], word[i:]) for i in range(len(word) + 1)]
     return ({a + b[1:] for a, b in splits if b} | {a + b[1] + b[0] + b[2:] for a, b in splits if len(b) > 1}
@@ -597,7 +605,7 @@ def channel_pick(word, w, left, right, k, context, opens=False):
     def clear(x):
         """... or if the slip is no word anybody writes and nothing else is near its letters ("hurreidly": "hurriedly")."""
         return (uni.get(w, 0) <= CLEAR_COUNT and len(w) >= CLEAR_LEN and " " not in x and not x.endswith(w) and typed(w, x) >= CLEAR_TYPED and not risky(w, x)
-                and all(y == x or one_stem(x, y) or typed(w, x) - typed(w, y) >= RARE_LEAD for y in found))
+                and all(y == x or typed(w, x) - typed(w, y) >= (0 if one_stem(x, y) else RARE_LEAD) for y in found))
 
     nearest = lambda rare: min((x for x in ranked if common(x) != rare), key=lambda x: (-typed(w, x), x), default=None)
     rare, usual = nearest(True), nearest(False)

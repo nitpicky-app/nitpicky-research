@@ -138,13 +138,14 @@ def main():
             befores = ["", "Then it was ", "We say, "] + [f"So {w} " for k in ("prev", "not_prev") for w in c.get(k, [])[:2] if w[0].isalpha()]
             afters = [".", " zebra.", ", ok"] + [f" {w} it." for k in ("next", "not_next", "never") for w in c.get(k, [])[:2]]
             made += [b + (wrong if b else wrong[0].upper() + wrong[1:]) + a for b in befores for a in afters]
+    named = [f"Then it was {n.lower()}." for n in lists["names"].split(", ")] + ["New zealand is far.", "i saw new zealand."]
     made += [f"{wrong} i saw" for wrong in ("gmail", "alot", "ALOT", "with  out", "with\tout", "with\nout")] + ["see alot.txt, /alot and `alot`", "x = foo();\ny = alot;\nz = bar();"]
     # every pattern's own example, as written, in capitals and with a word before it
     shown = [x for *_, example, fixed in lists["patterns"]["rows"] for x in (example, fixed, example.lower(), example.upper(), "Well, " + example)]
     for _, _, example, fixed in lists["patterns"]["rows"]:
         assert apply_edits(example, r.phrase_edits(example)) == fixed, example
-    picked = pick(sentences + cases, lambda s: bool(r.phrase_edits(s)), rng)[:60] + shown + made
-    phrases = [{"src": s, "caps": caps, "expected": r.phrase_edits(s, caps)} for s in picked for caps in ((True, False) if s in made[:40] else (True,))]
+    picked = pick(sentences + cases, lambda s: bool(r.phrase_edits(s)), rng)[:60] + shown + made + named
+    phrases = [{"src": s, "caps": caps, "expected": r.phrase_edits(s, caps)} for s in picked for caps in ((True, False) if s in made[:40] or s in named[:9] else (True,))]
     fired = {x["src"][e["start"]:e["end"]].lower() for x in phrases for e in x["expected"]}
     assert all(" ".join(row[0]) in fired for rows_ in r.phrase_table().values() for row in rows_), "a row of the table never fires"
     from nitpicky_model.test_rules_new import MEND

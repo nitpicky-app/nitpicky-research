@@ -24,6 +24,12 @@ FIX = {
     # days, months, places and big names
     "We leave on thrusday.": "We leave on Thursday.", "My birthday is in febuary.": "My birthday is in February.", "I live in califronia.": "I live in California.",
     "She speaks spanish and germen.": "She speaks Spanish and German.", "I saw it on yuotube.": "I saw it on YouTube.",
+    "I uploaded it to hugginface.": "I uploaded it to Hugging Face.", "I asked chatgtp about it.": "I asked ChatGPT about it.", "The code is on gihub now.": "The code is on GitHub now.",
+    "We met on linkdin.": "We met on LinkedIn.", "She posted it on tik tok.": "She posted it on TikTok.", "I paid with paypall.": "I paid with PayPal.",
+    "Open it in photshop.": "Open it in Photoshop.", "We eat at mcdonalds.": "We eat at McDonald's.", "I found it on stackoverflow.": "I found it on Stack Overflow.",
+    "I have lived here since march.": "I have lived here since March.",
+    "I found it on google maps.": "I found it on Google Maps.", "We met on boxing day.": "We met on Boxing Day.", "I read about world war ii.": "I read about World War II.",
+    "He works for nasa.": "He works for NASA.", "My belife in him was shaken.": "My belief in him was shaken.", "HEllo, how are you?": "Hello, how are you?", "We flew to kuala lumpur.": "We flew to Kuala Lumpur.", "I love valentines day.": "I love Valentine's Day.",
     # verb forms
     "He runned to the shop.": "He ran to the shop.", "They not want to go.": "They do not want to go.", "I not know what to do.": "I do not know what to do.",
     "They not going to the party.": "They're not going to the party.", "teh cat sat no the mat": "the cat sat on the mat", "Can you turn donw the music?": "Can you turn down the music?",
@@ -41,6 +47,8 @@ KEEP = [
     "They sell vanilla, nopal, and walnut.", "The first commenters were kind.", "She's livin' the dream.", "The dong is the currency of Vietnam.", "Doig scored twice for Dundee.",
     "Helo Kitty is a brand from Japan.", "It'll be fine, but ok.", "idk tbh, he was lowkey right", "la persona mas importante es mi madre", "She said she would.", "And then he left. Just like that.",
     "We installed a tankless heater.", "Overbaking dries the bread out.",
+    "The model is on Hugging Face.", "The code is on github now.", "I met Ferrara and Nissen there.", "What you believe in may change.", "Arriving late may cost you.",
+    "The troops moved in march formation.", "He kept hugging face pillows at night.", "I bought a new jersey for the match.", "We ate black sea bass.", "Two MPs lost their IDs and PCs.", "I am DMing her.", "i live in new zealand lol",
 ]
 
 

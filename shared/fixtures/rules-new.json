@@ -994,193 +994,13 @@
 },
 "phrases": [
 {
-"src": "Lets see how how many it catches.",
+"src": "Its realy good.",
 "caps": true,
 "expected": [
 {
-"start": 0,
-"end": 4,
-"replacement": "Let's",
-"rule": "phrases"
-}
-]
-},
-{
-"src": "It is a 3d printer.",
-"caps": true,
-"expected": [
-{
-"start": 8,
-"end": 10,
-"replacement": "3D",
-"rule": "name-capitals"
-}
-]
-},
-{
-"src": "He didnot call me back.",
-"caps": true,
-"expected": [
-{
-"start": 3,
+"start": 4,
 "end": 9,
-"replacement": "did not",
-"rule": "phrases"
-}
-]
-},
-{
-"src": "Is there anyway to do it?",
-"caps": true,
-"expected": [
-{
-"start": 9,
-"end": 15,
-"replacement": "any way",
-"rule": "phrases"
-}
-]
-},
-{
-"src": "open the url please",
-"caps": true,
-"expected": [
-{
-"start": 9,
-"end": 12,
-"replacement": "URL",
-"rule": "name-capitals"
-}
-]
-},
-{
-"src": "For all intensive purposes it is done.",
-"caps": true,
-"expected": [
-{
-"start": 4,
-"end": 26,
-"replacement": "all intents and purposes",
-"rule": "phrases"
-}
-]
-},
-{
-"src": "it could'nt be me",
-"caps": true,
-"expected": [
-{
-"start": 3,
-"end": 11,
-"replacement": "couldn't",
-"rule": "phrases"
-}
-]
-},
-{
-"src": "I am living here since May.",
-"caps": true,
-"expected": [
-{
-"start": 2,
-"end": 22,
-"replacement": "have been living here since",
-"rule": "phrases"
-}
-]
-},
-{
-"src": "\"did'nt\" became \"did\"; a misspelled negative keeps its not, also in all-lowercase text.",
-"caps": true,
-"expected": [
-{
-"start": 1,
-"end": 7,
-"replacement": "didn't",
-"rule": "phrases"
-}
-]
-},
-{
-"src": "I went with out him.",
-"caps": true,
-"expected": [
-{
-"start": 7,
-"end": 15,
-"replacement": "without",
-"rule": "phrases"
-}
-]
-},
-{
-"src": "Keep the receipt incase you need it.",
-"caps": true,
-"expected": [
-{
-"start": 17,
-"end": 23,
-"replacement": "in case",
-"rule": "phrases"
-}
-]
-},
-{
-"src": "open the url please",
-"caps": true,
-"expected": [
-{
-"start": 9,
-"end": 12,
-"replacement": "URL",
-"rule": "name-capitals"
-}
-]
-},
-{
-"src": "She did'nt call me back.",
-"caps": true,
-"expected": [
-{
-"start": 4,
-"end": 10,
-"replacement": "didn't",
-"rule": "phrases"
-}
-]
-},
-{
-"src": "Alot of people know Bob.",
-"caps": true,
-"expected": [
-{
-"start": 0,
-"end": 4,
-"replacement": "A lot",
-"rule": "phrases"
-}
-]
-},
-{
-"src": "Lets see how how many it catches.",
-"caps": true,
-"expected": [
-{
-"start": 0,
-"end": 4,
-"replacement": "Let's",
-"rule": "phrases"
-}
-]
-},
-{
-"src": "We wo'nt go.",
-"caps": true,
-"expected": [
-{
-"start": 3,
-"end": 8,
-"replacement": "won't",
+"replacement": "really",
 "rule": "phrases"
 }
 ]
@@ -1198,6 +1018,228 @@
 ]
 },
 {
+"src": "Open the url in google chrome.",
+"caps": true,
+"expected": [
+{
+"start": 9,
+"end": 12,
+"replacement": "URL",
+"rule": "name-capitals"
+},
+{
+"start": 16,
+"end": 29,
+"replacement": "Google Chrome",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We didint go, I dident see it, I havnt been, they arnt here, we wernt there and I dnt know.",
+"caps": true,
+"expected": [
+{
+"start": 50,
+"end": 54,
+"replacement": "aren't",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "I want to proof that it works.",
+"caps": true,
+"expected": [
+{
+"start": 7,
+"end": 15,
+"replacement": "to prove",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "the tv set",
+"caps": true,
+"expected": [
+{
+"start": 4,
+"end": 6,
+"replacement": "TV",
+"rule": "name-capitals"
+}
+]
+},
+{
+"src": "So, lets report the main feature.",
+"caps": true,
+"expected": [
+{
+"start": 4,
+"end": 8,
+"replacement": "let's",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "It is a 3d printer.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 10,
+"replacement": "3D",
+"rule": "name-capitals"
+}
+]
+},
+{
+"src": "He came aswell.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 14,
+"replacement": "as well",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "I am living here since May.",
+"caps": true,
+"expected": [
+{
+"start": 2,
+"end": 22,
+"replacement": "have been living here since",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "It is more better now.",
+"caps": true,
+"expected": [
+{
+"start": 6,
+"end": 17,
+"replacement": "better",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Its realy",
+"caps": true,
+"expected": [
+{
+"start": 4,
+"end": 9,
+"replacement": "really",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "alot of people know Bob.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 4,
+"replacement": "a lot",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "lets: the table wins over the model's let",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 4,
+"replacement": "let's",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Is there anyway to do it?",
+"caps": true,
+"expected": [
+{
+"start": 9,
+"end": 15,
+"replacement": "any way",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Lets see how how many it catches.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 4,
+"replacement": "Let's",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "\"did'nt\" became \"did\"; a misspelled negative keeps its not, also in all-lowercase text.",
+"caps": true,
+"expected": [
+{
+"start": 1,
+"end": 7,
+"replacement": "didn't",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "I am living here since May.",
+"caps": true,
+"expected": [
+{
+"start": 2,
+"end": 22,
+"replacement": "have been living here since",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Oke, lets see how many.",
+"caps": true,
+"expected": [
+{
+"start": 5,
+"end": 9,
+"replacement": "let's",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "it's not tik tok but the users",
+"caps": true,
+"expected": [
+{
+"start": 9,
+"end": 16,
+"replacement": "TikTok",
+"rule": "phrases"
+}
+]
+},
+{
 "src": "i didnot see it",
 "caps": true,
 "expected": [
@@ -1205,6 +1247,42 @@
 "start": 2,
 "end": 8,
 "replacement": "did not",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "it's not tik tok but the users",
+"caps": true,
+"expected": [
+{
+"start": 9,
+"end": 16,
+"replacement": "TikTok",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "May be I can come.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 6,
+"replacement": "Maybe",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Bring it incase it rains.",
+"caps": true,
+"expected": [
+{
+"start": 9,
+"end": 15,
+"replacement": "in case",
 "rule": "phrases"
 }
 ]
@@ -1234,91 +1312,79 @@
 ]
 },
 {
-"src": "alot of people know Bob.",
+"src": "Keep the receipt incase you need it.",
 "caps": true,
 "expected": [
 {
-"start": 0,
-"end": 4,
-"replacement": "a lot",
+"start": 17,
+"end": 23,
+"replacement": "in case",
 "rule": "phrases"
 }
 ]
 },
 {
-"src": "It is more better now.",
+"src": "open the url please",
 "caps": true,
 "expected": [
 {
-"start": 6,
-"end": 17,
-"replacement": "better",
-"rule": "phrases"
+"start": 9,
+"end": 12,
+"replacement": "URL",
+"rule": "name-capitals"
 }
 ]
 },
 {
-"src": "Alot of people came.",
+"src": "Lets go home.",
 "caps": true,
 "expected": [
 {
 "start": 0,
 "end": 4,
-"replacement": "A lot",
+"replacement": "Let's",
 "rule": "phrases"
 }
 ]
 },
 {
-"src": "lets: the table wins over the model's let",
+"src": "open the url please",
 "caps": true,
 "expected": [
 {
-"start": 0,
-"end": 4,
+"start": 9,
+"end": 12,
+"replacement": "URL",
+"rule": "name-capitals"
+}
+]
+},
+{
+"src": "So lets try it.",
+"caps": true,
+"expected": [
+{
+"start": 3,
+"end": 7,
 "replacement": "let's",
 "rule": "phrases"
 }
 ]
 },
 {
-"src": "I saw it on youtube.",
+"src": "Oke, lets see how many.",
 "caps": true,
 "expected": [
 {
-"start": 12,
-"end": 19,
-"replacement": "YouTube",
-"rule": "name-capitals"
-}
-]
-},
-{
-"src": "May be I can come.",
-"caps": true,
-"expected": [
-{
-"start": 0,
-"end": 6,
-"replacement": "Maybe",
+"start": 5,
+"end": 9,
+"replacement": "let's",
 "rule": "phrases"
 }
 ]
 },
 {
-"src": "I use windows 10 at work.",
-"caps": true,
-"expected": [
-{
-"start": 6,
-"end": 13,
-"replacement": "Windows",
-"rule": "name-capitals"
-}
-]
-},
-{
-"src": "Lets see how how many it catches.",
+"src": "Lets go home.",
 "caps": true,
 "expected": [
 {
@@ -1330,193 +1396,25 @@
 ]
 },
 {
-"src": "the tv set",
+"src": "He didnot call me back.",
 "caps": true,
 "expected": [
 {
-"start": 4,
-"end": 6,
-"replacement": "TV",
-"rule": "name-capitals"
+"start": 3,
+"end": 9,
+"replacement": "did not",
+"rule": "phrases"
 }
 ]
 },
 {
-"src": "I am living here since May.",
+"src": "i didnot see it",
 "caps": true,
 "expected": [
 {
 "start": 2,
-"end": 22,
-"replacement": "have been living here since",
-"rule": "phrases"
-}
-]
-},
-{
-"src": "I want to proof that it works.",
-"caps": true,
-"expected": [
-{
-"start": 7,
-"end": 15,
-"replacement": "to prove",
-"rule": "phrases"
-}
-]
-},
-{
-"src": "Keep the receipt incase you need it.",
-"caps": true,
-"expected": [
-{
-"start": 17,
-"end": 23,
-"replacement": "in case",
-"rule": "phrases"
-}
-]
-},
-{
-"src": "Lets analyze this statement.",
-"caps": true,
-"expected": [
-{
-"start": 0,
-"end": 4,
-"replacement": "Let's",
-"rule": "phrases"
-}
-]
-},
-{
-"src": "Lets see how many it catches.",
-"caps": true,
-"expected": [
-{
-"start": 0,
-"end": 4,
-"replacement": "Let's",
-"rule": "phrases"
-}
-]
-},
-{
-"src": "Keep the receipt incase you need it.",
-"caps": true,
-"expected": [
-{
-"start": 17,
-"end": 23,
-"replacement": "in case",
-"rule": "phrases"
-}
-]
-},
-{
-"src": "I need to proof it.",
-"caps": true,
-"expected": [
-{
-"start": 7,
-"end": 15,
-"replacement": "to prove",
-"rule": "phrases"
-}
-]
-},
-{
-"src": "You should’nt go.",
-"caps": true,
-"expected": [
-{
-"start": 4,
-"end": 13,
-"replacement": "shouldn’t",
-"rule": "phrases"
-}
-]
-},
-{
-"src": "It is a 3d printer.",
-"caps": true,
-"expected": [
-{
-"start": 8,
-"end": 10,
-"replacement": "3D",
-"rule": "name-capitals"
-}
-]
-},
-{
-"src": "I use windows 10 at work.",
-"caps": true,
-"expected": [
-{
-"start": 6,
-"end": 13,
-"replacement": "Windows",
-"rule": "name-capitals"
-}
-]
-},
-{
-"src": "Alot of people came.",
-"caps": true,
-"expected": [
-{
-"start": 0,
-"end": 4,
-"replacement": "A lot",
-"rule": "phrases"
-}
-]
-},
-{
-"src": "He doesnot know.",
-"caps": true,
-"expected": [
-{
-"start": 3,
-"end": 10,
-"replacement": "does not",
-"rule": "phrases"
-}
-]
-},
-{
-"src": "\"did'nt\" became \"did\"; a misspelled negative keeps its not, also in all-lowercase text.",
-"caps": true,
-"expected": [
-{
-"start": 1,
-"end": 7,
-"replacement": "didn't",
-"rule": "phrases"
-}
-]
-},
-{
-"src": "He came aswell.",
-"caps": true,
-"expected": [
-{
-"start": 8,
-"end": 14,
-"replacement": "as well",
-"rule": "phrases"
-}
-]
-},
-{
-"src": "We wo'nt go.",
-"caps": true,
-"expected": [
-{
-"start": 3,
 "end": 8,
-"replacement": "won't",
+"replacement": "did not",
 "rule": "phrases"
 }
 ]
@@ -1534,25 +1432,61 @@
 ]
 },
 {
-"src": "So, lets report the main feature.",
+"src": "I use windows 10 at work.",
 "caps": true,
 "expected": [
 {
-"start": 4,
+"start": 6,
+"end": 13,
+"replacement": "Windows",
+"rule": "name-capitals"
+}
+]
+},
+{
+"src": "I use windows 10 at work.",
+"caps": true,
+"expected": [
+{
+"start": 6,
+"end": 13,
+"replacement": "Windows",
+"rule": "name-capitals"
+}
+]
+},
+{
+"src": "We wo'nt go.",
+"caps": true,
+"expected": [
+{
+"start": 3,
 "end": 8,
-"replacement": "let's",
+"replacement": "won't",
 "rule": "phrases"
 }
 ]
 },
 {
-"src": "He doesnot know.",
+"src": "Lets see how how many it catches.",
 "caps": true,
 "expected": [
 {
-"start": 3,
-"end": 10,
-"replacement": "does not",
+"start": 0,
+"end": 4,
+"replacement": "Let's",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Lets see how how many it catches.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 4,
+"replacement": "Let's",
 "rule": "phrases"
 }
 ]
@@ -1570,42 +1504,6 @@
 ]
 },
 {
-"src": "He doesnot know.",
-"caps": true,
-"expected": [
-{
-"start": 3,
-"end": 10,
-"replacement": "does not",
-"rule": "phrases"
-}
-]
-},
-{
-"src": "I sent it from my gmail account.",
-"caps": true,
-"expected": [
-{
-"start": 18,
-"end": 23,
-"replacement": "Gmail",
-"rule": "name-capitals"
-}
-]
-},
-{
-"src": "Oke, lets see how many.",
-"caps": true,
-"expected": [
-{
-"start": 5,
-"end": 9,
-"replacement": "let's",
-"rule": "phrases"
-}
-]
-},
-{
 "src": "Open the url in google chrome.",
 "caps": true,
 "expected": [
@@ -1617,14 +1515,20 @@
 },
 {
 "start": 16,
-"end": 22,
-"replacement": "Google",
-"rule": "name-capitals"
+"end": 29,
+"replacement": "Google Chrome",
+"rule": "phrases"
+}
+]
 },
 {
-"start": 23,
-"end": 29,
-"replacement": "Chrome",
+"src": "I use windows 10 at work.",
+"caps": true,
+"expected": [
+{
+"start": 6,
+"end": 13,
+"replacement": "Windows",
 "rule": "name-capitals"
 }
 ]
@@ -1642,19 +1546,31 @@
 ]
 },
 {
-"src": "Can some one help me?",
+"src": "He didnot call me back.",
 "caps": true,
 "expected": [
 {
-"start": 4,
-"end": 12,
-"replacement": "someone",
+"start": 3,
+"end": 9,
+"replacement": "did not",
 "rule": "phrases"
 }
 ]
 },
 {
-"src": "Alot of people know Bob.",
+"src": "\"did'nt\" became \"did\"; a misspelled negative keeps its not, also in all-lowercase text.",
+"caps": true,
+"expected": [
+{
+"start": 1,
+"end": 7,
+"replacement": "didn't",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Alot of people came.",
 "caps": true,
 "expected": [
 {
@@ -1666,13 +1582,85 @@
 ]
 },
 {
-"src": "It still dosent work, it dosnt help and it doesent matter.",
+"src": "It holds upto 20 people.",
 "caps": true,
 "expected": [
 {
-"start": 25,
-"end": 30,
-"replacement": "doesn't",
+"start": 9,
+"end": 13,
+"replacement": "up to",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Its realy good.",
+"caps": true,
+"expected": [
+{
+"start": 4,
+"end": 9,
+"replacement": "really",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Ok, lets see how many.",
+"caps": true,
+"expected": [
+{
+"start": 4,
+"end": 8,
+"replacement": "let's",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "For all intensive purposes it is done.",
+"caps": true,
+"expected": [
+{
+"start": 4,
+"end": 26,
+"replacement": "all intents and purposes",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "She did'nt call me back.",
+"caps": true,
+"expected": [
+{
+"start": 4,
+"end": 10,
+"replacement": "didn't",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "You should’nt go.",
+"caps": true,
+"expected": [
+{
+"start": 4,
+"end": 13,
+"replacement": "shouldn’t",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Lets see how many it catches.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 4,
+"replacement": "Let's",
 "rule": "phrases"
 }
 ]
@@ -1690,37 +1678,55 @@
 ]
 },
 {
-"src": "Oke, lets see how many.",
+"src": "I sent it from my gmail account.",
 "caps": true,
 "expected": [
 {
-"start": 5,
-"end": 9,
-"replacement": "let's",
+"start": 18,
+"end": 23,
+"replacement": "Gmail",
+"rule": "name-capitals"
+}
+]
+},
+{
+"src": "It still dosent work, it dosnt help and it doesent matter.",
+"caps": true,
+"expected": [
+{
+"start": 25,
+"end": 30,
+"replacement": "doesn't",
 "rule": "phrases"
 }
 ]
 },
 {
-"src": "So lets try it.",
+"src": "Open the url in google chrome.",
 "caps": true,
 "expected": [
 {
-"start": 3,
+"start": 9,
+"end": 12,
+"replacement": "URL",
+"rule": "name-capitals"
+},
+{
+"start": 16,
+"end": 29,
+"replacement": "Google Chrome",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "\"did'nt\" became \"did\"; a misspelled negative keeps its not, also in all-lowercase text.",
+"caps": true,
+"expected": [
+{
+"start": 1,
 "end": 7,
-"replacement": "let's",
-"rule": "phrases"
-}
-]
-},
-{
-"src": "May be I can come.",
-"caps": true,
-"expected": [
-{
-"start": 0,
-"end": 6,
-"replacement": "Maybe",
+"replacement": "didn't",
 "rule": "phrases"
 }
 ]
@@ -136006,6 +136012,7819 @@
 ]
 },
 {
+"src": "Huggingface.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 11,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Huggingface zebra.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 11,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Huggingface, ok",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 11,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was huggingface.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was huggingface zebra.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was huggingface, ok",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, huggingface.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 19,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, huggingface zebra.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 19,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, huggingface, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 19,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Hugginface.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 10,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Hugginface zebra.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 10,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Hugginface, ok",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 10,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was hugginface.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 22,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was hugginface zebra.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 22,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was hugginface, ok",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 22,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, hugginface.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 18,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, hugginface zebra.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 18,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, hugginface, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 18,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Hugingface.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 10,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Hugingface zebra.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 10,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Hugingface, ok",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 10,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was hugingface.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 22,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was hugingface zebra.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 22,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was hugingface, ok",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 22,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, hugingface.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 18,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, hugingface zebra.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 18,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, hugingface, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 18,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Huggingfase.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 11,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Huggingfase zebra.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 11,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Huggingfase, ok",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 11,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was huggingfase.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was huggingfase zebra.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was huggingfase, ok",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, huggingfase.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 19,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, huggingfase zebra.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 19,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, huggingfase, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 19,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Huggingfce.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 10,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Huggingfce zebra.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 10,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Huggingfce, ok",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 10,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was huggingfce.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 22,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was huggingfce zebra.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 22,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was huggingfce, ok",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 22,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, huggingfce.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 18,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, huggingfce zebra.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 18,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, huggingfce, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 18,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Hugginggface.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 12,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Hugginggface zebra.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 12,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Hugginggface, ok",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 12,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was hugginggface.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 24,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was hugginggface zebra.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 24,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was hugginggface, ok",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 24,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, hugginggface.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 20,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, hugginggface zebra.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 20,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, hugginggface, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 20,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Huggigface.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 10,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Huggigface zebra.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 10,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Huggigface, ok",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 10,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was huggigface.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 22,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was huggigface zebra.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 22,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was huggigface, ok",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 22,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, huggigface.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 18,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, huggigface zebra.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 18,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, huggigface, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 18,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Huggignface.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 11,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Huggignface zebra.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 11,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Huggignface, ok",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 11,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was huggignface.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was huggignface zebra.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was huggignface, ok",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, huggignface.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 19,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, huggignface zebra.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 19,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, huggignface, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 19,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Hugginfgace.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 11,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Hugginfgace zebra.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 11,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Hugginfgace, ok",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 11,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was hugginfgace.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was hugginfgace zebra.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was hugginfgace, ok",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, hugginfgace.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 19,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, hugginfgace zebra.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 19,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, hugginfgace, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 19,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Huggin face.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 11,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Huggin face zebra.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 11,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Huggin face, ok",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 11,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was huggin face.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was huggin face zebra.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was huggin face, ok",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, huggin face.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 19,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, huggin face zebra.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 19,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, huggin face, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 19,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Huging face.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 11,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Huging face zebra.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 11,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Huging face, ok",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 11,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was huging face.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was huging face zebra.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was huging face, ok",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, huging face.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 19,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, huging face zebra.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 19,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, huging face, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 19,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Hugging face.",
+"caps": true,
+"expected": []
+},
+{
+"src": "Hugging face zebra.",
+"caps": true,
+"expected": []
+},
+{
+"src": "Hugging face, ok",
+"caps": true,
+"expected": []
+},
+{
+"src": "Hugging face model it.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 12,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Hugging face models it.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 12,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was hugging face.",
+"caps": true,
+"expected": []
+},
+{
+"src": "Then it was hugging face zebra.",
+"caps": true,
+"expected": []
+},
+{
+"src": "Then it was hugging face, ok",
+"caps": true,
+"expected": []
+},
+{
+"src": "Then it was hugging face model it.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 24,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was hugging face models it.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 24,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, hugging face.",
+"caps": true,
+"expected": []
+},
+{
+"src": "We say, hugging face zebra.",
+"caps": true,
+"expected": []
+},
+{
+"src": "We say, hugging face, ok",
+"caps": true,
+"expected": []
+},
+{
+"src": "We say, hugging face model it.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 20,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, hugging face models it.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 20,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Hugging face.",
+"caps": true,
+"expected": []
+},
+{
+"src": "Hugging face zebra.",
+"caps": true,
+"expected": []
+},
+{
+"src": "Hugging face, ok",
+"caps": true,
+"expected": []
+},
+{
+"src": "Then it was hugging face.",
+"caps": true,
+"expected": []
+},
+{
+"src": "Then it was hugging face zebra.",
+"caps": true,
+"expected": []
+},
+{
+"src": "Then it was hugging face, ok",
+"caps": true,
+"expected": []
+},
+{
+"src": "We say, hugging face.",
+"caps": true,
+"expected": []
+},
+{
+"src": "We say, hugging face zebra.",
+"caps": true,
+"expected": []
+},
+{
+"src": "We say, hugging face, ok",
+"caps": true,
+"expected": []
+},
+{
+"src": "So on hugging face.",
+"caps": true,
+"expected": [
+{
+"start": 6,
+"end": 18,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "So on hugging face zebra.",
+"caps": true,
+"expected": [
+{
+"start": 6,
+"end": 18,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "So on hugging face, ok",
+"caps": true,
+"expected": [
+{
+"start": 6,
+"end": 18,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "So from hugging face.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 20,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "So from hugging face zebra.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 20,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "So from hugging face, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 20,
+"replacement": "Hugging Face",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Chat gpt.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 8,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Chat gpt zebra.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 8,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Chat gpt, ok",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 8,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was chat gpt.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 20,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was chat gpt zebra.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 20,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was chat gpt, ok",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 20,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, chat gpt.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 16,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, chat gpt zebra.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 16,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, chat gpt, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 16,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Chat gtp.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 8,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Chat gtp zebra.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 8,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Chat gtp, ok",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 8,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was chat gtp.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 20,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was chat gtp zebra.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 20,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was chat gtp, ok",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 20,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, chat gtp.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 16,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, chat gtp zebra.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 16,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, chat gtp, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 16,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Chatgtp.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 7,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Chatgtp zebra.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 7,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Chatgtp, ok",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 7,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was chatgtp.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 19,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was chatgtp zebra.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 19,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was chatgtp, ok",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 19,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, chatgtp.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 15,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, chatgtp zebra.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 15,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, chatgtp, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 15,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Chatgbt.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 7,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Chatgbt zebra.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 7,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Chatgbt, ok",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 7,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was chatgbt.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 19,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was chatgbt zebra.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 19,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was chatgbt, ok",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 19,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, chatgbt.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 15,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, chatgbt zebra.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 15,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, chatgbt, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 15,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Chat gbt.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 8,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Chat gbt zebra.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 8,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Chat gbt, ok",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 8,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was chat gbt.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 20,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was chat gbt zebra.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 20,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was chat gbt, ok",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 20,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, chat gbt.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 16,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, chat gbt zebra.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 16,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, chat gbt, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 16,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Chatgp.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 6,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Chatgp zebra.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 6,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Chatgp, ok",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 6,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was chatgp.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 18,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was chatgp zebra.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 18,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was chatgp, ok",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 18,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, chatgp.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 14,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, chatgp zebra.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 14,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, chatgp, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 14,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Chatgtb.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 7,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Chatgtb zebra.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 7,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Chatgtb, ok",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 7,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was chatgtb.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 19,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was chatgtb zebra.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 19,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was chatgtb, ok",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 19,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, chatgtb.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 15,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, chatgtb zebra.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 15,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, chatgtb, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 15,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Chatgpd.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 7,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Chatgpd zebra.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 7,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Chatgpd, ok",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 7,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was chatgpd.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 19,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was chatgpd zebra.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 19,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was chatgpd, ok",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 19,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, chatgpd.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 15,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, chatgpd zebra.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 15,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, chatgpd, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 15,
+"replacement": "ChatGPT",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Stackoverflow.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 13,
+"replacement": "Stack Overflow",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Stackoverflow zebra.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 13,
+"replacement": "Stack Overflow",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Stackoverflow, ok",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 13,
+"replacement": "Stack Overflow",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was stackoverflow.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 25,
+"replacement": "Stack Overflow",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was stackoverflow zebra.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 25,
+"replacement": "Stack Overflow",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was stackoverflow, ok",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 25,
+"replacement": "Stack Overflow",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, stackoverflow.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 21,
+"replacement": "Stack Overflow",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, stackoverflow zebra.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 21,
+"replacement": "Stack Overflow",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, stackoverflow, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 21,
+"replacement": "Stack Overflow",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Stack overflow.",
+"caps": true,
+"expected": []
+},
+{
+"src": "Stack overflow zebra.",
+"caps": true,
+"expected": []
+},
+{
+"src": "Stack overflow, ok",
+"caps": true,
+"expected": []
+},
+{
+"src": "Then it was stack overflow.",
+"caps": true,
+"expected": []
+},
+{
+"src": "Then it was stack overflow zebra.",
+"caps": true,
+"expected": []
+},
+{
+"src": "Then it was stack overflow, ok",
+"caps": true,
+"expected": []
+},
+{
+"src": "We say, stack overflow.",
+"caps": true,
+"expected": []
+},
+{
+"src": "We say, stack overflow zebra.",
+"caps": true,
+"expected": []
+},
+{
+"src": "We say, stack overflow, ok",
+"caps": true,
+"expected": []
+},
+{
+"src": "So on stack overflow.",
+"caps": true,
+"expected": [
+{
+"start": 6,
+"end": 20,
+"replacement": "Stack Overflow",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "So on stack overflow zebra.",
+"caps": true,
+"expected": [
+{
+"start": 6,
+"end": 20,
+"replacement": "Stack Overflow",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "So on stack overflow, ok",
+"caps": true,
+"expected": [
+{
+"start": 6,
+"end": 20,
+"replacement": "Stack Overflow",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "So from stack overflow.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 22,
+"replacement": "Stack Overflow",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "So from stack overflow zebra.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 22,
+"replacement": "Stack Overflow",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "So from stack overflow, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 22,
+"replacement": "Stack Overflow",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Stackoverlow.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 12,
+"replacement": "Stack Overflow",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Stackoverlow zebra.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 12,
+"replacement": "Stack Overflow",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Stackoverlow, ok",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 12,
+"replacement": "Stack Overflow",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was stackoverlow.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 24,
+"replacement": "Stack Overflow",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was stackoverlow zebra.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 24,
+"replacement": "Stack Overflow",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was stackoverlow, ok",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 24,
+"replacement": "Stack Overflow",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, stackoverlow.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 20,
+"replacement": "Stack Overflow",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, stackoverlow zebra.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 20,
+"replacement": "Stack Overflow",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, stackoverlow, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 20,
+"replacement": "Stack Overflow",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Stackoverfow.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 12,
+"replacement": "Stack Overflow",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Stackoverfow zebra.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 12,
+"replacement": "Stack Overflow",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Stackoverfow, ok",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 12,
+"replacement": "Stack Overflow",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was stackoverfow.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 24,
+"replacement": "Stack Overflow",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was stackoverfow zebra.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 24,
+"replacement": "Stack Overflow",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was stackoverfow, ok",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 24,
+"replacement": "Stack Overflow",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, stackoverfow.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 20,
+"replacement": "Stack Overflow",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, stackoverfow zebra.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 20,
+"replacement": "Stack Overflow",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, stackoverfow, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 20,
+"replacement": "Stack Overflow",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Tik tok.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 7,
+"replacement": "TikTok",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Tik tok zebra.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 7,
+"replacement": "TikTok",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Tik tok, ok",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 7,
+"replacement": "TikTok",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was tik tok.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 19,
+"replacement": "TikTok",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was tik tok zebra.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 19,
+"replacement": "TikTok",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was tik tok, ok",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 19,
+"replacement": "TikTok",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, tik tok.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 15,
+"replacement": "TikTok",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, tik tok zebra.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 15,
+"replacement": "TikTok",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, tik tok, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 15,
+"replacement": "TikTok",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Tic tok.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 7,
+"replacement": "TikTok",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Tic tok zebra.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 7,
+"replacement": "TikTok",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Tic tok, ok",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 7,
+"replacement": "TikTok",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was tic tok.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 19,
+"replacement": "TikTok",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was tic tok zebra.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 19,
+"replacement": "TikTok",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was tic tok, ok",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 19,
+"replacement": "TikTok",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, tic tok.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 15,
+"replacement": "TikTok",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, tic tok zebra.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 15,
+"replacement": "TikTok",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, tic tok, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 15,
+"replacement": "TikTok",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "You tube.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 8,
+"replacement": "YouTube",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "You tube zebra.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 8,
+"replacement": "YouTube",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "You tube, ok",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 8,
+"replacement": "YouTube",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was you tube.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 20,
+"replacement": "YouTube",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was you tube zebra.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 20,
+"replacement": "YouTube",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was you tube, ok",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 20,
+"replacement": "YouTube",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, you tube.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 16,
+"replacement": "YouTube",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, you tube zebra.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 16,
+"replacement": "YouTube",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, you tube, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 16,
+"replacement": "YouTube",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Git hub.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 7,
+"replacement": "GitHub",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Git hub zebra.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 7,
+"replacement": "GitHub",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Git hub, ok",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 7,
+"replacement": "GitHub",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was git hub.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 19,
+"replacement": "GitHub",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was git hub zebra.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 19,
+"replacement": "GitHub",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was git hub, ok",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 19,
+"replacement": "GitHub",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, git hub.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 15,
+"replacement": "GitHub",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, git hub zebra.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 15,
+"replacement": "GitHub",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, git hub, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 15,
+"replacement": "GitHub",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Pay pal.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 7,
+"replacement": "PayPal",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Pay pal zebra.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 7,
+"replacement": "PayPal",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Pay pal, ok",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 7,
+"replacement": "PayPal",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was pay pal.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 19,
+"replacement": "PayPal",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was pay pal zebra.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 19,
+"replacement": "PayPal",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was pay pal, ok",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 19,
+"replacement": "PayPal",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, pay pal.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 15,
+"replacement": "PayPal",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, pay pal zebra.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 15,
+"replacement": "PayPal",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, pay pal, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 15,
+"replacement": "PayPal",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Mongo db.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 8,
+"replacement": "MongoDB",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Mongo db zebra.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 8,
+"replacement": "MongoDB",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Mongo db, ok",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 8,
+"replacement": "MongoDB",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was mongo db.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 20,
+"replacement": "MongoDB",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was mongo db zebra.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 20,
+"replacement": "MongoDB",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was mongo db, ok",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 20,
+"replacement": "MongoDB",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, mongo db.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 16,
+"replacement": "MongoDB",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, mongo db zebra.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 16,
+"replacement": "MongoDB",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, mongo db, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 16,
+"replacement": "MongoDB",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Java script.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 11,
+"replacement": "JavaScript",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Java script zebra.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 11,
+"replacement": "JavaScript",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Java script, ok",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 11,
+"replacement": "JavaScript",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was java script.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "JavaScript",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was java script zebra.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "JavaScript",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was java script, ok",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "JavaScript",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, java script.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 19,
+"replacement": "JavaScript",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, java script zebra.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 19,
+"replacement": "JavaScript",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, java script, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 19,
+"replacement": "JavaScript",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Air bnb.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 7,
+"replacement": "Airbnb",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Air bnb zebra.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 7,
+"replacement": "Airbnb",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Air bnb, ok",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 7,
+"replacement": "Airbnb",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was air bnb.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 19,
+"replacement": "Airbnb",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was air bnb zebra.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 19,
+"replacement": "Airbnb",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was air bnb, ok",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 19,
+"replacement": "Airbnb",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, air bnb.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 15,
+"replacement": "Airbnb",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, air bnb zebra.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 15,
+"replacement": "Airbnb",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, air bnb, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 15,
+"replacement": "Airbnb",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Mac book.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 8,
+"replacement": "MacBook",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Mac book zebra.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 8,
+"replacement": "MacBook",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Mac book, ok",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 8,
+"replacement": "MacBook",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was mac book.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 20,
+"replacement": "MacBook",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was mac book zebra.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 20,
+"replacement": "MacBook",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was mac book, ok",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 20,
+"replacement": "MacBook",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, mac book.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 16,
+"replacement": "MacBook",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, mac book zebra.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 16,
+"replacement": "MacBook",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, mac book, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 16,
+"replacement": "MacBook",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Whats app.",
+"caps": true,
+"expected": []
+},
+{
+"src": "Whats app zebra.",
+"caps": true,
+"expected": []
+},
+{
+"src": "Whats app, ok",
+"caps": true,
+"expected": []
+},
+{
+"src": "Then it was whats app.",
+"caps": true,
+"expected": []
+},
+{
+"src": "Then it was whats app zebra.",
+"caps": true,
+"expected": []
+},
+{
+"src": "Then it was whats app, ok",
+"caps": true,
+"expected": []
+},
+{
+"src": "We say, whats app.",
+"caps": true,
+"expected": []
+},
+{
+"src": "We say, whats app zebra.",
+"caps": true,
+"expected": []
+},
+{
+"src": "We say, whats app, ok",
+"caps": true,
+"expected": []
+},
+{
+"src": "So on whats app.",
+"caps": true,
+"expected": [
+{
+"start": 6,
+"end": 15,
+"replacement": "WhatsApp",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "So on whats app zebra.",
+"caps": true,
+"expected": [
+{
+"start": 6,
+"end": 15,
+"replacement": "WhatsApp",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "So on whats app, ok",
+"caps": true,
+"expected": [
+{
+"start": 6,
+"end": 15,
+"replacement": "WhatsApp",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "So via whats app.",
+"caps": true,
+"expected": [
+{
+"start": 7,
+"end": 16,
+"replacement": "WhatsApp",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "So via whats app zebra.",
+"caps": true,
+"expected": [
+{
+"start": 7,
+"end": 16,
+"replacement": "WhatsApp",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "So via whats app, ok",
+"caps": true,
+"expected": [
+{
+"start": 7,
+"end": 16,
+"replacement": "WhatsApp",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Linked in.",
+"caps": true,
+"expected": []
+},
+{
+"src": "Linked in zebra.",
+"caps": true,
+"expected": []
+},
+{
+"src": "Linked in, ok",
+"caps": true,
+"expected": []
+},
+{
+"src": "Linked in profile it.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 9,
+"replacement": "LinkedIn",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Linked in account it.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 9,
+"replacement": "LinkedIn",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was linked in.",
+"caps": true,
+"expected": []
+},
+{
+"src": "Then it was linked in zebra.",
+"caps": true,
+"expected": []
+},
+{
+"src": "Then it was linked in, ok",
+"caps": true,
+"expected": []
+},
+{
+"src": "Then it was linked in profile it.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 21,
+"replacement": "LinkedIn",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was linked in account it.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 21,
+"replacement": "LinkedIn",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, linked in.",
+"caps": true,
+"expected": []
+},
+{
+"src": "We say, linked in zebra.",
+"caps": true,
+"expected": []
+},
+{
+"src": "We say, linked in, ok",
+"caps": true,
+"expected": []
+},
+{
+"src": "We say, linked in profile it.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 17,
+"replacement": "LinkedIn",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, linked in account it.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 17,
+"replacement": "LinkedIn",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Power point.",
+"caps": true,
+"expected": []
+},
+{
+"src": "Power point zebra.",
+"caps": true,
+"expected": []
+},
+{
+"src": "Power point, ok",
+"caps": true,
+"expected": []
+},
+{
+"src": "Power point presentation it.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 11,
+"replacement": "PowerPoint",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Power point presentations it.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 11,
+"replacement": "PowerPoint",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was power point.",
+"caps": true,
+"expected": []
+},
+{
+"src": "Then it was power point zebra.",
+"caps": true,
+"expected": []
+},
+{
+"src": "Then it was power point, ok",
+"caps": true,
+"expected": []
+},
+{
+"src": "Then it was power point presentation it.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "PowerPoint",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was power point presentations it.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "PowerPoint",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, power point.",
+"caps": true,
+"expected": []
+},
+{
+"src": "We say, power point zebra.",
+"caps": true,
+"expected": []
+},
+{
+"src": "We say, power point, ok",
+"caps": true,
+"expected": []
+},
+{
+"src": "We say, power point presentation it.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 19,
+"replacement": "PowerPoint",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, power point presentations it.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 19,
+"replacement": "PowerPoint",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Ikae.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 4,
+"replacement": "IKEA",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Ikae zebra.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 4,
+"replacement": "IKEA",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Ikae, ok",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 4,
+"replacement": "IKEA",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was ikae.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 16,
+"replacement": "IKEA",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was ikae zebra.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 16,
+"replacement": "IKEA",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was ikae, ok",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 16,
+"replacement": "IKEA",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, ikae.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 12,
+"replacement": "IKEA",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, ikae zebra.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 12,
+"replacement": "IKEA",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, ikae, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 12,
+"replacement": "IKEA",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Ikia.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 4,
+"replacement": "IKEA",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Ikia zebra.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 4,
+"replacement": "IKEA",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Ikia, ok",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 4,
+"replacement": "IKEA",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was ikia.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 16,
+"replacement": "IKEA",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was ikia zebra.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 16,
+"replacement": "IKEA",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was ikia, ok",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 16,
+"replacement": "IKEA",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, ikia.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 12,
+"replacement": "IKEA",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, ikia zebra.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 12,
+"replacement": "IKEA",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, ikia, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 12,
+"replacement": "IKEA",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Mcdonalds.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 9,
+"replacement": "McDonald's",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Mcdonalds zebra.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 9,
+"replacement": "McDonald's",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Mcdonalds, ok",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 9,
+"replacement": "McDonald's",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was mcdonalds.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 21,
+"replacement": "McDonald's",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was mcdonalds zebra.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 21,
+"replacement": "McDonald's",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was mcdonalds, ok",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 21,
+"replacement": "McDonald's",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, mcdonalds.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 17,
+"replacement": "McDonald's",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, mcdonalds zebra.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 17,
+"replacement": "McDonald's",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, mcdonalds, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 17,
+"replacement": "McDonald's",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Macdonalds.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 10,
+"replacement": "McDonald's",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Macdonalds zebra.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 10,
+"replacement": "McDonald's",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Macdonalds, ok",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 10,
+"replacement": "McDonald's",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was macdonalds.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 22,
+"replacement": "McDonald's",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was macdonalds zebra.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 22,
+"replacement": "McDonald's",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was macdonalds, ok",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 22,
+"replacement": "McDonald's",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, macdonalds.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 18,
+"replacement": "McDonald's",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, macdonalds zebra.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 18,
+"replacement": "McDonald's",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, macdonalds, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 18,
+"replacement": "McDonald's",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Crome.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 5,
+"replacement": "Chrome",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Crome zebra.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 5,
+"replacement": "Chrome",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Crome, ok",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 5,
+"replacement": "Chrome",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was crome.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 17,
+"replacement": "chrome",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was crome zebra.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 17,
+"replacement": "chrome",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was crome, ok",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 17,
+"replacement": "chrome",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, crome.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 13,
+"replacement": "chrome",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, crome zebra.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 13,
+"replacement": "chrome",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, crome, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 13,
+"replacement": "chrome",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Postgress.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 9,
+"replacement": "Postgres",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Postgress zebra.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 9,
+"replacement": "Postgres",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Postgress, ok",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 9,
+"replacement": "Postgres",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was postgress.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 21,
+"replacement": "Postgres",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was postgress zebra.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 21,
+"replacement": "Postgres",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was postgress, ok",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 21,
+"replacement": "Postgres",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, postgress.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 17,
+"replacement": "Postgres",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, postgress zebra.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 17,
+"replacement": "Postgres",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, postgress, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 17,
+"replacement": "Postgres",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Since march.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 11,
+"replacement": "Since March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Since march zebra.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 11,
+"replacement": "Since March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Since march, ok",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 11,
+"replacement": "Since March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was since march.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "since March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was since march zebra.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "since March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was since march, ok",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "since March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, since march.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 19,
+"replacement": "since March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, since march zebra.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 19,
+"replacement": "since March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, since march, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 19,
+"replacement": "since March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "So the since march.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So the since march zebra.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So the since march, ok",
+"caps": true,
+"expected": []
+},
+{
+"src": "So a since march.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So a since march zebra.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So a since march, ok",
+"caps": true,
+"expected": []
+},
+{
+"src": "Until march.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 11,
+"replacement": "Until March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Until march zebra.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 11,
+"replacement": "Until March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Until march, ok",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 11,
+"replacement": "Until March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was until march.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "until March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was until march zebra.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "until March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was until march, ok",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "until March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, until march.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 19,
+"replacement": "until March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, until march zebra.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 19,
+"replacement": "until March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, until march, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 19,
+"replacement": "until March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "So the until march.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So the until march zebra.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So the until march, ok",
+"caps": true,
+"expected": []
+},
+{
+"src": "So a until march.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So a until march zebra.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So a until march, ok",
+"caps": true,
+"expected": []
+},
+{
+"src": "In march.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 8,
+"replacement": "In March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "In march zebra.",
+"caps": true,
+"expected": []
+},
+{
+"src": "In march, ok",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 8,
+"replacement": "In March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "In march $ it.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 8,
+"replacement": "In March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "In march . it.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 8,
+"replacement": "In March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was in march.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 20,
+"replacement": "in March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was in march zebra.",
+"caps": true,
+"expected": []
+},
+{
+"src": "Then it was in march, ok",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 20,
+"replacement": "in March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was in march $ it.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 20,
+"replacement": "in March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was in march . it.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 20,
+"replacement": "in March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, in march.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 16,
+"replacement": "in March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, in march zebra.",
+"caps": true,
+"expected": []
+},
+{
+"src": "We say, in march, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 16,
+"replacement": "in March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, in march $ it.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 16,
+"replacement": "in March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, in march . it.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 16,
+"replacement": "in March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "So the in march.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So the in march zebra.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So the in march, ok",
+"caps": true,
+"expected": []
+},
+{
+"src": "So the in march $ it.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So the in march . it.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So a in march.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So a in march zebra.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So a in march, ok",
+"caps": true,
+"expected": []
+},
+{
+"src": "So a in march $ it.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So a in march . it.",
+"caps": true,
+"expected": []
+},
+{
+"src": "By march.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 8,
+"replacement": "By March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "By march zebra.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 8,
+"replacement": "By March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "By march, ok",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 8,
+"replacement": "By March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was by march.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 20,
+"replacement": "by March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was by march zebra.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 20,
+"replacement": "by March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was by march, ok",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 20,
+"replacement": "by March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, by march.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 16,
+"replacement": "by March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, by march zebra.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 16,
+"replacement": "by March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, by march, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 16,
+"replacement": "by March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "So the by march.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So the by march zebra.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So the by march, ok",
+"caps": true,
+"expected": []
+},
+{
+"src": "So a by march.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So a by march zebra.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So a by march, ok",
+"caps": true,
+"expected": []
+},
+{
+"src": "During march.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 12,
+"replacement": "During March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "During march zebra.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 12,
+"replacement": "During March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "During march, ok",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 12,
+"replacement": "During March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was during march.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 24,
+"replacement": "during March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was during march zebra.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 24,
+"replacement": "during March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was during march, ok",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 24,
+"replacement": "during March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, during march.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 20,
+"replacement": "during March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, during march zebra.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 20,
+"replacement": "during March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, during march, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 20,
+"replacement": "during March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "So the during march.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So the during march zebra.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So the during march, ok",
+"caps": true,
+"expected": []
+},
+{
+"src": "So a during march.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So a during march zebra.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So a during march, ok",
+"caps": true,
+"expected": []
+},
+{
+"src": "Early march.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 11,
+"replacement": "Early March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Early march zebra.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 11,
+"replacement": "Early March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Early march, ok",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 11,
+"replacement": "Early March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was early march.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "early March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was early march zebra.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "early March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was early march, ok",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "early March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, early march.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 19,
+"replacement": "early March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, early march zebra.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 19,
+"replacement": "early March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, early march, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 19,
+"replacement": "early March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "So the early march.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So the early march zebra.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So the early march, ok",
+"caps": true,
+"expected": []
+},
+{
+"src": "So a early march.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So a early march zebra.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So a early march, ok",
+"caps": true,
+"expected": []
+},
+{
+"src": "Late march.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 10,
+"replacement": "Late March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Late march zebra.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 10,
+"replacement": "Late March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Late march, ok",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 10,
+"replacement": "Late March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was late march.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 22,
+"replacement": "late March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was late march zebra.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 22,
+"replacement": "late March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was late march, ok",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 22,
+"replacement": "late March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, late march.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 18,
+"replacement": "late March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, late march zebra.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 18,
+"replacement": "late March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, late march, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 18,
+"replacement": "late March",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "So the late march.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So the late march zebra.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So the late march, ok",
+"caps": true,
+"expected": []
+},
+{
+"src": "So a late march.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So a late march zebra.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So a late march, ok",
+"caps": true,
+"expected": []
+},
+{
+"src": "Since may.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 9,
+"replacement": "Since May",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Since may zebra.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 9,
+"replacement": "Since May",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Since may, ok",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 9,
+"replacement": "Since May",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was since may.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 21,
+"replacement": "since May",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was since may zebra.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 21,
+"replacement": "since May",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was since may, ok",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 21,
+"replacement": "since May",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, since may.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 17,
+"replacement": "since May",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, since may zebra.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 17,
+"replacement": "since May",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, since may, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 17,
+"replacement": "since May",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "So the since may.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So the since may zebra.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So the since may, ok",
+"caps": true,
+"expected": []
+},
+{
+"src": "So a since may.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So a since may zebra.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So a since may, ok",
+"caps": true,
+"expected": []
+},
+{
+"src": "Until may.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 9,
+"replacement": "Until May",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Until may zebra.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 9,
+"replacement": "Until May",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Until may, ok",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 9,
+"replacement": "Until May",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was until may.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 21,
+"replacement": "until May",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was until may zebra.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 21,
+"replacement": "until May",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was until may, ok",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 21,
+"replacement": "until May",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, until may.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 17,
+"replacement": "until May",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, until may zebra.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 17,
+"replacement": "until May",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, until may, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 17,
+"replacement": "until May",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "So the until may.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So the until may zebra.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So the until may, ok",
+"caps": true,
+"expected": []
+},
+{
+"src": "So a until may.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So a until may zebra.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So a until may, ok",
+"caps": true,
+"expected": []
+},
+{
+"src": "In may.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 6,
+"replacement": "In May",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "In may zebra.",
+"caps": true,
+"expected": []
+},
+{
+"src": "In may, ok",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 6,
+"replacement": "In May",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "In may $ it.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 6,
+"replacement": "In May",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "In may . it.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 6,
+"replacement": "In May",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was in may.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 18,
+"replacement": "in May",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was in may zebra.",
+"caps": true,
+"expected": []
+},
+{
+"src": "Then it was in may, ok",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 18,
+"replacement": "in May",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was in may $ it.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 18,
+"replacement": "in May",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was in may . it.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 18,
+"replacement": "in May",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, in may.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 14,
+"replacement": "in May",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, in may zebra.",
+"caps": true,
+"expected": []
+},
+{
+"src": "We say, in may, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 14,
+"replacement": "in May",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, in may $ it.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 14,
+"replacement": "in May",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, in may . it.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 14,
+"replacement": "in May",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "So the in may.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So the in may zebra.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So the in may, ok",
+"caps": true,
+"expected": []
+},
+{
+"src": "So the in may $ it.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So the in may . it.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So a in may.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So a in may zebra.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So a in may, ok",
+"caps": true,
+"expected": []
+},
+{
+"src": "So a in may $ it.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So a in may . it.",
+"caps": true,
+"expected": []
+},
+{
+"src": "During may.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 10,
+"replacement": "During May",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "During may zebra.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 10,
+"replacement": "During May",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "During may, ok",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 10,
+"replacement": "During May",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was during may.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 22,
+"replacement": "during May",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was during may zebra.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 22,
+"replacement": "during May",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was during may, ok",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 22,
+"replacement": "during May",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, during may.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 18,
+"replacement": "during May",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, during may zebra.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 18,
+"replacement": "during May",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, during may, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 18,
+"replacement": "during May",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "So the during may.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So the during may zebra.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So the during may, ok",
+"caps": true,
+"expected": []
+},
+{
+"src": "So a during may.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So a during may zebra.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So a during may, ok",
+"caps": true,
+"expected": []
+},
+{
+"src": "Valentines day.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 14,
+"replacement": "Valentine's Day",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Valentines day zebra.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 14,
+"replacement": "Valentine's Day",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Valentines day, ok",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 14,
+"replacement": "Valentine's Day",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was valentines day.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 26,
+"replacement": "Valentine's Day",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was valentines day zebra.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 26,
+"replacement": "Valentine's Day",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was valentines day, ok",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 26,
+"replacement": "Valentine's Day",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, valentines day.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 22,
+"replacement": "Valentine's Day",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, valentines day zebra.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 22,
+"replacement": "Valentine's Day",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, valentines day, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 22,
+"replacement": "Valentine's Day",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Mothers day.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 11,
+"replacement": "Mother's Day",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Mothers day zebra.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 11,
+"replacement": "Mother's Day",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Mothers day, ok",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 11,
+"replacement": "Mother's Day",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was mothers day.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "Mother's Day",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was mothers day zebra.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "Mother's Day",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was mothers day, ok",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "Mother's Day",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, mothers day.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 19,
+"replacement": "Mother's Day",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, mothers day zebra.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 19,
+"replacement": "Mother's Day",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, mothers day, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 19,
+"replacement": "Mother's Day",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Fathers day.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 11,
+"replacement": "Father's Day",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Fathers day zebra.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 11,
+"replacement": "Father's Day",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Fathers day, ok",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 11,
+"replacement": "Father's Day",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was fathers day.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "Father's Day",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was fathers day zebra.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "Father's Day",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was fathers day, ok",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "Father's Day",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, fathers day.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 19,
+"replacement": "Father's Day",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, fathers day zebra.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 19,
+"replacement": "Father's Day",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, fathers day, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 19,
+"replacement": "Father's Day",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "New years eve.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 13,
+"replacement": "New Year's Eve",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "New years eve zebra.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 13,
+"replacement": "New Year's Eve",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "New years eve, ok",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 13,
+"replacement": "New Year's Eve",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was new years eve.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 25,
+"replacement": "New Year's Eve",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was new years eve zebra.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 25,
+"replacement": "New Year's Eve",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was new years eve, ok",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 25,
+"replacement": "New Year's Eve",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, new years eve.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 21,
+"replacement": "New Year's Eve",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, new years eve zebra.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 21,
+"replacement": "New Year's Eve",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, new years eve, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 21,
+"replacement": "New Year's Eve",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "New years day.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 13,
+"replacement": "New Year's Day",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "New years day zebra.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 13,
+"replacement": "New Year's Day",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "New years day, ok",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 13,
+"replacement": "New Year's Day",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was new years day.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 25,
+"replacement": "New Year's Day",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was new years day zebra.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 25,
+"replacement": "New Year's Day",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was new years day, ok",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 25,
+"replacement": "New Year's Day",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, new years day.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 21,
+"replacement": "New Year's Day",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, new years day zebra.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 21,
+"replacement": "New Year's Day",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, new years day, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 21,
+"replacement": "New Year's Day",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Nasa.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 4,
+"replacement": "NASA",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Nasa zebra.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 4,
+"replacement": "NASA",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Nasa, ok",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 4,
+"replacement": "NASA",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was nasa.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 16,
+"replacement": "NASA",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was nasa zebra.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 16,
+"replacement": "NASA",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was nasa, ok",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 16,
+"replacement": "NASA",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, nasa.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 12,
+"replacement": "NASA",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, nasa zebra.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 12,
+"replacement": "NASA",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, nasa, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 12,
+"replacement": "NASA",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Black sea.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 9,
+"replacement": "Black Sea",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Black sea zebra.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 9,
+"replacement": "Black Sea",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Black sea, ok",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 9,
+"replacement": "Black Sea",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Black sea bass it.",
+"caps": true,
+"expected": []
+},
+{
+"src": "Black sea bream it.",
+"caps": true,
+"expected": []
+},
+{
+"src": "Then it was black sea.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 21,
+"replacement": "Black Sea",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was black sea zebra.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 21,
+"replacement": "Black Sea",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was black sea, ok",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 21,
+"replacement": "Black Sea",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was black sea bass it.",
+"caps": true,
+"expected": []
+},
+{
+"src": "Then it was black sea bream it.",
+"caps": true,
+"expected": []
+},
+{
+"src": "We say, black sea.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 17,
+"replacement": "Black Sea",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, black sea zebra.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 17,
+"replacement": "Black Sea",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, black sea, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 17,
+"replacement": "Black Sea",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, black sea bass it.",
+"caps": true,
+"expected": []
+},
+{
+"src": "We say, black sea bream it.",
+"caps": true,
+"expected": []
+},
+{
+"src": "Red sea.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 7,
+"replacement": "Red Sea",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Red sea zebra.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 7,
+"replacement": "Red Sea",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Red sea, ok",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 7,
+"replacement": "Red Sea",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Red sea bass it.",
+"caps": true,
+"expected": []
+},
+{
+"src": "Red sea bream it.",
+"caps": true,
+"expected": []
+},
+{
+"src": "Then it was red sea.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 19,
+"replacement": "Red Sea",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was red sea zebra.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 19,
+"replacement": "Red Sea",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was red sea, ok",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 19,
+"replacement": "Red Sea",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was red sea bass it.",
+"caps": true,
+"expected": []
+},
+{
+"src": "Then it was red sea bream it.",
+"caps": true,
+"expected": []
+},
+{
+"src": "We say, red sea.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 15,
+"replacement": "Red Sea",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, red sea zebra.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 15,
+"replacement": "Red Sea",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, red sea, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 15,
+"replacement": "Red Sea",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, red sea bass it.",
+"caps": true,
+"expected": []
+},
+{
+"src": "We say, red sea bream it.",
+"caps": true,
+"expected": []
+},
+{
+"src": "Central park.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 12,
+"replacement": "Central Park",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Central park zebra.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 12,
+"replacement": "Central Park",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Central park, ok",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 12,
+"replacement": "Central Park",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was central park.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 24,
+"replacement": "Central Park",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was central park zebra.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 24,
+"replacement": "Central Park",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was central park, ok",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 24,
+"replacement": "Central Park",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, central park.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 20,
+"replacement": "Central Park",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, central park zebra.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 20,
+"replacement": "Central Park",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, central park, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 20,
+"replacement": "Central Park",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "So a central park.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So a central park zebra.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So a central park, ok",
+"caps": true,
+"expected": []
+},
+{
+"src": "So the central park.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So the central park zebra.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So the central park, ok",
+"caps": true,
+"expected": []
+},
+{
+"src": "Long island.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 11,
+"replacement": "Long Island",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Long island zebra.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 11,
+"replacement": "Long Island",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Long island, ok",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 11,
+"replacement": "Long Island",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was long island.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "Long Island",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was long island zebra.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "Long Island",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was long island, ok",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "Long Island",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, long island.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 19,
+"replacement": "Long Island",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, long island zebra.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 19,
+"replacement": "Long Island",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, long island, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 19,
+"replacement": "Long Island",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "So a long island.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So a long island zebra.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So a long island, ok",
+"caps": true,
+"expected": []
+},
+{
+"src": "So the long island.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So the long island zebra.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So the long island, ok",
+"caps": true,
+"expected": []
+},
+{
+"src": "New jersey.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 10,
+"replacement": "New Jersey",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "New jersey zebra.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 10,
+"replacement": "New Jersey",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "New jersey, ok",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 10,
+"replacement": "New Jersey",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was new jersey.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 22,
+"replacement": "New Jersey",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was new jersey zebra.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 22,
+"replacement": "New Jersey",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was new jersey, ok",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 22,
+"replacement": "New Jersey",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, new jersey.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 18,
+"replacement": "New Jersey",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, new jersey zebra.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 18,
+"replacement": "New Jersey",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "We say, new jersey, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 18,
+"replacement": "New Jersey",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "So a new jersey.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So a new jersey zebra.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So a new jersey, ok",
+"caps": true,
+"expected": []
+},
+{
+"src": "So the new jersey.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So the new jersey zebra.",
+"caps": true,
+"expected": []
+},
+{
+"src": "So the new jersey, ok",
+"caps": true,
+"expected": []
+},
+{
+"src": "Belife.",
+"caps": true,
+"expected": []
+},
+{
+"src": "Belife zebra.",
+"caps": true,
+"expected": []
+},
+{
+"src": "Belife, ok",
+"caps": true,
+"expected": []
+},
+{
+"src": "Then it was belife.",
+"caps": true,
+"expected": []
+},
+{
+"src": "Then it was belife zebra.",
+"caps": true,
+"expected": []
+},
+{
+"src": "Then it was belife, ok",
+"caps": true,
+"expected": []
+},
+{
+"src": "We say, belife.",
+"caps": true,
+"expected": []
+},
+{
+"src": "We say, belife zebra.",
+"caps": true,
+"expected": []
+},
+{
+"src": "We say, belife, ok",
+"caps": true,
+"expected": []
+},
+{
+"src": "So my belife.",
+"caps": true,
+"expected": [
+{
+"start": 6,
+"end": 12,
+"replacement": "belief",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "So my belife zebra.",
+"caps": true,
+"expected": [
+{
+"start": 6,
+"end": 12,
+"replacement": "belief",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "So my belife, ok",
+"caps": true,
+"expected": [
+{
+"start": 6,
+"end": 12,
+"replacement": "belief",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "So your belife.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 14,
+"replacement": "belief",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "So your belife zebra.",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 14,
+"replacement": "belief",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "So your belife, ok",
+"caps": true,
+"expected": [
+{
+"start": 8,
+"end": 14,
+"replacement": "belief",
+"rule": "phrases"
+}
+]
+},
+{
 "src": "Gmail.",
 "caps": true,
 "expected": []
@@ -137772,12 +145591,26 @@
 {
 "src": "Google drive it.",
 "caps": true,
-"expected": []
+"expected": [
+{
+"start": 0,
+"end": 12,
+"replacement": "Google Drive",
+"rule": "phrases"
+}
+]
 },
 {
 "src": "Google sheets it.",
 "caps": true,
-"expected": []
+"expected": [
+{
+"start": 0,
+"end": 13,
+"replacement": "Google Sheets",
+"rule": "phrases"
+}
+]
 },
 {
 "src": "Then it was google.",
@@ -137821,9 +145654,9 @@
 "expected": [
 {
 "start": 12,
-"end": 18,
-"replacement": "Google",
-"rule": "name-capitals"
+"end": 24,
+"replacement": "Google Drive",
+"rule": "phrases"
 }
 ]
 },
@@ -137833,9 +145666,9 @@
 "expected": [
 {
 "start": 12,
-"end": 18,
-"replacement": "Google",
-"rule": "name-capitals"
+"end": 25,
+"replacement": "Google Sheets",
+"rule": "phrases"
 }
 ]
 },
@@ -137881,9 +145714,9 @@
 "expected": [
 {
 "start": 8,
-"end": 14,
-"replacement": "Google",
-"rule": "name-capitals"
+"end": 20,
+"replacement": "Google Drive",
+"rule": "phrases"
 }
 ]
 },
@@ -137893,9 +145726,9 @@
 "expected": [
 {
 "start": 8,
-"end": 14,
-"replacement": "Google",
-"rule": "name-capitals"
+"end": 21,
+"replacement": "Google Sheets",
+"rule": "phrases"
 }
 ]
 },
@@ -138308,10 +146141,10 @@
 "caps": true,
 "expected": [
 {
-"start": 13,
+"start": 3,
 "end": 20,
-"replacement": "Windows",
-"rule": "name-capitals"
+"replacement": "Microsoft Windows",
+"rule": "phrases"
 }
 ]
 },
@@ -138320,10 +146153,10 @@
 "caps": true,
 "expected": [
 {
-"start": 13,
+"start": 3,
 "end": 20,
-"replacement": "Windows",
-"rule": "name-capitals"
+"replacement": "Microsoft Windows",
+"rule": "phrases"
 }
 ]
 },
@@ -138332,10 +146165,10 @@
 "caps": true,
 "expected": [
 {
-"start": 13,
+"start": 3,
 "end": 20,
-"replacement": "Windows",
-"rule": "name-capitals"
+"replacement": "Microsoft Windows",
+"rule": "phrases"
 }
 ]
 },
@@ -138899,15 +146732,9 @@
 "expected": [
 {
 "start": 3,
-"end": 9,
-"replacement": "Google",
-"rule": "name-capitals"
-},
-{
-"start": 10,
 "end": 16,
-"replacement": "Chrome",
-"rule": "name-capitals"
+"replacement": "Google Chrome",
+"rule": "phrases"
 }
 ]
 },
@@ -138917,15 +146744,9 @@
 "expected": [
 {
 "start": 3,
-"end": 9,
-"replacement": "Google",
-"rule": "name-capitals"
-},
-{
-"start": 10,
 "end": 16,
-"replacement": "Chrome",
-"rule": "name-capitals"
+"replacement": "Google Chrome",
+"rule": "phrases"
 }
 ]
 },
@@ -138935,15 +146756,9 @@
 "expected": [
 {
 "start": 3,
-"end": 9,
-"replacement": "Google",
-"rule": "name-capitals"
-},
-{
-"start": 10,
 "end": 16,
-"replacement": "Chrome",
-"rule": "name-capitals"
+"replacement": "Google Chrome",
+"rule": "phrases"
 }
 ]
 },
@@ -139328,6 +147143,2396 @@
 },
 {
 "src": "x = foo();\ny = alot;\nz = bar();",
+"caps": true,
+"expected": []
+},
+{
+"src": "Then it was new zealand.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "New Zealand",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was new zealand.",
+"caps": false,
+"expected": []
+},
+{
+"src": "Then it was new york.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 20,
+"replacement": "New York",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was new york.",
+"caps": false,
+"expected": []
+},
+{
+"src": "Then it was new york city.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 25,
+"replacement": "New York City",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was new york city.",
+"caps": false,
+"expected": []
+},
+{
+"src": "Then it was new mexico.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 22,
+"replacement": "New Mexico",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was new mexico.",
+"caps": false,
+"expected": []
+},
+{
+"src": "Then it was new hampshire.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 25,
+"replacement": "New Hampshire",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was new hampshire.",
+"caps": false,
+"expected": []
+},
+{
+"src": "Then it was new orleans.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "New Orleans",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was new orleans.",
+"caps": false,
+"expected": []
+},
+{
+"src": "Then it was new england.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "New England",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was new england.",
+"caps": false,
+"expected": []
+},
+{
+"src": "Then it was new delhi.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 21,
+"replacement": "New Delhi",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was new delhi.",
+"caps": false,
+"expected": []
+},
+{
+"src": "Then it was new brunswick.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 25,
+"replacement": "New Brunswick",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was new brunswick.",
+"caps": false,
+"expected": []
+},
+{
+"src": "Then it was new caledonia.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 25,
+"replacement": "New Caledonia",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was new south wales.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 27,
+"replacement": "New South Wales",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was papua new guinea.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 28,
+"replacement": "Papua New Guinea",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was north america.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 25,
+"replacement": "North America",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was south america.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 25,
+"replacement": "South America",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was central america.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 27,
+"replacement": "Central America",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was latin america.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 25,
+"replacement": "Latin America",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was north korea.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "North Korea",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was south korea.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "South Korea",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was north carolina.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 26,
+"replacement": "North Carolina",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was south carolina.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 26,
+"replacement": "South Carolina",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was north dakota.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 24,
+"replacement": "North Dakota",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was south dakota.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 24,
+"replacement": "South Dakota",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was west virginia.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 25,
+"replacement": "West Virginia",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was rhode island.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 24,
+"replacement": "Rhode Island",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was south africa.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 24,
+"replacement": "South Africa",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was south sudan.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "South Sudan",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was north macedonia.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 27,
+"replacement": "North Macedonia",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was northern ireland.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 28,
+"replacement": "Northern Ireland",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was saudi arabia.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 24,
+"replacement": "Saudi Arabia",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was sri lanka.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 21,
+"replacement": "Sri Lanka",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was costa rica.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 22,
+"replacement": "Costa Rica",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was puerto rico.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "Puerto Rico",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was el salvador.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "El Salvador",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was sierra leone.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 24,
+"replacement": "Sierra Leone",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was burkina faso.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 24,
+"replacement": "Burkina Faso",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was cape verde.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 22,
+"replacement": "Cape Verde",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was ivory coast.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "Ivory Coast",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was dominican republic.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 30,
+"replacement": "Dominican Republic",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was czech republic.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 26,
+"replacement": "Czech Republic",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was equatorial guinea.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 29,
+"replacement": "Equatorial Guinea",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was bosnia and herzegovina.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 34,
+"replacement": "Bosnia and Herzegovina",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was trinidad and tobago.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 31,
+"replacement": "Trinidad and Tobago",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was united states.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 25,
+"replacement": "United States",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was united kingdom.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 26,
+"replacement": "United Kingdom",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was united nations.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 26,
+"replacement": "United Nations",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was united arab emirates.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 32,
+"replacement": "United Arab Emirates",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was european union.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 26,
+"replacement": "European Union",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was hong kong.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 21,
+"replacement": "Hong Kong",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was san francisco.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 25,
+"replacement": "San Francisco",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was san diego.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 21,
+"replacement": "San Diego",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was san antonio.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "San Antonio",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was san jose.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 20,
+"replacement": "San Jose",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was san juan.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 20,
+"replacement": "San Juan",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was san marino.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 22,
+"replacement": "San Marino",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was san salvador.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 24,
+"replacement": "San Salvador",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was los angeles.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "Los Angeles",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was las vegas.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 21,
+"replacement": "Las Vegas",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was santa barbara.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 25,
+"replacement": "Santa Barbara",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was santa monica.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 24,
+"replacement": "Santa Monica",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was salt lake city.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 26,
+"replacement": "Salt Lake City",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was kansas city.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "Kansas City",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was oklahoma city.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 25,
+"replacement": "Oklahoma City",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was el paso.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 19,
+"replacement": "El Paso",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was ann arbor.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 21,
+"replacement": "Ann Arbor",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was baton rouge.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "Baton Rouge",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was des moines.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 22,
+"replacement": "Des Moines",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was fort worth.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 22,
+"replacement": "Fort Worth",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was palo alto.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 21,
+"replacement": "Palo Alto",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was silicon valley.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 26,
+"replacement": "Silicon Valley",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was beverly hills.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 25,
+"replacement": "Beverly Hills",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was staten island.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 25,
+"replacement": "Staten Island",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was coney island.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 24,
+"replacement": "Coney Island",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was washington dc.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 25,
+"replacement": "Washington DC",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was mexico city.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "Mexico City",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was panama city.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "Panama City",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was kuwait city.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "Kuwait City",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was vatican city.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 24,
+"replacement": "Vatican City",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was guatemala city.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 26,
+"replacement": "Guatemala City",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was ho chi minh city.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 28,
+"replacement": "Ho Chi Minh City",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was quebec city.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "Quebec City",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was buenos aires.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 24,
+"replacement": "Buenos Aires",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was rio de janeiro.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 26,
+"replacement": "Rio de Janeiro",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was sao paulo.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 21,
+"replacement": "Sao Paulo",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was la paz.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 18,
+"replacement": "La Paz",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was santo domingo.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 25,
+"replacement": "Santo Domingo",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was port louis.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 22,
+"replacement": "Port Louis",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was cape town.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 21,
+"replacement": "Cape Town",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was addis ababa.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "Addis Ababa",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was dar es salaam.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 25,
+"replacement": "Dar es Salaam",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was abu dhabi.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 21,
+"replacement": "Abu Dhabi",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was tel aviv.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 20,
+"replacement": "Tel Aviv",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was kuala lumpur.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 24,
+"replacement": "Kuala Lumpur",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was phnom penh.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 22,
+"replacement": "Phnom Penh",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was johor bahru.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "Johor Bahru",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was kota kinabalu.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 25,
+"replacement": "Kota Kinabalu",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was luang prabang.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 25,
+"replacement": "Luang Prabang",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was alice springs.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 25,
+"replacement": "Alice Springs",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was british columbia.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 28,
+"replacement": "British Columbia",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was nova scotia.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "Nova Scotia",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was prince edward island.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 32,
+"replacement": "Prince Edward Island",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was middle east.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "Middle East",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was atlantic ocean.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 26,
+"replacement": "Atlantic Ocean",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was pacific ocean.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 25,
+"replacement": "Pacific Ocean",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was indian ocean.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 24,
+"replacement": "Indian Ocean",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was arctic ocean.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 24,
+"replacement": "Arctic Ocean",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was mediterranean sea.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 29,
+"replacement": "Mediterranean Sea",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was caribbean sea.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 25,
+"replacement": "Caribbean Sea",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was baltic sea.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 22,
+"replacement": "Baltic Sea",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was caspian sea.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "Caspian Sea",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was north sea.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 21,
+"replacement": "North Sea",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was south china sea.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 27,
+"replacement": "South China Sea",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was suez canal.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 22,
+"replacement": "Suez Canal",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was panama canal.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 24,
+"replacement": "Panama Canal",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was niagara falls.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 25,
+"replacement": "Niagara Falls",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was grand canyon.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 24,
+"replacement": "Grand Canyon",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was mount everest.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 25,
+"replacement": "Mount Everest",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was eiffel tower.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 24,
+"replacement": "Eiffel Tower",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was big ben.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 19,
+"replacement": "Big Ben",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was times square.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 24,
+"replacement": "Times Square",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was wall street.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "Wall Street",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was pearl harbor.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 24,
+"replacement": "Pearl Harbor",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was harvard university.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 30,
+"replacement": "Harvard University",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was stanford university.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 31,
+"replacement": "Stanford University",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was yale university.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 27,
+"replacement": "Yale University",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was princeton university.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 32,
+"replacement": "Princeton University",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was columbia university.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 31,
+"replacement": "Columbia University",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was oxford university.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 29,
+"replacement": "Oxford University",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was cambridge university.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 32,
+"replacement": "Cambridge University",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was boston university.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 29,
+"replacement": "Boston University",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was new york university.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 31,
+"replacement": "New York University",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was world health organization.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 37,
+"replacement": "World Health Organization",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was world trade organization.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 36,
+"replacement": "World Trade Organization",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was world bank.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 22,
+"replacement": "World Bank",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was world war ii.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 24,
+"replacement": "World War II",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was world war 2.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "World War 2",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was world war two.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 25,
+"replacement": "World War Two",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was world war 1.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "World War 1",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was world war one.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 25,
+"replacement": "World War One",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was boxing day.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 22,
+"replacement": "Boxing Day",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was christmas day.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 25,
+"replacement": "Christmas Day",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was christmas eve.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 25,
+"replacement": "Christmas Eve",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was easter sunday.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 25,
+"replacement": "Easter Sunday",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was black friday.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 24,
+"replacement": "Black Friday",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was cyber monday.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 24,
+"replacement": "Cyber Monday",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was independence day.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 28,
+"replacement": "Independence Day",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was memorial day.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 24,
+"replacement": "Memorial Day",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was labor day.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 21,
+"replacement": "Labor Day",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was labour day.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 22,
+"replacement": "Labour Day",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was veterans day.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 24,
+"replacement": "Veterans Day",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was remembrance day.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 27,
+"replacement": "Remembrance Day",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was thanksgiving day.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 28,
+"replacement": "Thanksgiving Day",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was groundhog day.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 25,
+"replacement": "Groundhog Day",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was mother's day.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 24,
+"replacement": "Mother's Day",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was father's day.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 24,
+"replacement": "Father's Day",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was valentine's day.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 27,
+"replacement": "Valentine's Day",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was new year's eve.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 26,
+"replacement": "New Year's Eve",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was new year's day.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 26,
+"replacement": "New Year's Day",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was google maps.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "Google Maps",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was google docs.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "Google Docs",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was google sheets.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 25,
+"replacement": "Google Sheets",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was google slides.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 25,
+"replacement": "Google Slides",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was google drive.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 24,
+"replacement": "Google Drive",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was google meet.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "Google Meet",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was google calendar.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 27,
+"replacement": "Google Calendar",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was google chrome.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 25,
+"replacement": "Google Chrome",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was google play.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "Google Play",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was google scholar.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 26,
+"replacement": "Google Scholar",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was google classroom.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 28,
+"replacement": "Google Classroom",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was google analytics.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 28,
+"replacement": "Google Analytics",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was google cloud.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 24,
+"replacement": "Google Cloud",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was microsoft word.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 26,
+"replacement": "Microsoft Word",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was microsoft excel.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 27,
+"replacement": "Microsoft Excel",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was microsoft office.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 28,
+"replacement": "Microsoft Office",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was microsoft teams.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 27,
+"replacement": "Microsoft Teams",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was microsoft edge.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 26,
+"replacement": "Microsoft Edge",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was microsoft outlook.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 29,
+"replacement": "Microsoft Outlook",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was microsoft windows.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 29,
+"replacement": "Microsoft Windows",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was visual studio.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 25,
+"replacement": "Visual Studio",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was visual studio code.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 30,
+"replacement": "Visual Studio Code",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was vs code.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 19,
+"replacement": "VS Code",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was amazon prime.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 24,
+"replacement": "Amazon Prime",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was amazon web services.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 31,
+"replacement": "Amazon Web Services",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was apple watch.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "Apple Watch",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was apple music.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 23,
+"replacement": "Apple Music",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was apple pay.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 21,
+"replacement": "Apple Pay",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was apple tv.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 20,
+"replacement": "Apple TV",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was game boy.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 20,
+"replacement": "Game Boy",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was nintendo switch.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 27,
+"replacement": "Nintendo Switch",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was harry potter.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 24,
+"replacement": "Harry Potter",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was star wars.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 21,
+"replacement": "Star Wars",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was star trek.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 21,
+"replacement": "Star Trek",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was game of thrones.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 27,
+"replacement": "Game of Thrones",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was lord of the rings.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 29,
+"replacement": "Lord of the Rings",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "Then it was wayback machine.",
+"caps": true,
+"expected": [
+{
+"start": 12,
+"end": 27,
+"replacement": "Wayback Machine",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "New zealand is far.",
+"caps": true,
+"expected": [
+{
+"start": 0,
+"end": 11,
+"replacement": "New Zealand",
+"rule": "phrases"
+}
+]
+},
+{
+"src": "i saw new zealand.",
 "caps": true,
 "expected": []
 }

@@ -557,22 +557,26 @@ def phrase_table():
     for rule in ("phrases", "name-capitals"):
         for wrong, right, cond in lists[rule]:
             table.setdefault(wrong.split()[0], []).append((wrong.split(), right, {k: set(v.split()) for k, v in cond.items()}, rule))
+    for name in lists["names"].split(", "):
+        table.setdefault(name.lower().split()[0], []).append((name.lower().split(), name, {}, "phrases"))
+    for rows in table.values():
+        rows.sort(key=lambda r: -len(r[0]))  # "visual studio code" before "visual studio"
     return table
 
 
 def phrase_edits(src, caps=True, others=()):
     """Edits {start, end, replacement, rule} for the switches phrases and name_capitals over the sentence src. A phrase keeps its first letter's capital, or takes the one an edit
-    of `others` gives the same place. Names get theirs only in text that uses capitals (caps) and has no small "i"."""
+    of `others` gives the same place. A row that only gives capitals ("new zealand") is for text that uses them (caps) and has no small "i"."""
     if not (RULES["phrases"] or RULES["name_capitals"]) or len(CODE_TOKEN.findall(src)) >= 2:
         return []
     masked = MASK.sub(lambda m: "\0" * len(m[0]), src)
-    names = RULES["name_capitals"] and caps and not SMALL_I.search(masked)
+    capitals = caps and not SMALL_I.search(masked)
     words = [(m[0].lower().replace("’", "'"), m.start(), m.end()) for m in PHRASE_WORD.finditer(masked)]
     out, end = [], 0
     for i, (w, s, _) in enumerate(words):
         for wrong, right, cond, rule in phrase_table().get(w, ()) if s >= end else ():
             got = words[i:i + len(wrong)]
-            if not (names if rule == "name-capitals" else RULES["phrases"]) or [g[0] for g in got] != wrong or any(
+            if not RULES["name_capitals" if rule == "name-capitals" else "phrases"] or not capitals and right.lower() == " ".join(wrong) or [g[0] for g in got] != wrong or any(
                     masked[a[2]:b[1]].strip(" \t") for a, b in zip(got, got[1:])):
                 continue
             e, after = got[-1][2], words[i + len(wrong)] if i + len(wrong) < len(words) else None
@@ -593,6 +597,8 @@ def phrase_edits(src, caps=True, others=()):
                 right = "i" + right[1:]
             if "’" in src[s:e]:
                 right = right.replace("'", "’")
+            if right == src[s:e]:
+                continue  # "on Hugging Face" has its capitals
             out.append({"start": s, "end": e, "replacement": right, "rule": rule})
             end = e
             break

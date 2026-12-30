@@ -290,7 +290,7 @@ Everything below is **evaluation only, never training, never uploaded**; builds 
 | Source | Terms | Conditions | Status |
 |---|---|---|---|
 | `shared/irregulars.json`: about 130 English irregular verbs (base, past, participle) and 30 irregular noun plurals, written by hand from general knowledge of English; no third-party list or text copied | Our own work, Apache 2.0 with the project | None | Rule data for `rules_new.over_regular` |
-| Harper (Automattic, harper-core), Apache 2.0, read for how its rules decide | Apache 2.0 | Credited in the `rules_new.py` docstring; no Harper code or data is copied or bundled | Ideas only |
+| Harper (Automattic, harper-core), Apache 2.0, read for how its rules decide | Apache 2.0 | Credited in the `rules_new.py` docstring; no Harper code is copied. About half of the two-word names in `shared/phrases.json` (places, holidays and products such as "New Zealand" and "Google Maps") were picked from its `proper_noun_rules.json`; the rest are our own. | Ideas and some names |
 
 ## Opt-in user feedback
 

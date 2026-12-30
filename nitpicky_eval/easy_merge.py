@@ -232,6 +232,9 @@ def spelling_edits(src, taken, detect=None, gate=0.0, doc=None, guard=False, las
             continue  # dialect: "livin'", "rushin'", "talkin" are the writer's spelling
         if rules.ON["names"] and m.group()[0].isupper() and spell.after_title(src[:m.start()]):  # "Dr. Failey"
             continue
+        if meant := spell.two_capitals(w, opens(m)):
+            out.append({"start": m.start(), "end": m.end(), "replacement": meant, "rule": "spelling"})
+            continue
         repeated = seen[m.group().lower()] > 1
         name = m.group().lower() in capitalized and not ("listed_caps" in spell.SP and m.group().lower() in spell.misspellings())  # SP listed_caps: a listed misspelling is no name
         if repeated and rules.ON["repeated-terms"] and not (guard and not name):
